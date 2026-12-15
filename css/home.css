@@ -5,7 +5,7 @@ a,button{color:inherit;text-decoration:none;transition:.2s}
 button{border:0;background:none;font:inherit;cursor:pointer}
 svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .wrap{width:min(1140px,90%);margin:auto}
-header{background:linear-gradient(90deg,#090f38a8,transparent 66%),linear-gradient(#080e3675,transparent 35%),url(/img/night.png) center 53%/cover #131942;color:white}
+header{background:linear-gradient(90deg,#090f38a8,transparent 66%),linear-gradient(#080e3675,transparent 35%),url(/img/night.webp) center 53%/cover #131942;color:white}
 .bar,.brand,nav,.search,.actions,.actions a,h2,h2 a,.article,small,.site,.repo,form{display:flex;align-items:center}
 .bar{height:76px;gap:5%;position:relative}
 .brand{font-size:22px;font-weight:700;gap:10px}
@@ -78,7 +78,7 @@ header{background-position:60% center}
 nav,.search span,kbd,.article>svg{display:none}
 .menu,.search{display:grid;place-items:center;padding:8px}
 nav.open{display:grid;position:absolute;top:58px;right:0;background:#171b42;padding:12px 30px;border-radius:14px;gap:0;z-index:2}
-header{background-size:cover;background-position:center,calc(77% + 8vw) center;background-image:linear-gradient(90deg,#0b103cd9,#0b103c70 56%,transparent 85%),url(/img/night.png)}
+header{background-size:cover;background-position:center,calc(77% + 8vw) center;background-image:linear-gradient(90deg,#0b103cd9,#0b103c70 56%,transparent 85%),url(/img/night.webp)}
 .intro{padding:42px 0 46px}
 h1{font-size:min(8vw,32px)}
 .intro p{font-size:14px;width:13em;line-height:1.8;margin:12px 0 24px}

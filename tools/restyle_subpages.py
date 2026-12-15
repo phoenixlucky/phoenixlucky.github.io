@@ -1,0 +1,1071 @@
+#!/usr/bin/env python3
+"""把 Icarus 旧主题生成的 56 个子页面迁移到新版静态界面。
+
+基线：commit 678a706 的输出（旧主题 HTML）。脚本只读取基线中的旧页面，
+提取元数据、正文、分类关系与归档分页，再用新的共享外壳重新输出到工作区。
+用法：python tools/restyle_subpages.py
+依赖：beautifulsoup4、lxml（仅生成时使用，站点运行时不依赖它们）。
+"""
+
+from __future__ import annotations
+
+import html
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+
+from bs4 import BeautifulSoup, NavigableString, Tag
+
+
+ROOT = Path(__file__).resolve().parent.parent
+BASELINE = "678a706"
+ASSET_VERSION = "20261215-13"
+POST_RE = re.compile(r"^2025/\d{2}/\d{2}/.+/index\.html$")
+
+
+# ───────────────────────────── 基础工具 ─────────────────────────────
+
+
+def git(*args: str) -> bytes:
+    return subprocess.check_output(["git", *args], cwd=ROOT)
+
+
+def old_pages() -> list[str]:
+    raw = git("ls-tree", "-r", "-z", "--name-only", BASELINE)
+    names = [item.decode("utf-8") for item in raw.split(b"\0") if item]
+    return [name for name in names if name.endswith("/index.html") and name != "index.html"]
+
+
+def read_old(rel: str) -> str:
+    return git("show", f"{BASELINE}:{rel}").decode("utf-8")
+
+
+def old_soup(rel: str) -> BeautifulSoup:
+    return BeautifulSoup(read_old(rel), "lxml")
+
+
+def normalize_path(value: str) -> str:
+    path = unquote(urlsplit(value).path)
+    if not path.startswith("/"):
+        path = "/" + path
+    if len(path) > 1:
+        path = path.rstrip("/")
+    return path
+
+
+def route_from_rel(rel: str) -> str:
+    return normalize_path("/" + rel[: -len("index.html")])
+
+
+def norm_title(value: str) -> str:
+    return re.sub(r"[\s\u200b\u200c\u200d\ufeff]+", "", value)
+
+
+def esc(value: object) -> str:
+    return html.escape(str(value), quote=True)
+
+
+ICONS: dict[str, str] = {
+    "search": '<circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/>',
+    "menu": '<path d="M3 6h18M3 12h18M3 18h18"/>',
+    "calendar": '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/>',
+    "clock": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    "pen": '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/>',
+    "folder": '<path d="M2 6a2 2 0 0 1 2-2h5l3 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2Z"/>',
+    "tag": '<path d="M20.6 13.4 12 22 2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.2"/>',
+    "chevron-right": '<path d="m9 5 7 7-7 7"/>',
+    "chevron-left": '<path d="m15 5-7 7 7 7"/>',
+    "chevron-down": '<path d="m5 9 7 7 7-7"/>',
+    "arrow-up": '<path d="M12 19V5m-6 6 6-6 6 6"/>',
+    "book": '<path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>',
+    "hash": '<path d="M5 9h15M4 15h15M10 3 8 21m8-18-2 18"/>',
+    "grid": '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+    "layers": '<path d="m2 7 10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/>',
+    "bolt": '<path d="M14 2 3 14h8l-1 8 11-13h-9Z"/>',
+    "code": '<path d="M7 7 2 12l5 5M17 7l5 5-5 5M14 4l-4 16"/>',
+    "chart": '<path d="M4 3v17h17M8 16v-4m5 4V6m5 10V9"/>',
+    "palette": '<path d="M12 3a9 9 0 1 0 0 18h1.4a2.4 2.4 0 0 0 0-4.8h-.9a2 2 0 0 1 0-4h3.8A5.7 5.7 0 0 0 12 3Z"/><circle cx="7.6" cy="11.2" r=".95" fill="currentColor" stroke="none"/><circle cx="10" cy="7.6" r=".95" fill="currentColor" stroke="none"/><circle cx="14.2" cy="7.2" r=".95" fill="currentColor" stroke="none"/>',
+    "moon": '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/>',
+    "refresh": '<path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/>',
+    "external": '<path d="M5 19 19 5M6 5h13v13"/>',
+    "info": '<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8.2v.1"/>',
+}
+
+
+def icon(name: str, cls: str = "") -> str:
+    class_attr = f' class="{cls}"' if cls else ""
+    return f'<svg{class_attr} aria-hidden="true" viewBox="0 0 24 24">{ICONS[name]}</svg>'
+
+
+LANG_LABELS = {
+    "python": "Python",
+    "py": "Python",
+    "html": "HTML",
+    "xml": "XML",
+    "css": "CSS",
+    "scss": "SCSS",
+    "js": "JavaScript",
+    "javascript": "JavaScript",
+    "ts": "TypeScript",
+    "typescript": "TypeScript",
+    "json": "JSON",
+    "bash": "Bash",
+    "shell": "Shell",
+    "sh": "Shell",
+    "sql": "SQL",
+    "yaml": "YAML",
+    "yml": "YAML",
+    "md": "Markdown",
+    "markdown": "Markdown",
+    "plaintext": "纯文本",
+    "text": "纯文本",
+}
+
+
+# ───────────────────────────── 提取旧站数据 ─────────────────────────────
+
+
+def load_site() -> dict:
+    files = old_pages()
+    assert len(files) == 56, f"expected 56 subpages, found {len(files)}"
+
+    home = old_soup("index.html")
+    brand_svg = str(home.select_one(".brand svg"))
+    home_order: list[str] = []
+    home_cards: dict[str, dict] = {}
+    for link in home.select("main a.article"):
+        key = normalize_path(link["href"])
+        cover = link.select_one(".cover")
+        tint = next(cls for cls in cover.get("class", []) if cls != "cover")
+        home_order.append(key)
+        home_cards[key] = {
+            "href": link["href"],
+            "title": link.select_one("h3").get_text(" ", strip=True),
+            "summary": link.select_one("p").get_text(" ", strip=True),
+            "tint": tint,
+            "cover_svg": str(link.select_one(".cover svg")),
+        }
+
+    posts: dict[str, dict] = {}
+    for rel in files:
+        if not POST_RE.match(rel):
+            continue
+        soup = old_soup(rel)
+        article = soup.select_one("article.article")
+        title = article.select_one(".title").get_text(" ", strip=True)
+        canonical = soup.find("link", attrs={"rel": "canonical"})
+        assert canonical and canonical.get("href")
+        canonical_path = urlsplit(canonical["href"]).path
+        key = normalize_path(canonical_path)
+        assert key in home_cards, f"home card missing for {key}"
+
+        meta_box = article.select_one(".article-meta")
+        times = meta_box.find_all("time")
+        published = times[0].get_text(strip=True)
+        updated = times[1].get_text(strip=True) if len(times) > 1 else published
+        meta_text = meta_box.get_text(" ", strip=True)
+        read_match = re.search(r"(\d+)\s*分钟读完", meta_text)
+        words_match = re.search(r"(\d+)\s*个字", meta_text)
+        categories: list[dict[str, str]] = []
+        for item in meta_box.select(".level-left > .level-item"):
+            links = item.find_all("a", href=True)
+            if links and any("/categories/" in a["href"] for a in links):
+                categories = [
+                    {"name": a.get_text(" ", strip=True), "href": a["href"]}
+                    for a in links
+                    if "/categories/" in a["href"]
+                ]
+                break
+        assert categories, f"categories missing in {rel}"
+        tags = [
+            {"name": a.get_text(" ", strip=True), "href": a["href"]}
+            for a in article.select(".article-tags a")
+        ]
+        description_tag = soup.find("meta", attrs={"name": "description"})
+        description = description_tag.get("content", "") if description_tag else ""
+        content = article.select_one(".content")
+        assert content is not None
+        prose_html, toc = prepare_content(content, soup, title)
+        post = {
+            "rel": rel,
+            "key": key,
+            "title": title,
+            "link": canonical_path if canonical_path.endswith("/") else canonical_path + "/",
+            "canonical": canonical["href"],
+            "published": published,
+            "updated": updated,
+            "author": "Ethan Wilkins",
+            "reading": int(read_match.group(1)) if read_match else 1,
+            "words": int(words_match.group(1)) if words_match else 0,
+            "categories": categories,
+            "tags": tags,
+            "description": description,
+            "prose_html": prose_html,
+            "toc": toc,
+            "summary": home_cards[key]["summary"],
+            "tint": home_cards[key]["tint"],
+            "cover_svg": home_cards[key]["cover_svg"],
+            "home_title": home_cards[key]["title"],
+            "order": home_order.index(key),
+        }
+        posts[key] = post
+    assert len(posts) == 12 == len(home_order)
+
+    # 分类树来自旧分类总览的菜单结构
+    cat_soup = old_soup("categories/index.html")
+    menu_list = cat_soup.select_one(".column-main .menu ul.menu-list")
+    categories: list[dict] = []
+
+    def parse_cat_list(ul: Tag, depth: int = 0) -> None:
+        for li in ul.find_all("li", recursive=False):
+            a = li.find("a", recursive=False)
+            name = a.select_one(".level-start").get_text(" ", strip=True)
+            count = int(a.select_one(".level-end").get_text(" ", strip=True))
+            if depth == 0:
+                categories.append(
+                    {"name": name, "href": a["href"], "count": count, "key": normalize_path(a["href"]), "children": []}
+                )
+            else:
+                categories[-1]["children"].append(
+                    {"name": name, "href": a["href"], "count": count, "key": normalize_path(a["href"])}
+                )
+            sub = li.find("ul", recursive=False)
+            if sub:
+                parse_cat_list(sub, depth + 1)
+
+    parse_cat_list(menu_list)
+    assert len(categories) == 5
+
+    tag_soup = old_soup("tags/index.html")
+    tags: list[dict] = []
+    for a in tag_soup.select(".column-main .menu a.tags"):
+        spans = a.find_all("span", class_="tag")
+        tags.append(
+            {
+                "name": spans[0].get_text(" ", strip=True),
+                "count": int(spans[-1].get_text(" ", strip=True)),
+                "href": a["href"],
+                "key": normalize_path(a["href"]),
+            }
+        )
+    assert len(tags) == 18
+
+    # 分类、标签详情页里的文章顺序沿用旧页面
+    tax_posts: dict[str, list[str]] = {}
+    for rel in files:
+        if not rel.startswith(("categories/", "tags/")) or rel in ("categories/index.html", "tags/index.html"):
+            continue
+        soup = old_soup(rel)
+        keys = [normalize_path(a["href"]) for a in soup.select(".column-main article.article .title a")]
+        tax_posts[route_from_rel(rel)] = keys
+    for cat in categories:
+        assert cat["key"] in tax_posts, cat["key"]
+        assert len(tax_posts[cat["key"]]) == cat["count"], cat["name"]
+        for child in cat["children"]:
+            assert child["key"] in tax_posts, child["key"]
+            assert len(tax_posts[child["key"]]) == child["count"], child["name"]
+    for tag in tags:
+        assert tag["key"] in tax_posts, tag["key"]
+        assert len(tax_posts[tag["key"]]) == tag["count"], tag["name"]
+
+    archives: dict[str, list[dict]] = {}
+    for rel in files:
+        if not rel.startswith("archives/"):
+            continue
+        soup = old_soup(rel)
+        entries: list[dict] = []
+        for article in soup.select(".column-main .timeline article.media"):
+            a = article.select_one(".title a")
+            time_el = article.select_one("time")
+            date = time_el.get_text(strip=True) or time_el.get("datetime", "")[:10]
+            cats = [item.get_text(" ", strip=True) for item in article.select(".categories a")]
+            entries.append({"key": normalize_path(a["href"]), "date": date, "cats": cats})
+        key = route_from_rel(rel)
+        archives[key] = entries
+    for pages in archives.values():
+        for entry in pages:
+            assert entry["key"] in posts, entry
+
+    # 旧首页 /page/2/：新站保留 URL，用同一套文章行呈现
+    more_soup = old_soup("page/2/index.html")
+    more_keys = [normalize_path(a["href"]) for a in more_soup.select(".column-main article.article .title a")]
+    for key in more_keys:
+        assert key in posts, key
+
+    return {
+        "files": files,
+        "brand_svg": brand_svg,
+        "home_order": home_order,
+        "posts": posts,
+        "categories": categories,
+        "tags": tags,
+        "tax_posts": tax_posts,
+        "archives": archives,
+        "more_keys": more_keys,
+    }
+
+
+def prepare_content(content: Tag, soup: BeautifulSoup, dedup_title: str) -> tuple[str, list[dict]]:
+    """清理旧主题注入物，规范标题层级、表格与代码块，返回正文 HTML 与目录。"""
+    for anchor in content.select("a.headerlink"):
+        anchor.decompose()
+
+    # 去掉与页面标题重复的开篇标题
+    while True:
+        first = None
+        for child in content.children:
+            if isinstance(child, Tag):
+                first = child
+                break
+            if isinstance(child, NavigableString) and child.strip():
+                first = child
+                break
+        if first is None or not isinstance(first, Tag):
+            break
+        if first.name in ("h1", "h2", "h3", "h4") and norm_title(first.get_text("", strip=True)) == norm_title(dedup_title):
+            first.decompose()
+        else:
+            break
+
+    # 标题层级按实际出现的最小层级归一到 h2 起，避免有的文章只有 h3/h4
+    headings = list(content.find_all(["h1", "h2", "h3", "h4", "h5", "h6"]))
+    levels = sorted({int(h.name[1]) for h in headings})
+    level_map = {level: index + 2 for index, level in enumerate(levels)}
+    used_ids: set[str] = set()
+    for index, heading in enumerate(headings, 1):
+        heading.name = f"h{level_map[int(heading.name[1])]}"
+        anchor_id = heading.get("id") or f"section-{index}"
+        while anchor_id in used_ids:
+            anchor_id = f"{anchor_id}-{index}"
+        heading["id"] = anchor_id
+        used_ids.add(anchor_id)
+
+    # 清理正文里的内联样式（色块页的宽度笔误与过硬的边框）
+    for element in content.find_all(style=True):
+        style = element.get("style", "").replace("%%", "%")
+        style = re.sub(r"border\s*:\s*1px\s+solid\s+#000(?:000)?\b", "border:1px solid rgba(33,39,61,.2)", style)
+        element["style"] = style
+
+    # 数据表格加横向滚动容器；代码块里的表格不动
+    for table in list(content.find_all("table")):
+        if table.find_parent("figure") is not None:
+            continue
+        wrapper = soup.new_tag(
+            "div",
+            attrs={
+                "class": "table-scroll",
+                "tabindex": "0",
+                "role": "group",
+                "aria-label": "数据表格，可横向滚动",
+            },
+        )
+        table.wrap(wrapper)
+        hint = soup.new_tag("p", attrs={"class": "table-hint", "aria-hidden": "true"})
+        hint.string = "← 表格可左右滚动 →"
+        wrapper.insert_before(hint)
+
+    # 代码块重排为「工具栏 + 可横向滚动代码区」
+    for figure in list(content.select("figure.highlight")):
+        classes = figure.get("class", [])
+        lang = next((cls for cls in classes if cls != "highlight"), "text")
+        label = LANG_LABELS.get(lang.lower(), lang.upper() if len(lang) <= 4 else lang.title())
+        table = figure.find("table")
+        scroll = soup.new_tag(
+            "div",
+            attrs={
+                "class": "code-block__scroll",
+                "tabindex": "0",
+                "role": "group",
+                "aria-label": f"{label} 代码，可横向滚动",
+            },
+        )
+        if table is not None:
+            table.extract()
+            scroll.append(table)
+        bar = soup.new_tag("div", attrs={"class": "code-block__bar"})
+        dots = soup.new_tag("span", attrs={"class": "code-block__dots", "aria-hidden": "true"})
+        for _ in range(3):
+            dots.append(soup.new_tag("i"))
+        lang_el = soup.new_tag("span", attrs={"class": "code-block__lang"})
+        lang_el.string = label
+        button = soup.new_tag(
+            "button",
+            attrs={
+                "class": "code-copy",
+                "type": "button",
+                "aria-label": "复制代码",
+                "title": "复制代码",
+                "aria-live": "polite",
+            },
+        )
+        button.string = "复制"
+        bar.append(dots)
+        bar.append(lang_el)
+        bar.append(button)
+        figure.clear()
+        figure["class"] = ["code-block"]
+        figure["data-lang"] = lang
+        figure.append(bar)
+        figure.append(scroll)
+
+    toc = [
+        {
+            "id": h["id"],
+            "text": " ".join(h.get_text(" ", strip=True).split()),
+            "depth": int(h.name[1]) - 2,
+        }
+        for h in headings
+    ]
+    return content.decode_contents(), toc
+
+
+# ───────────────────────────── 公共外壳 ─────────────────────────────
+
+
+def render_head(old: BeautifulSoup, title: str | None = None) -> str:
+    page_title = title or old.title.get_text()
+    lines: list[str] = []
+    for tag in old.head.find_all("meta"):
+        if tag.has_attr("charset") or tag.has_attr("http-equiv"):
+            continue
+        if tag.get("name", "") in ("viewport", "theme-color", "generator"):
+            continue
+        lines.append("  " + str(tag))
+    for link in old.head.find_all("link"):
+        rel = " ".join(link.get("rel", [])).lower()
+        if rel in ("icon", "shortcut icon", "apple-touch-icon", "apple-touch-icon-precomposed", "manifest", "canonical"):
+            lines.append("  " + str(link))
+    for script in old.head.find_all("script", attrs={"type": "application/ld+json"}):
+        lines.append('  <script type="application/ld+json">' + script.get_text() + "</script>")
+    head = [
+        "<!doctype html>",
+        '<html lang="zh-CN">',
+        "<head>",
+        '<meta charset="utf-8">',
+        '<meta name="viewport" content="width=device-width,initial-scale=1">',
+        f"<title>{esc(page_title)}</title>",
+        '<meta name="theme-color" content="#131942">',
+    ]
+    head.extend(lines)
+    head.extend(
+        [
+            '<link rel="preload" as="image" href="/img/night.webp" type="image/webp" fetchpriority="high">',
+            f'<link rel="stylesheet" href="/css/subpage.css?v={ASSET_VERSION}">',
+            f'<script src="/js/subpage.js?v={ASSET_VERSION}" defer></script>',
+            "</head>",
+        ]
+    )
+    return "\n".join(head)
+
+
+def render_crumbs(items: list[tuple[str, str | None]]) -> str:
+    parts: list[str] = []
+    for index, (label, href) in enumerate(items):
+        if index:
+            parts.append(f"<li>{icon('chevron-right')}</li>")
+        if href is None:
+            parts.append(f'<li><span aria-current="page">{esc(label)}</span></li>')
+        else:
+            parts.append(f'<li><a href="{esc(href)}">{esc(label)}</a></li>')
+    return f'<nav class="crumbs" aria-label="面包屑"><ol>{"".join(parts)}</ol></nav>'
+
+
+NAV_ITEMS = [
+    ("home", "首页", "/"),
+    ("archives", "归档", "/archives/"),
+    ("categories", "分类", "/categories/"),
+    ("tags", "标签", "/tags/"),
+    ("about", "关于", "/about/"),
+]
+
+
+def render_masthead(brand_svg: str, variant: str, active: str | None, crumbs: list[tuple[str, str | None]], title_html: str, lead: str = "", meta_items: list[tuple[str, str]] | None = None) -> str:
+    links: list[str] = []
+    for key, label, href in NAV_ITEMS:
+        current = ' aria-current="page"' if key == active else ""
+        links.append(f'<a href="{href}"{current}>{label}</a>')
+    meta_html = ""
+    if meta_items:
+        lis = "".join(f"<li>{icon(name)}<span>{value}</span></li>" for name, value in meta_items)
+        meta_html = f'\n  <ul class="hero__meta" aria-label="页面信息">{lis}</ul>'
+    lead_html = f'\n  <p class="hero__lead">{lead}</p>' if lead else ""
+    return f"""<header class="masthead masthead--{variant}">
+ <div class="wrap bar">
+  <a class="brand" href="/">{brand_svg}鱼子酱</a>
+  <nav id="nav" class="nav" aria-label="主导航">{"".join(links)}</nav>
+  <button class="search" type="button" aria-label="搜索文章" aria-haspopup="dialog" aria-controls="search-dialog" data-search-open>{icon('search')}<span>搜索</span><kbd>/</kbd></button>
+  <button class="menu" type="button" aria-label="导航菜单" aria-controls="nav" aria-expanded="false">{icon('menu')}</button>
+ </div>
+ <div class="wrap hero">
+  {render_crumbs(crumbs)}
+  <h1 class="hero__title">{title_html}</h1>{lead_html}{meta_html}
+ </div>
+</header>"""
+
+
+def render_dialog() -> str:
+    return f"""<dialog id="search-dialog" class="search-dialog" aria-label="搜索文章">
+ <form class="search-form" role="search" novalidate>{icon('search')}<input type="search" name="q" placeholder="搜索文章或页面" aria-label="搜索文章或页面" autocomplete="off" spellcheck="false" autofocus><button class="search-close" type="button" aria-label="关闭搜索">×</button></form>
+ <div id="search-results" class="search-results" role="region" aria-label="搜索结果"><div class="search-state"><p>启用 JavaScript 后即可搜索。</p></div></div>
+ <div class="search-foot" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div>
+</dialog>"""
+
+
+def render_shell(
+    old: BeautifulSoup,
+    body_class: str,
+    header: str,
+    main: str,
+    progress: bool = False,
+    head_title: str | None = None,
+) -> str:
+    progress_html = '<div class="reading-progress" aria-hidden="true"><span></span></div>\n' if progress else ""
+    return f"""{render_head(old, head_title)}
+<body class="{body_class}" data-search-index="/search-index.json?v={ASSET_VERSION}">
+<a class="skip-link" href="#main">跳到正文</a>
+{progress_html}{header}
+{main}
+<footer class="site-footer"><div class="wrap">© 2026 鱼子酱 · Ethan Wilkins</div></footer>
+{render_dialog()}
+<button class="to-top" type="button" aria-label="返回顶部" title="返回顶部" hidden>{icon('arrow-up')}</button>
+</body>
+</html>
+"""
+
+
+def render_toc_items(toc: list[dict]) -> str:
+    items: list[str] = []
+    for item in toc:
+        depth = min(item["depth"], 3)
+        items.append(
+            f'<li class="depth-{depth}"><a href="#{esc(item["id"])}" data-toc-target="{esc(item["id"])}">{esc(item["text"])}</a></li>'
+        )
+    return "".join(items)
+
+
+def render_toc(toc: list[dict]) -> tuple[str, str]:
+    items = render_toc_items(toc)
+    count = len(toc)
+    rail = f"""<aside class="post-rail" aria-label="文章目录">
+ <div class="toc-card">
+  <div class="toc-card__head">{icon('book')}<span>目录</span><span class="toc-card__count">{count} 节</span></div>
+  <nav aria-label="文章目录"><ol class="toc">{items}</ol></nav>
+ </div>
+</aside>"""
+    mobile = f"""<details class="toc-mobile">
+ <summary>{icon('book')}<span class="toc-mobile__label">目录</span><span class="toc-mobile__current">共 {count} 节</span>{icon('chevron-down', 'toc-mobile__chevron')}</summary>
+ <nav aria-label="文章目录（小屏）"><ol class="toc">{items}</ol></nav>
+</details>"""
+    return rail, mobile
+
+
+def render_post_row(post: dict) -> str:
+    return f"""<article class="post-list__item">
+ <a class="post-row" href="{esc(post['link'])}">
+  <span class="thumb tint-{post['tint']}" aria-hidden="true">{post['cover_svg']}</span>
+  <span class="post-row__body">
+   <h2 class="post-row__title">{esc(post['title'])}</h2>
+   <span class="post-row__summary">{esc(post['summary'])}</span>
+   <span class="post-row__meta"><span>{icon('calendar')}<time datetime="{post['published']}">{post['published']}</time></span><span>{icon('folder')}{esc(' / '.join(c['name'] for c in post['categories']))}</span></span>
+  </span>
+  {icon('chevron-right', 'post-row__arrow')}
+ </a>
+</article>"""
+
+
+def render_listing(post_keys: list[str], site: dict, back: str = "") -> str:
+    rows = "\n".join(render_post_row(site["posts"][key]) for key in post_keys)
+    end = f'\n <div class="listing-end">{back}</div>' if back else ""
+    return f'<div class="listing">\n <div class="post-list">\n{rows}\n </div>{end}\n</div>'
+
+
+def render_pager(prev: dict | None, next_: dict | None, pages: list[dict]) -> str:
+    prev_label = prev["label"] if prev else "上一页"
+    next_label = next_["label"] if next_ else "下一页"
+    if prev:
+        prev_html = f'<a class="pager__btn" rel="prev" href="{esc(prev["href"])}">{icon("chevron-left")}{esc(prev_label)}</a>'
+    else:
+        prev_html = f'<span class="pager__btn is-disabled" aria-disabled="true">{icon("chevron-left")}{prev_label}</span>'
+    if next_:
+        next_html = f'<a class="pager__btn" rel="next" href="{esc(next_["href"])}">{esc(next_label)}{icon("chevron-right")}</a>'
+    else:
+        next_html = f'<span class="pager__btn is-disabled" aria-disabled="true">{next_label}{icon("chevron-right")}</span>'
+    nums: list[str] = []
+    for page in pages:
+        if page["current"]:
+            nums.append(
+                f'<span class="pager__num" aria-current="page" aria-label="第 {page["label"]} 页，当前页">{page["label"]}</span>'
+            )
+        else:
+            nums.append(f'<a class="pager__num" href="{esc(page["href"])}" aria-label="第 {page["label"]} 页">{page["label"]}</a>')
+    return f"""<nav class="pager" aria-label="分页导航">
+ <div class="pager__group">{prev_html}{next_html}</div>
+ <div class="pager__group">{"".join(nums)}</div>
+</nav>"""
+
+
+# ───────────────────────────── 页面：文章 ─────────────────────────────
+
+
+def render_post(site: dict, post: dict) -> str:
+    old = old_soup(post["rel"])
+    crumbs: list[tuple[str, str | None]] = [("首页", "/"), ("分类", "/categories/")]
+    for category in post["categories"]:
+        crumbs.append((category["name"], category["href"]))
+    meta_items = [
+        ("calendar", f'<time datetime="{post["published"]}">{post["published"]}</time>'),
+        ("clock", f'{post["reading"]} 分钟读完'),
+        ("pen", f'约 {post["words"]} 字'),
+    ]
+    header = render_masthead(site["brand_svg"], "post", None, crumbs, esc(post["title"]), esc(post["summary"]), meta_items)
+    rail, mobile = render_toc(post["toc"]) if post["toc"] else ("", "")
+    tag_chips = "".join(f'<a class="tag-chip" href="{esc(tag["href"])}"><span aria-hidden="true">#</span>{esc(tag["name"])}</a>' for tag in post["tags"])
+    taxonomy = (
+        f'<div class="post__taxonomy"><span class="post__taxonomy-label">{icon("tag")}标签</span>{tag_chips}</div>'
+        if post["tags"]
+        else ""
+    )
+    footer = f"""<footer class="post__footer">
+ {taxonomy}
+ <div class="post__fineprint"><span>{icon('pen')}作者 {esc(post['author'])}</span><span>{icon('clock')}最后更新 <time datetime="{post['updated']}">{post['updated']}</time></span></div>
+</footer>"""
+    paper = f'<div class="post__paper">{mobile}\n<div class="prose">{post["prose_html"]}</div>\n{footer}\n</div>'
+
+    order = site["home_order"]
+    index = order.index(post["key"])
+    newer = site["posts"][order[index - 1]] if index > 0 else None
+    older = site["posts"][order[index + 1]] if index + 1 < len(order) else None
+    nav_items: list[str] = []
+    if newer:
+        single = " is-single" if older is None else ""
+        nav_items.append(
+            f'<a class="post-nav__item is-prev{single}" href="{esc(newer["link"])}" rel="prev"><span class="post-nav__label is-prev">{icon("chevron-left")}上一篇</span><span class="post-nav__title">{esc(newer["title"])}</span><span class="post-nav__date">{newer["published"]}</span></a>'
+        )
+    if older:
+        single = " is-single" if newer is None else ""
+        nav_items.append(
+            f'<a class="post-nav__item is-next{single}" href="{esc(older["link"])}" rel="next"><span class="post-nav__label">{'下一篇'}{icon("chevron-right")}</span><span class="post-nav__title">{esc(older["title"])}</span><span class="post-nav__date">{older["published"]}</span></a>'
+        )
+    post_nav = f'<nav class="post-nav" aria-label="相邻文章">{"".join(nav_items)}</nav>' if nav_items else ""
+    main = f"""<main id="main" class="wrap page-main">
+ <div class="post-layout">
+  <article class="post">
+   {paper}
+   {post_nav}
+  </article>
+  {rail}
+ </div>
+</main>"""
+    return render_shell(old, "page page--post", header, main, progress=True)
+
+
+# ───────────────────────────── 页面：关于 ─────────────────────────────
+
+
+def render_about(site: dict) -> str:
+    rel = "about/index.html"
+    old = old_soup(rel)
+    article = old.select_one("article.article")
+    content = article.select_one(".content")
+    prose_html, toc = prepare_content(content, old, "关于鱼子酱")
+    header = render_masthead(
+        site["brand_svg"],
+        "about",
+        "about",
+        [("首页", "/"), ("关于", None)],
+        "关于鱼子酱",
+        "关于这个名字，以及一段聚魂幡的传说。",
+    )
+    rail, mobile = render_toc(toc)
+    footer = f"""<footer class="post__footer story-end">
+ <div class="story-end__ornament" aria-hidden="true">✦ ✦ ✦</div>
+ <div class="author-card">
+  <img class="author-card__avatar" src="/img/head.jpg" alt="" width="58" height="58" loading="lazy" decoding="async">
+  <div class="author-card__text"><span class="author-card__name">Ethan Wilkins</span><span class="author-card__role">数据科学工程师 · 本站作者</span></div>
+  <a class="author-card__link" href="https://github.com/phoenixlucky" target="_blank" rel="noopener">{icon('external')}GitHub</a>
+ </div>
+</footer>"""
+    paper = f'<div class="post__paper">{mobile}\n<div class="prose">{prose_html}</div>\n{footer}\n</div>'
+    main = f"""<main id="main" class="wrap page-main">
+ <div class="post-layout">
+  <article class="post">
+   {paper}
+  </article>
+  {rail}
+ </div>
+</main>"""
+    return render_shell(old, "page page--about", header, main, progress=True)
+
+
+# ───────────────────────────── 页面：归档 ─────────────────────────────
+
+
+def render_archive(site: dict, rel: str) -> str:
+    old = old_soup(rel)
+    entries = site["archives"][route_from_rel(rel)]
+    posts = site["posts"]
+    total_posts = len(site["home_order"])
+
+    year_match = re.search(r"archives/(\d{4})/", rel)
+    month_match = re.search(r"archives/\d{4}/(\d{2})/index\.html$", rel)
+    page_match = re.search(r"/page/(\d+)/index\.html$", rel)
+    page = int(page_match.group(1)) if page_match else 1
+    mode = "month" if month_match else ("year" if year_match else "all")
+
+    if mode == "all":
+        pages_paths = ["/archives/", "/archives/page/2/"]
+        total_pages = 2
+        total = total_posts
+        variant = "index"
+        if page == 1:
+            title_html = "归档"
+            lead = "全部文章，按发布时间从新到旧排列。"
+            crumbs: list[tuple[str, str | None]] = [("首页", "/"), ("归档", None)]
+        else:
+            title_html = "归档"
+            lead = "继续浏览更早的文章。"
+            crumbs = [("首页", "/"), ("归档", "/archives/"), (f"第 {page} 页", None)]
+    elif mode == "year":
+        year = year_match.group(1)
+        pages_paths = [f"/archives/{year}/", f"/archives/{year}/page/2/"]
+        total_pages = 2
+        total = sum(len(v) for k, v in site["archives"].items() if k.startswith(f"/archives/{year}/") and "/page/" not in k)
+        variant = "index"
+        title_html = f"{year} 年归档"
+        if page == 1:
+            lead = f"{year} 年发布的全部文章，按时间倒序排列。"
+            crumbs = [("首页", "/"), ("归档", "/archives/"), (year, None)]
+        else:
+            lead = f"继续浏览 {year} 年更早的文章。"
+            crumbs = [("首页", "/"), ("归档", "/archives/"), (year, f"/archives/{year}/"), (f"第 {page} 页", None)]
+    else:
+        year = year_match.group(1)
+        month = int(month_match.group(1))
+        pages_paths = []
+        total_pages = 1
+        total = len(entries)
+        variant = "index"
+        title_html = f"{year} 年 {month} 月归档"
+        lead = "这个月留下的文章，按发布时间从新到旧排列。"
+        crumbs = [("首页", "/"), ("归档", "/archives/"), (year, f"/archives/{year}/"), (f"{month} 月", None)]
+
+    meta_items: list[tuple[str, str]] = [("book", f"<strong>{total}</strong> 篇文章")]
+    if total_pages > 1:
+        meta_items.append(("layers", f"第 <strong>{page}</strong> / {total_pages} 页"))
+    header = render_masthead(site["brand_svg"], variant, "archives", crumbs, title_html, lead, meta_items)
+
+    rows: list[str] = []
+    for entry in entries:
+        post = posts[entry["key"]]
+        date = entry["date"]
+        _, month_num, day_num = date.split("-")
+        cats = entry["cats"] or [c["name"] for c in post["categories"]]
+        rows.append(
+            f"""<li class="timeline__item">
+ <a class="timeline__row" href="{esc(post['link'])}">
+  <time class="timeline__date" datetime="{date}"><span class="timeline__month">{int(month_num)} 月</span><span class="timeline__day">{int(day_num):02d}</span></time>
+  <span class="timeline__dot" aria-hidden="true"></span>
+  <span class="timeline__content"><span class="timeline__title">{esc(post['title'])}</span><span class="timeline__meta"><span class="timeline__cat">{icon('folder')}{esc(' / '.join(cats))}</span><span>{icon('clock')}{post['reading']} 分钟读完</span></span></span>
+  {icon('chevron-right', 'timeline__arrow')}
+ </a>
+</li>"""
+        )
+    display_year = year_match.group(1) if year_match else (entries[0]["date"][:4] if entries else "")
+    if total_pages > 1:
+        summary = f'<span class="chronicle__badge">本页 {len(entries)} 篇</span><span class="chronicle__badge">第 {page} / {total_pages} 页</span><span>共 {total} 篇文章</span>'
+    else:
+        summary = f'<span class="chronicle__badge">共 {len(entries)} 篇</span><span>按时间倒序</span>'
+    pager = ""
+    if pages_paths:
+        pages = [{"href": path, "label": str(i + 1), "current": i + 1 == page} for i, path in enumerate(pages_paths)]
+        prev = {"href": pages_paths[page - 2], "label": "上一页"} if page > 1 else None
+        next_ = {"href": pages_paths[page], "label": "下一页"} if page < total_pages else None
+        pager = "\n " + render_pager(prev, next_, pages)
+    main = f"""<main id="main" class="wrap page-main">
+ <section class="archive" aria-label="文章时间线">
+  <div class="chronicle">
+   <header class="chronicle__head"><div class="chronicle__year"><span class="chronicle__num">{display_year}</span><span class="chronicle__unit">年</span></div><div class="chronicle__summary">{summary}</div></header>
+   <ol class="timeline">
+{"".join(rows)}
+   </ol>
+  </div>{pager}
+ </section>
+</main>"""
+    return render_shell(old, "page page--archives", header, main)
+
+
+# ───────────────────────────── 页面：分类 ─────────────────────────────
+
+
+CAT_STYLE = {
+    "AI": ("teal", "layers"),
+    "前端开发": ("orange", "code"),
+    "前端设计": ("pink", "palette"),
+    "数据分析资料": ("blue", "chart"),
+    "网页技术": ("purple", "bolt"),
+}
+
+
+def render_categories_index(site: dict) -> str:
+    rel = "categories/index.html"
+    old = old_soup(rel)
+    cats = site["categories"]
+    child_total = sum(len(c["children"]) for c in cats)
+    header = render_masthead(
+        site["brand_svg"],
+        "index",
+        "categories",
+        [("首页", "/"), ("分类", None)],
+        "分类",
+        "按主题整理的文章地图，从主分类一路读到子分类。",
+        [
+            ("folder", f"<strong>{len(cats)}</strong> 个主分类"),
+            ("layers", f"<strong>{child_total}</strong> 个子分类"),
+            ("book", f"<strong>{len(site['home_order'])}</strong> 篇文章"),
+        ],
+    )
+    featured = max(cats, key=lambda c: c["count"])
+    ordered = [featured] + [c for c in cats if c is not featured]
+    cards: list[str] = []
+    for cat in ordered:
+        tint, icon_name = CAT_STYLE.get(cat["name"], ("blue", "folder"))
+        is_featured = cat is featured
+        cls = "cat-card cat-card--featured" if is_featured else "cat-card"
+        subcats = "".join(
+            f'<li><a class="subcat" href="{esc(child["href"])}">{esc(child["name"])}<em>{child["count"]}</em></a></li>'
+            for child in cat["children"]
+        )
+        note = f'<p class="cat-card__note">收录 {cat["count"]} 篇文章，分为 {len(cat["children"])} 个子分类。</p>' if is_featured else ""
+        glyph = icon(icon_name, "cat-card__glyph") if is_featured else ""
+        const = f'<div class="{cls}">\n <div class="cat-card__top"><span class="cat-card__icon tint-{tint}">{icon(icon_name)}</span><span class="cat-card__count"><strong>{cat["count"]}</strong><span>篇</span></span></div>\n <h2 class="cat-card__title"><a href="{esc(cat["href"])}">{esc(cat["name"])}{icon("chevron-right")}</a></h2>\n {note}\n <ul class="subcats">{subcats}</ul>\n {glyph}\n</div>'
+        cards.append(const)
+    main = f"""<main id="main" class="wrap page-main">
+ <section aria-labelledby="all-categories">
+  <div class="section-head"><h2 id="all-categories">{icon('grid')}全部分类</h2><span class="section-head__meta">{len(cats)} 个主分类 · {child_total} 个子分类</span></div>
+  <div class="cat-grid">
+{"".join(cards)}
+  </div>
+ </section>
+</main>"""
+    return render_shell(old, "page page--categories", header, main)
+
+
+def render_category_detail(site: dict, rel: str) -> str:
+    old = old_soup(rel)
+    key = route_from_rel(rel)
+    parent = None
+    current = None
+    for cat in site["categories"]:
+        if cat["key"] == key:
+            current = cat
+            break
+        for child in cat["children"]:
+            if child["key"] == key:
+                parent = cat
+                current = child
+                break
+    assert current is not None, key
+    posts_keys = site["tax_posts"][key]
+    crumbs: list[tuple[str, str | None]] = [("首页", "/"), ("分类", "/categories/")]
+    if parent:
+        crumbs.append((parent["name"], parent["href"]))
+        crumbs.append((current["name"], None))
+        lead = f"「{parent['name']}」下的 {current['name']} 分类，共 {len(posts_keys)} 篇文章。"
+    else:
+        crumbs.append((current["name"], None))
+        lead = f"共 {len(posts_keys)} 篇文章，涵盖 {len(current['children'])} 个子分类。"
+    header = render_masthead(site["brand_svg"], "post", "categories", crumbs, esc(current["name"]), esc(lead))
+    back = f'<a class="more-link" href="/categories/">{icon("layers")}查看全部分类{icon("chevron-right")}</a>'
+    main = f"""<main id="main" class="wrap page-main">
+ {render_listing(posts_keys, site, back)}
+</main>"""
+    return render_shell(old, "page page--category", header, main)
+
+
+# ───────────────────────────── 页面：标签 ─────────────────────────────
+
+
+TINTS = ["blue", "purple", "pink", "teal", "orange"]
+
+
+def render_tags_index(site: dict) -> str:
+    rel = "tags/index.html"
+    old = old_soup(rel)
+    tags = sorted(enumerate(site["tags"]), key=lambda pair: (-pair[1]["count"], pair[0]))
+    header = render_masthead(
+        site["brand_svg"],
+        "index",
+        "tags",
+        [("首页", "/"), ("标签", None)],
+        "标签",
+        "从一个关键词出发，找到感兴趣的文章。",
+        [
+            ("hash", f"<strong>{len(tags)}</strong> 个标签"),
+            ("book", f"<strong>{len(site['home_order'])}</strong> 篇文章"),
+        ],
+    )
+    pills: list[str] = []
+    for index, (_, tag) in enumerate(tags):
+        count = tag["count"]
+        classes = ["tag-pill"]
+        if count >= 4:
+            classes.extend(["tag-pill--lg", "tag-pill--hot"])
+        else:
+            classes.append(f"tint-{TINTS[index % len(TINTS)]}")
+            if count >= 2:
+                classes.append("tag-pill--md")
+        pills.append(
+            f'<a class="{" ".join(classes)}" href="{esc(tag["href"])}" aria-label="{esc(tag["name"])}，{count} 篇文章"><span class="tag-pill__hash" aria-hidden="true">#</span>{esc(tag["name"])}<span class="tag-pill__count" aria-hidden="true">{count}</span></a>'
+        )
+    main = f"""<main id="main" class="wrap page-main">
+ <section aria-labelledby="all-tags">
+  <div class="section-head"><h2 id="all-tags">{icon('hash')}全部标签</h2><span class="section-head__meta">按文章数量从多到少排列</span></div>
+  <div class="cloud-card">
+   <div class="tag-cloud">
+{"".join(pills)}
+   </div>
+   <div class="cloud-foot"><span>共 {len(tags)} 个标签</span><span>字号越大，收录的文章越多</span></div>
+  </div>
+ </section>
+</main>"""
+    return render_shell(old, "page page--tags", header, main)
+
+
+def render_tag_detail(site: dict, rel: str) -> str:
+    old = old_soup(rel)
+    key = route_from_rel(rel)
+    tag = next(t for t in site["tags"] if t["key"] == key)
+    posts_keys = site["tax_posts"][key]
+    lead = f"{len(posts_keys)} 篇文章带有「{tag['name']}」标签。"
+    title_html = f'<span class="hero__mark">#</span>{esc(tag["name"])}'
+    header = render_masthead(site["brand_svg"], "post", "tags", [("首页", "/"), ("标签", "/tags/"), (tag["name"], None)], title_html, esc(lead))
+    back = f'<a class="more-link" href="/tags/">{icon("hash")}查看全部 {len(site["tags"])} 个标签{icon("chevron-right")}</a>'
+    main = f"""<main id="main" class="wrap page-main">
+ {render_listing(posts_keys, site, back)}
+</main>"""
+    return render_shell(old, "page page--tag", header, main)
+
+
+# ───────────────────────────── 页面：旧分页与搜索索引 ─────────────────────────────
+
+
+def render_more(site: dict) -> str:
+    rel = "page/2/index.html"
+    old = old_soup(rel)
+    header = render_masthead(
+        site["brand_svg"],
+        "index",
+        None,
+        [("首页", "/"), ("更多文章", None)],
+        "更多文章",
+        "继续浏览较早写下的文章。",
+        [("layers", "第 <strong>2</strong> 页")],
+    )
+    rows = "\n".join(render_post_row(site["posts"][key]) for key in site["more_keys"])
+    pages = [
+        {"href": "/", "label": "1", "current": False},
+        {"href": "/page/2/", "label": "2", "current": True},
+    ]
+    pager = render_pager({"href": "/", "label": "上一页"}, None, pages)
+    main = f"""<main id="main" class="wrap page-main">
+ <div class="listing">
+  <div class="post-list">
+{rows}
+  </div>
+  {pager}
+ </div>
+</main>"""
+    return render_shell(old, "page page--more", header, main, head_title="更多文章 - 鱼子酱")
+
+
+def build_search_index(site: dict) -> list[dict]:
+    def searchable_text(prose_html: str) -> str:
+        """只取正文文字；去掉行号、语言标识与复制按钮，避免片段里混入界面文字。"""
+        fragment = BeautifulSoup(prose_html, "lxml")
+        for noise in fragment.select("td.gutter, .code-block__bar"):
+            noise.decompose()
+        return " ".join(fragment.get_text(" ", strip=True).split())
+
+    entries: list[dict] = []
+    for key in site["home_order"]:
+        post = site["posts"][key]
+        entries.append(
+            {
+                "title": post["title"],
+                "link": post["link"],
+                "summary": post["summary"],
+                "category": " / ".join(c["name"] for c in post["categories"]),
+                "date": post["published"],
+                "tags": [t["name"] for t in post["tags"]],
+                "kind": "文章",
+                "text": searchable_text(post["prose_html"]),
+            }
+        )
+    pages = [
+        ("首页", "/", "鱼子酱的次元，个人博客首页。", "首页 鱼子酱 个人博客 最新文章 我的网站 GitHub"),
+        ("归档", "/archives/", "全部文章的时间线归档。", "归档 时间线 全部文章 按时间"),
+        ("分类", "/categories/", "按主题浏览全部分类。", "分类 主题 " + " ".join(c["name"] for c in site["categories"])),
+        ("标签", "/tags/", "按关键词浏览全部标签。", "标签 关键词 " + " ".join(t["name"] for t in site["tags"])),
+        ("关于", "/about/", "关于鱼子酱，以及一段聚魂幡的传说。", "关于 鱼子酱 Ethan Wilkins 聚魂幡 传说 冥主 梓妃"),
+    ]
+    for title, link, summary, text in pages:
+        entries.append({"title": title, "link": link, "summary": summary, "kind": "页面", "text": text})
+    return entries
+
+
+# ───────────────────────────── 入口 ─────────────────────────────
+
+
+def main() -> None:
+    sys.stdout.reconfigure(encoding="utf-8")
+    site = load_site()
+    outputs: dict[str, str] = {}
+    counts = {"post": 0, "archive": 0, "category": 0, "tag": 0, "about": 0, "more": 0}
+    for rel in site["files"]:
+        if POST_RE.match(rel):
+            key = normalize_path(rel[: -len("index.html")])
+            outputs[rel] = render_post(site, site["posts"][key])
+            counts["post"] += 1
+        elif rel == "about/index.html":
+            outputs[rel] = render_about(site)
+            counts["about"] += 1
+        elif rel.startswith("archives/"):
+            outputs[rel] = render_archive(site, rel)
+            counts["archive"] += 1
+        elif rel == "categories/index.html":
+            outputs[rel] = render_categories_index(site)
+        elif rel.startswith("categories/"):
+            outputs[rel] = render_category_detail(site, rel)
+            counts["category"] += 1
+        elif rel == "tags/index.html":
+            outputs[rel] = render_tags_index(site)
+        elif rel.startswith("tags/"):
+            outputs[rel] = render_tag_detail(site, rel)
+            counts["tag"] += 1
+        elif rel == "page/2/index.html":
+            outputs[rel] = render_more(site)
+            counts["more"] += 1
+        else:
+            raise RuntimeError(f"Unhandled page {rel}")
+
+    assert len(outputs) == 56
+    for rel, text in outputs.items():
+        target = ROOT / rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(text, encoding="utf-8", newline="\n")
+
+    index_entries = build_search_index(site)
+    (ROOT / "search-index.json").write_text(
+        json.dumps(index_entries, ensure_ascii=False, separators=(",", ":")), encoding="utf-8", newline="\n"
+    )
+    print(f"已输出 {len(outputs)} 个子页面：{counts}")
+    print(f"搜索索引 {len(index_entries)} 条（{len(site['home_order'])} 篇文章 + {len(index_entries) - len(site['home_order'])} 个页面）")
+    for post in sorted(site["posts"].values(), key=lambda p: p["order"]):
+        print(f"  {post['published']}  {len(post['toc']):2d} 节目录  {post['title']}")
+
+
+if __name__ == "__main__":
+    main()

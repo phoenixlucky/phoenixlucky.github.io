@@ -1,0 +1,8 @@
+# DSH 本地规范与记忆，不入库
+/AGENTS.md
+/MEMORY.md
+
+# 本地缓存与临时验收文件
+/.cache/
+__pycache__/
+*.pyc
