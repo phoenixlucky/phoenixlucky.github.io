@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DrissionPage4.1入门 - 鱼子酱</title>
+<meta name="theme-color" content="#131942">
+  <meta content="DrissionPage 给我的第一印象是「务实」。用一套几乎一致的 API 命令，就能搞定两种最常见的数据获取场景，避免了来回切换工具的麻烦。" name="description"/>
+  <meta content="鱼子酱" name="application-name"/>
+  <meta content="/img/favicon.svg" name="msapplication-TileImage"/>
+  <meta content="yes" name="apple-mobile-web-app-capable"/>
+  <meta content="鱼子酱" name="apple-mobile-web-app-title"/>
+  <meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+  <meta content="blog" property="og:type"/>
+  <meta content="DrissionPage4.1入门" property="og:title"/>
+  <meta content="https://phoenixlucky.github.io/2025/08/05/DrissionPage4.1%E5%85%A5%E9%97%A8/" property="og:url"/>
+  <meta content="鱼子酱" property="og:site_name"/>
+  <meta content="DrissionPage 给我的第一印象是「务实」。用一套几乎一致的 API 命令，就能搞定两种最常见的数据获取场景，避免了来回切换工具的麻烦。" property="og:description"/>
+  <meta content="zh_CN" property="og:locale"/>
+  <meta content="https://phoenixlucky.github.io/img/og_image.webp" property="og:image"/>
+  <meta content="2025-08-05T09:09:40.337771859Z" property="article:published_time"/>
+  <meta content="2025-08-05T09:13:02.227294225Z" property="article:modified_time"/>
+  <meta content="Ethan Wilkins" property="article:author"/>
+  <meta content="爬虫" property="article:tag"/>
+  <meta content="summary" name="twitter:card"/>
+  <meta content="https://phoenixlucky.github.io/img/og_image.webp" property="twitter:image:src"/>
+  <link href="/manifest.json" rel="manifest"/>
+  <link href="https://phoenixlucky.github.io/2025/08/05/DrissionPage4.1%E5%85%A5%E9%97%A8/" rel="canonical"/>
+  <link href="/img/favicon.svg" rel="icon"/>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://phoenixlucky.github.io/2025/08/05/DrissionPage4.1%E5%85%A5%E9%97%A8/"}, "headline": "DrissionPage4.1入门", "image": ["https://phoenixlucky.github.io/img/og_image.webp"], "datePublished": "2025-08-05T09:09:40.337771859Z", "dateModified": "2025-08-05T09:13:02.227294225Z", "author": {"@type": "Person", "name": "Ethan Wilkins"}, "publisher": {"@type": "Organization", "name": "鱼子酱", "logo": {"@type": "ImageObject", "url": "https://phoenixlucky.github.io/img/logo.svg"}}, "description": "DrissionPage 给我的第一印象是「务实」。用一套几乎一致的 API 命令，就能搞定两种最常见的数据获取场景，避免了来回切换工具的麻烦。"}</script>
+<link rel="preload" as="image" href="/img/night.webp" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="/css/subpage.css?v=20261215-14">
+<script src="/js/subpage.js?v=20261215-14" defer></script>
+</head>
+<body class="page page--post" data-search-index="/search-index.json?v=20261215-14">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="reading-progress" aria-hidden="true"><span></span></div>
+<header class="masthead masthead--post">
+ <div class="wrap bar">
+  <a class="brand" href="/"><svg aria-hidden="true" style="stroke:none" viewbox="0 0 32 32"><path d="M3 6h4v2h3v3h12V8h3V6h4v9h2v10h-3v3H4v-3H1V15h2Z" fill="#fff"></path><path d="M3 6h4v2h3v3h5v4H3Z" fill="#ffac69"></path><path d="M29 6h-4v2h-3v3h-4v4h11Z" fill="#77749c"></path><path d="M8 17h3v4H8zm13 0h3v4h-3zm-7 4h4v2h-4z" fill="#292644"></path><path d="M4 22h5v2H4zm19 0h5v2h-5z" fill="#ff98ad"></path></svg>鱼子酱</a>
+  <nav id="nav" class="nav" aria-label="主导航"><a href="/">首页</a><a href="/archives/">归档</a><a href="/categories/">分类</a><a href="/tags/">标签</a><a href="/about/">关于</a></nav>
+  <button class="search" type="button" aria-label="搜索文章" aria-haspopup="dialog" aria-controls="search-dialog" data-search-open><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd>/</kbd></button>
+  <button class="menu" type="button" aria-label="导航菜单" aria-controls="nav" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+ </div>
+ <div class="wrap hero">
+  <nav class="crumbs" aria-label="面包屑"><ol><li><a href="/">首页</a></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></li><li><a href="/categories/">分类</a></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></li><li><a href="/categories/%E7%BC%96%E7%A8%8B%E5%9F%BA%E7%A1%80/">编程基础</a></li></ol></nav>
+  <h1 class="hero__title">DrissionPage4.1入门</h1>
+  <p class="hero__lead">DrissionPage 给我的第一印象是「务实」。用一套几乎一致的 API 命令，就能搞定两种最常见的数据获取场景，避免了来回切换工具的麻烦。</p>
+  <ul class="hero__meta" aria-label="页面信息"><li><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><span><time datetime="2025-08-05">2025-08-05</time></span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>6 分钟读完</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg><span>约 1527 字</span></li></ul>
+ </div>
+</header>
+<main id="main" class="wrap page-main">
+ <div class="post-layout">
+  <article class="post">
+   <div class="post__paper"><details class="toc-mobile">
+ <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><span class="toc-mobile__label">目录</span><span class="toc-mobile__current">共 15 节</span><svg class="toc-mobile__chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></summary>
+ <nav aria-label="文章目录（小屏）"><ol class="toc"><li class="depth-0"><a href="#一-核心定位-当爬虫遇见自动化-合二为一" data-toc-target="一-核心定位-当爬虫遇见自动化-合二为一">📌 一、核心定位：当爬虫遇见自动化，合二为一</a></li><li class="depth-0"><a href="#二-初窥门径-14行代码入门" data-toc-target="二-初窥门径-14行代码入门">🚀 二、初窥门径：14行代码入门</a></li><li class="depth-1"><a href="#1-安装建议" data-toc-target="1-安装建议">1️⃣ 安装建议</a></li><li class="depth-1"><a href="#2-初始化-选你最顺手的方式" data-toc-target="2-初始化-选你最顺手的方式">2️⃣ 初始化（选你最顺手的方式）</a></li><li class="depth-0"><a href="#三-基础三板斧" data-toc-target="三-基础三板斧">🔧 三、基础三板斧</a></li><li class="depth-1"><a href="#1-开门-访问页面" data-toc-target="1-开门-访问页面">1. 开门：访问页面</a></li><li class="depth-1"><a href="#2-定位-精准揪出元素-核心优势" data-toc-target="2-定位-精准揪出元素-核心优势">2. 定位：精准揪出元素（核心优势）</a></li><li class="depth-1"><a href="#3-提取-拿到你想要的数据" data-toc-target="3-提取-拿到你想要的数据">3. 提取：拿到你想要的数据</a></li><li class="depth-0"><a href="#四-浏览器模式专属技能-自动化核心" data-toc-target="四-浏览器模式专属技能-自动化核心">🖱️ 四、浏览器模式专属技能（自动化核心）</a></li><li class="depth-0"><a href="#五-翻出你的小本本-实用进阶技巧" data-toc-target="五-翻出你的小本本-实用进阶技巧">🧠 五、翻出你的小本本：实用进阶技巧</a></li><li class="depth-1"><a href="#1-浏览器隐身术-参数设置" data-toc-target="1-浏览器隐身术-参数设置">1. 浏览器隐身术：参数设置</a></li><li class="depth-1"><a href="#2-信息复用-状态捕获" data-toc-target="2-信息复用-状态捕获">2. 信息复用：状态捕获</a></li><li class="depth-1"><a href="#3-场景匹配建议-我的决策树" data-toc-target="3-场景匹配建议-我的决策树">3. 📊 场景匹配建议（我的决策树）</a></li><li class="depth-0"><a href="#六-腿部挂件-学习资源导航" data-toc-target="六-腿部挂件-学习资源导航">📚 六、腿部挂件：学习资源导航</a></li><li class="depth-0"><a href="#七-精华速记卡-高频命令一览" data-toc-target="七-精华速记卡-高频命令一览">📌 七、精华速记卡（高频命令一览）</a></li></ol></nav>
+</details>
+<div class="prose"><h2 id="一-核心定位-当爬虫遇见自动化-合二为一">📌 <strong>一、核心定位：当爬虫遇见自动化，合二为一</strong></h2>
+<p><strong>DrissionPage</strong> 给我的第一印象是「务实」。它聪明地把 Python 中两个重量级库 <code>requests</code>（静态抓取） 和 <code>selenium</code>（浏览器操控） 的优点融合了。用一套几乎一致的 API 命令，就能搞定两种最常见的数据获取场景，避免了来回切换工具的麻烦。</p>
+<p><strong>几个直击痛点的优势：</strong></p>
+<ul>
+<li><strong>两套引擎，一个入口：</strong> <code>SessionPage</code> (静态线程，类似Requests) 和 <code>WebPage</code> (浏览器驱动，类似Selenium) 随心切换，甚至能在一个实例 <code>DrissionPage()</code> 里智能自动切换。</li>
+<li><strong>查找元素像翻书一样自然：</strong> 它采用了类似 BeautifulSoup 的类 HTML DOM 遍历方式，定位元素语法比原生 Selenium 的 <code>find_element_by_xxx</code> 直观太多。</li>
+<li><strong>低冗余、高统一：</strong> 不管页面是静态HTML还是JS动态渲染，操作元素的命令是完全一致的（<code>ele()</code>, <code>eles()</code>, <code>.text</code>, <code>.click()</code>等）。</li>
+</ul>
+<h2 id="二-初窥门径-14行代码入门">🚀 <strong>二、初窥门径：14行代码入门</strong></h2>
+<h3 id="1-安装建议"><strong>1️⃣ 安装建议</strong></h3>
+<figure class="code-block" data-lang="bash"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">Bash</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="Bash 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">pip install drissionpage</span><br/></pre></td></tr></table></div></figure>
+<blockquote>
+<p><strong>说句实在的：</strong> 想用浏览器模式做爬取，强烈配合 <code>undetected_chromedriver</code>。它对付反爬基础检测更稳，安装指令是 <code>pip install undetected_chromedriver</code>.</p>
+</blockquote>
+<h3 id="2-初始化-选你最顺手的方式"><strong>2️⃣ 初始化（选你最顺手的方式）</strong></h3>
+<figure class="code-block" data-lang="python"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">Python</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="Python 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/><span class="line">2</span><br/><span class="line">3</span><br/><span class="line">4</span><br/><span class="line">5</span><br/><span class="line">6</span><br/><span class="line">7</span><br/><span class="line">8</span><br/></pre></td><td class="code"><pre><span class="line">from drission import DrissionPage, WebPage, SessionPage</span><br/><span class="line"></span><br/><span class="line"># 懒人全能版 (推荐，根据场景自动选模式)</span><br/><span class="line">dp = DrissionPage()</span><br/><span class="line"></span><br/><span class="line"># 精准控制版</span><br/><span class="line">wp = WebPage()    # 专门操作浏览器（模拟点击、填表单等）</span><br/><span class="line">sp = SessionPage() # 纯HTTP请求，速度快如疾风</span><br/></pre></td></tr></table></div></figure>
+<h2 id="三-基础三板斧">🔧 <strong>三、基础三板斧</strong></h2>
+<h3 id="1-开门-访问页面"><strong>1. 开门：访问页面</strong></h3>
+<figure class="code-block" data-lang="python"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">Python</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="Python 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/><span class="line">2</span><br/><span class="line">3</span><br/></pre></td><td class="code"><pre><span class="line">dp.get('https://example.com')   # 自动模式根据URL识别最优方式</span><br/><span class="line"># wp.get('...')  # 明确浏览器模式</span><br/><span class="line"># sp.get('...')  # 明确静态模式</span><br/></pre></td></tr></table></div></figure>
+<blockquote>
+<p><strong>个人选择逻辑：</strong> 面对纯API、静态页、大并发，选 <code>SessionPage</code>；看到满天飞的JS渲染，需要模拟交互，果断 <code>WebPage</code>。</p>
+</blockquote>
+<h3 id="2-定位-精准揪出元素-核心优势"><strong>2. 定位：精准揪出元素（核心优势）</strong></h3>
+<figure class="code-block" data-lang="python"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">Python</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="Python 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/><span class="line">2</span><br/><span class="line">3</span><br/><span class="line">4</span><br/><span class="line">5</span><br/><span class="line">6</span><br/><span class="line">7</span><br/></pre></td><td class="code"><pre><span class="line"># 查找单个元素 - 语法糖拉满</span><br/><span class="line">title = dp.ele('tag:h1@class="main-title"')   # CSS选择器思路：标签h1且class="main-title"</span><br/><span class="line">login_btn = dp.ele('text:登录')               # 按可见文字精准定位</span><br/><span class="line">search_box = dp.ele('@id="searchInput"')      # 简洁版ID定位 (@相当于id:)</span><br/><span class="line"></span><br/><span class="line"># 查找元素列表</span><br/><span class="line">items = dp.eles('tag:li@class=product-item')  # 所有符合条件的li元素</span><br/></pre></td></tr></table></div></figure>
+<p><strong>支持的定位方式够用且简洁：</strong></p>
+<ul>
+<li><code>tag:div</code> - HTML标签</li>
+<li><code>@id_name</code> 或 <code>id:id_name</code> - 元素ID</li>
+<li><code>class:class_name</code> - CSS类名</li>
+<li><code>text:部分或全文</code> - 文本匹配（超实用！）</li>
+<li><code>css:selector</code> - 完整CSS选择器</li>
+<li><code>xpath:xpath_expression</code> - XPath表达式</li>
+</ul>
+<p>✅ <strong>关键体验：</strong> 这套语法不受底层是 <code>requests</code> 还是 <code>selenium</code> 的影响，<strong>学习成本骤降</strong>。</p>
+<h3 id="3-提取-拿到你想要的数据"><strong>3. 提取：拿到你想要的数据</strong></h3>
+<figure class="code-block" data-lang="python"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">Python</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="Python 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/><span class="line">2</span><br/><span class="line">3</span><br/><span class="line">4</span><br/></pre></td><td class="code"><pre><span class="line">print(title.text)          # 获取元素内文本："欢迎光临"</span><br/><span class="line">print(title.html)          # 获取元素的完整HTML源码</span><br/><span class="line">print(search_box.attr('name'))  # 获取特定属性值，如 'q'</span><br/><span class="line"># .attrs 返回元素所有属性的字典</span><br/></pre></td></tr></table></div></figure>
+<h2 id="四-浏览器模式专属技能-自动化核心">🖱️ <strong>四、浏览器模式专属技能（自动化核心）</strong></h2>
+<p>当你在 <code>WebPage</code>或 <code>DrissionPage</code>(浏览器模式下)，可以玩这些自动化操作：</p>
+<figure class="code-block" data-lang="python"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">Python</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="Python 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/><span class="line">2</span><br/><span class="line">3</span><br/><span class="line">4</span><br/><span class="line">5</span><br/><span class="line">6</span><br/><span class="line">7</span><br/><span class="line">8</span><br/></pre></td><td class="code"><pre><span class="line"># 精准点击那个“登录”按钮</span><br/><span class="line">login_btn.click()</span><br/><span class="line"></span><br/><span class="line"># 在搜索框填写关键词</span><br/><span class="line">search_box.input('DrissionPage教程')  # 自动清理原内容并输入</span><br/><span class="line"></span><br/><span class="line"># 笃定地等待“验证成功”提示出现（超时10秒）</span><br/><span class="line">dp.wait.ele_display('text:验证成功', timeout=10)</span><br/></pre></td></tr></table></div></figure>
+<h2 id="五-翻出你的小本本-实用进阶技巧">🧠 <strong>五、翻出你的小本本：实用进阶技巧</strong></h2>
+<h3 id="1-浏览器隐身术-参数设置"><strong>1. 浏览器隐身术：参数设置</strong></h3>
+<figure class="code-block" data-lang="python"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">Python</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="Python 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/><span class="line">2</span><br/><span class="line">3</span><br/><span class="line">4</span><br/><span class="line">5</span><br/><span class="line">6</span><br/><span class="line">7</span><br/><span class="line">8</span><br/><span class="line">9</span><br/></pre></td><td class="code"><pre><span class="line">from drission import ChromiumOptions  # 专管浏览器配置</span><br/><span class="line"></span><br/><span class="line">co = ChromiumOptions()</span><br/><span class="line">co.set_paths(browser_path='/path/to/chrome')  # 指定Chome执行路径</span><br/><span class="line">co.headless()                                 # 开启无头模式，后台运行</span><br/><span class="line">co.set_download_path('documents/')           # 文件默认保存位置（超省心）</span><br/><span class="line">co.set_argument('--incognito')                # 无痕模式，减少干扰</span><br/><span class="line"></span><br/><span class="line">wp = WebPage(coordinator=co)  # 使用配置好的选项创建浏览器</span><br/></pre></td></tr></table></div></figure>
+<blockquote>
+<p><strong>避坑指南：</strong> <code>set_download_path()</code> 提前设好路径，能规避下载对话框，实现后台静默下载。</p>
+</blockquote>
+<h3 id="2-信息复用-状态捕获"><strong>2. 信息复用：状态捕获</strong></h3>
+<figure class="code-block" data-lang="python"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">Python</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="Python 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/><span class="line">2</span><br/></pre></td><td class="code"><pre><span class="line">current_cookies = wp.cookies  # 获取此行代码执行时浏览器的所有Cookies</span><br/><span class="line">req_headers = wp.headers      # 获取当前请求头 (可用于SessionPage模拟)</span><br/></pre></td></tr></table></div></figure>
+<blockquote>
+<p><strong>实用场景：</strong> 在浏览器采摘细火慢炖获取完登录Cookies后，导入到 <code>SessionPage</code>利用cookie飞速访问后续接口与页面。</p>
+</blockquote>
+<h3 id="3-场景匹配建议-我的决策树"><strong>3. 📊 场景匹配建议（我的决策树）</strong></h3>
+<p aria-hidden="true" class="table-hint">← 表格可左右滚动 →</p><div aria-label="数据表格，可横向滚动" class="table-scroll" role="group" tabindex="0"><table>
+<thead>
+<tr>
+<th><strong>任务类型</strong></th>
+<th><strong>首选模式</strong></th>
+<th><strong>为什么</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>纯 API 接口调用</strong></td>
+<td><code>SessionPage</code></td>
+<td>速度碾压，资源消耗低</td>
+</tr>
+<tr>
+<td><strong>页面大量 JS 动态渲染</strong></td>
+<td><code>WebPage</code></td>
+<td>无头浏览器才能“看到”全部内容</td>
+</tr>
+<tr>
+<td><strong>网页自动签到/操作</strong></td>
+<td><code>WebPage</code></td>
+<td>需要模拟人工点击、输入、跳转</td>
+</tr>
+<tr>
+<td><strong>大批量抓取固定HTML</strong></td>
+<td><code>SessionPage</code></td>
+<td>速度至上，处理简单页面没压力</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>模式切换灵活自如：</strong></p>
+<figure class="code-block" data-lang="python"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">Python</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="Python 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/><span class="line">2</span><br/><span class="line">3</span><br/></pre></td><td class="code"><pre><span class="line"># 同一个 `dp` 对象中 (DrissionPage)，能随时按需变身：</span><br/><span class="line">dp.set_driver_mode('web')      # 启动或切换到浏览器驱动</span><br/><span class="line">dp.set_driver_mode('session')  # 关闭浏览器，切换回轻量HTTP模式</span><br/></pre></td></tr></table></div></figure>
+<blockquote>
+<p><strong>实际体会：</strong> 处理登录后用Session提速、偶尔切回浏览器破解复杂验证码的场景优化利器。</p>
+</blockquote>
+<h2 id="六-腿部挂件-学习资源导航">📚 <strong>六、腿部挂件：学习资源导航</strong></h2>
+<ul>
+<li><strong>项目源头：</strong><a href="https://github.com/g1879/drissionpage">GitHub - g1879/drissionpage</a> - 看源码，提Issue</li>
+<li><strong>官方手册：</strong><a href="https://g1879.gitee.io/drissionpage-docs/">中文文档站</a> - 最系统全面的语法讲解，必看！</li>
+<li><strong>案例库（官方）：</strong><a href="https://gitee.com/g1879/drissionpage-tutorial">教程合集 (Gitee)</a> - 提供真实场景脚本参考（如登录某站、批量下载）</li>
+</ul>
+<h2 id="七-精华速记卡-高频命令一览">📌 <strong>七、精华速记卡（高频命令一览）</strong></h2>
+<p aria-hidden="true" class="table-hint">← 表格可左右滚动 →</p><div aria-label="数据表格，可横向滚动" class="table-scroll" role="group" tabindex="0"><table>
+<thead>
+<tr>
+<th><strong>操作目的</strong></th>
+<th><strong>代码示例</strong></th>
+<th><strong>备注</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>访问网址</strong></td>
+<td><code>dp.get('https://target.com')</code></td>
+<td>自动模式智能选择</td>
+</tr>
+<tr>
+<td><strong>精准定位</strong></td>
+<td><code>el = dp.ele('text:提交')</code></td>
+<td><code>@id</code> / <code>class:</code> / <code>css:</code>均可</td>
+</tr>
+<tr>
+<td><strong>提取文本</strong></td>
+<td><code>content = el.text</code></td>
+<td>获取可见文字</td>
+</tr>
+<tr>
+<td><strong>触发点击</strong></td>
+<td><code>el.click()</code></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>模拟填报</strong></td>
+<td><code>el.input('姓名')</code></td>
+<td>适用于输入框</td>
+</tr>
+<tr>
+<td><strong>批量捕获</strong></td>
+<td><code>els = dp.eles('.item')</code></td>
+<td>返回符合条件的元素列表</td>
+</tr>
+<tr>
+<td><strong>保存文件</strong></td>
+<td><code>wp.download(file_url, '路径/')</code></td>
+<td><code>WebPage</code>/<code>DrissionPage</code>浏览器模式</td>
+</tr>
+<tr>
+<td><strong>引擎切换</strong></td>
+<td><code>dp.set_driver_mode('session')</code></td>
+<td><code>'web'</code>切至浏览器，<code>'session'</code>变静态</td>
+</tr>
+</tbody>
+</table></div>
+<p>对于厌倦了在 <code>requests</code> 速度与 <code>selenium</code> 全能间反复横跳的开发者，DrissionPage 就是那条「中庸之道」。它提供了一种清爽思路：统一接口，按需调用底层引擎，让爬虫与自动化脚本更加清晰可预期。从内部封装来看，它的设计逻辑真的很 Pythonic —— <strong>Simple is better than complex</strong>. 轻装上阵，效率就是你的通行证。</p></div>
+<footer class="post__footer">
+ <div class="post__taxonomy"><span class="post__taxonomy-label"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.6 13.4 12 22 2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg>标签</span><a class="tag-chip" href="/tags/%E7%88%AC%E8%99%AB/"><span aria-hidden="true">#</span>爬虫</a></div>
+ <div class="post__fineprint"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>作者 Ethan Wilkins</span><span><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>最后更新 <time datetime="2025-08-05">2025-08-05</time></span></div>
+</footer>
+</div>
+   <nav class="post-nav" aria-label="相邻文章"><a class="post-nav__item is-prev" href="/2025/08/06/python%E5%AD%97%E5%85%B8%E4%BC%A0%E5%8F%82/" rel="prev"><span class="post-nav__label is-prev"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>上一篇</span><span class="post-nav__title">python字典传参</span><span class="post-nav__date">2025-08-06</span></a><a class="post-nav__item is-next" href="/2025/05/12/Python%E7%9F%A9%E9%98%B5%E8%AE%A1%E7%AE%97%E5%B8%B8%E7%94%A8%E6%93%8D%E4%BD%9C%E6%80%BB%E7%BB%93/" rel="next"><span class="post-nav__label">下一篇<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span><span class="post-nav__title">Python矩阵计算常用操作总结</span><span class="post-nav__date">2025-05-12</span></a></nav>
+  </article>
+  <aside class="post-rail" aria-label="文章目录">
+ <div class="toc-card">
+  <div class="toc-card__head"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><span>目录</span><span class="toc-card__count">15 节</span></div>
+  <nav aria-label="文章目录"><ol class="toc"><li class="depth-0"><a href="#一-核心定位-当爬虫遇见自动化-合二为一" data-toc-target="一-核心定位-当爬虫遇见自动化-合二为一">📌 一、核心定位：当爬虫遇见自动化，合二为一</a></li><li class="depth-0"><a href="#二-初窥门径-14行代码入门" data-toc-target="二-初窥门径-14行代码入门">🚀 二、初窥门径：14行代码入门</a></li><li class="depth-1"><a href="#1-安装建议" data-toc-target="1-安装建议">1️⃣ 安装建议</a></li><li class="depth-1"><a href="#2-初始化-选你最顺手的方式" data-toc-target="2-初始化-选你最顺手的方式">2️⃣ 初始化（选你最顺手的方式）</a></li><li class="depth-0"><a href="#三-基础三板斧" data-toc-target="三-基础三板斧">🔧 三、基础三板斧</a></li><li class="depth-1"><a href="#1-开门-访问页面" data-toc-target="1-开门-访问页面">1. 开门：访问页面</a></li><li class="depth-1"><a href="#2-定位-精准揪出元素-核心优势" data-toc-target="2-定位-精准揪出元素-核心优势">2. 定位：精准揪出元素（核心优势）</a></li><li class="depth-1"><a href="#3-提取-拿到你想要的数据" data-toc-target="3-提取-拿到你想要的数据">3. 提取：拿到你想要的数据</a></li><li class="depth-0"><a href="#四-浏览器模式专属技能-自动化核心" data-toc-target="四-浏览器模式专属技能-自动化核心">🖱️ 四、浏览器模式专属技能（自动化核心）</a></li><li class="depth-0"><a href="#五-翻出你的小本本-实用进阶技巧" data-toc-target="五-翻出你的小本本-实用进阶技巧">🧠 五、翻出你的小本本：实用进阶技巧</a></li><li class="depth-1"><a href="#1-浏览器隐身术-参数设置" data-toc-target="1-浏览器隐身术-参数设置">1. 浏览器隐身术：参数设置</a></li><li class="depth-1"><a href="#2-信息复用-状态捕获" data-toc-target="2-信息复用-状态捕获">2. 信息复用：状态捕获</a></li><li class="depth-1"><a href="#3-场景匹配建议-我的决策树" data-toc-target="3-场景匹配建议-我的决策树">3. 📊 场景匹配建议（我的决策树）</a></li><li class="depth-0"><a href="#六-腿部挂件-学习资源导航" data-toc-target="六-腿部挂件-学习资源导航">📚 六、腿部挂件：学习资源导航</a></li><li class="depth-0"><a href="#七-精华速记卡-高频命令一览" data-toc-target="七-精华速记卡-高频命令一览">📌 七、精华速记卡（高频命令一览）</a></li></ol></nav>
+ </div>
+</aside>
+ </div>
+</main>
+<footer class="site-footer"><div class="wrap">© 2026 鱼子酱 · Ethan Wilkins</div></footer>
+<dialog id="search-dialog" class="search-dialog" aria-label="搜索文章">
+ <form class="search-form" role="search" novalidate><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" name="q" placeholder="搜索文章或页面" aria-label="搜索文章或页面" autocomplete="off" spellcheck="false" autofocus><button class="search-close" type="button" aria-label="关闭搜索">×</button></form>
+ <div id="search-results" class="search-results" role="region" aria-label="搜索结果"><div class="search-state"><p>启用 JavaScript 后即可搜索。</p></div></div>
+ <div class="search-foot" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div>
+</dialog>
+<button class="to-top" type="button" aria-label="返回顶部" title="返回顶部" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
+</body>
+</html>

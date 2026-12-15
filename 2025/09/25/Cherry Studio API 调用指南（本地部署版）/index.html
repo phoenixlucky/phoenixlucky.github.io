@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cherry Studio API 调用指南（本地部署版） - 鱼子酱</title>
+<meta name="theme-color" content="#131942">
+  <meta content="Cherry Studio API 调用指南（本地部署版） Cherry Studio 提供了一个兼容 OpenAI 标准的本地 API 接口。你可以用 requests 或任何 OpenAI 客户端来调用它。调用流程和 OpenAI 几乎一致，只是地址和模型名称不同。 1. 启动和基础信息 本地服" name="description"/>
+  <meta content="鱼子酱" name="application-name"/>
+  <meta content="/img/favicon.svg" name="msapplication-TileImage"/>
+  <meta content="yes" name="apple-mobile-web-app-capable"/>
+  <meta content="鱼子酱" name="apple-mobile-web-app-title"/>
+  <meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+  <meta content="blog" property="og:type"/>
+  <meta content="Cherry Studio API 调用指南（本地部署版）" property="og:title"/>
+  <meta content="https://phoenixlucky.github.io/2025/09/25/Cherry%20Studio%20API%20%E8%B0%83%E7%94%A8%E6%8C%87%E5%8D%97%EF%BC%88%E6%9C%AC%E5%9C%B0%E9%83%A8%E7%BD%B2%E7%89%88%EF%BC%89/" property="og:url"/>
+  <meta content="鱼子酱" property="og:site_name"/>
+  <meta content="Cherry Studio API 调用指南（本地部署版） Cherry Studio 提供了一个兼容 OpenAI 标准的本地 API 接口。你可以用 requests 或任何 OpenAI 客户端来调用它。调用流程和 OpenAI 几乎一致，只是地址和模型名称不同。 1. 启动和基础信息 本地服" property="og:description"/>
+  <meta content="zh_CN" property="og:locale"/>
+  <meta content="https://phoenixlucky.github.io/img/og_image.webp" property="og:image"/>
+  <meta content="2025-09-25T07:34:35.997414360Z" property="article:published_time"/>
+  <meta content="2025-09-25T07:34:35.489258749Z" property="article:modified_time"/>
+  <meta content="Ethan Wilkins" property="article:author"/>
+  <meta content="指令" property="article:tag"/>
+  <meta content="入门" property="article:tag"/>
+  <meta content="AI" property="article:tag"/>
+  <meta content="RAG" property="article:tag"/>
+  <meta content="summary" name="twitter:card"/>
+  <meta content="https://phoenixlucky.github.io/img/og_image.webp" property="twitter:image:src"/>
+  <link href="/manifest.json" rel="manifest"/>
+  <link href="https://phoenixlucky.github.io/2025/09/25/Cherry%20Studio%20API%20%E8%B0%83%E7%94%A8%E6%8C%87%E5%8D%97%EF%BC%88%E6%9C%AC%E5%9C%B0%E9%83%A8%E7%BD%B2%E7%89%88%EF%BC%89/" rel="canonical"/>
+  <link href="/img/favicon.svg" rel="icon"/>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://phoenixlucky.github.io/2025/09/25/Cherry%20Studio%20API%20%E8%B0%83%E7%94%A8%E6%8C%87%E5%8D%97%EF%BC%88%E6%9C%AC%E5%9C%B0%E9%83%A8%E7%BD%B2%E7%89%88%EF%BC%89/"}, "headline": "Cherry Studio API 调用指南（本地部署版）", "image": ["https://phoenixlucky.github.io/img/og_image.webp"], "datePublished": "2025-09-25T07:34:35.997414360Z", "dateModified": "2025-09-25T07:34:35.489258749Z", "author": {"@type": "Person", "name": "Ethan Wilkins"}, "publisher": {"@type": "Organization", "name": "鱼子酱", "logo": {"@type": "ImageObject", "url": "https://phoenixlucky.github.io/img/logo.svg"}}, "description": "Cherry Studio API 调用指南（本地部署版） Cherry Studio 提供了一个兼容 OpenAI 标准的本地 API 接口。你可以用 requests 或任何 OpenAI 客户端来调用它。调用流程和 OpenAI 几乎一致，只是地址和模型名称不同。 1. 启动和基础信息 本地服"}</script>
+<link rel="preload" as="image" href="/img/night.webp" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="/css/subpage.css?v=20261215-14">
+<script src="/js/subpage.js?v=20261215-14" defer></script>
+</head>
+<body class="page page--post" data-search-index="/search-index.json?v=20261215-14">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="reading-progress" aria-hidden="true"><span></span></div>
+<header class="masthead masthead--post">
+ <div class="wrap bar">
+  <a class="brand" href="/"><svg aria-hidden="true" style="stroke:none" viewbox="0 0 32 32"><path d="M3 6h4v2h3v3h12V8h3V6h4v9h2v10h-3v3H4v-3H1V15h2Z" fill="#fff"></path><path d="M3 6h4v2h3v3h5v4H3Z" fill="#ffac69"></path><path d="M29 6h-4v2h-3v3h-4v4h11Z" fill="#77749c"></path><path d="M8 17h3v4H8zm13 0h3v4h-3zm-7 4h4v2h-4z" fill="#292644"></path><path d="M4 22h5v2H4zm19 0h5v2h-5z" fill="#ff98ad"></path></svg>鱼子酱</a>
+  <nav id="nav" class="nav" aria-label="主导航"><a href="/">首页</a><a href="/archives/">归档</a><a href="/categories/">分类</a><a href="/tags/">标签</a><a href="/about/">关于</a></nav>
+  <button class="search" type="button" aria-label="搜索文章" aria-haspopup="dialog" aria-controls="search-dialog" data-search-open><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd>/</kbd></button>
+  <button class="menu" type="button" aria-label="导航菜单" aria-controls="nav" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+ </div>
+ <div class="wrap hero">
+  <nav class="crumbs" aria-label="面包屑"><ol><li><a href="/">首页</a></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></li><li><a href="/categories/">分类</a></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></li><li><a href="/categories/AI%E4%B8%8E%E6%96%B0%E6%8A%80%E6%9C%AF/">AI与新技术</a></li></ol></nav>
+  <h1 class="hero__title">Cherry Studio API 调用指南（本地部署版）</h1>
+  <p class="hero__lead">Cherry Studio 提供了一个兼容 OpenAI 标准的本地 API 接口。</p>
+  <ul class="hero__meta" aria-label="页面信息"><li><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><span><time datetime="2025-09-25">2025-09-25</time></span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>4 分钟读完</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg><span>约 904 字</span></li></ul>
+ </div>
+</header>
+<main id="main" class="wrap page-main">
+ <div class="post-layout">
+  <article class="post">
+   <div class="post__paper"><details class="toc-mobile">
+ <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><span class="toc-mobile__label">目录</span><span class="toc-mobile__current">共 12 节</span><svg class="toc-mobile__chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></summary>
+ <nav aria-label="文章目录（小屏）"><ol class="toc"><li class="depth-1"><a href="#1-启动和基础信息" data-toc-target="1-启动和基础信息">1. 启动和基础信息</a></li><li class="depth-1"><a href="#2-获取可用模型" data-toc-target="2-获取可用模型">2. 获取可用模型</a></li><li class="depth-1"><a href="#3-聊天对话调用示例" data-toc-target="3-聊天对话调用示例">3. 聊天对话调用示例</a></li><li class="depth-0"><a href="#数据结构-schemas-解释" data-toc-target="数据结构-schemas-解释">📦 数据结构（Schemas）解释</a></li><li class="depth-1"><a href="#1-error" data-toc-target="1-error">1. Error</a></li><li class="depth-1"><a href="#2-chatmessage" data-toc-target="2-chatmessage">2. ChatMessage</a></li><li class="depth-1"><a href="#3-chatcompletionrequest" data-toc-target="3-chatcompletionrequest">3. ChatCompletionRequest</a></li><li class="depth-1"><a href="#4-model" data-toc-target="4-model">4. Model</a></li><li class="depth-1"><a href="#5-mcpserver" data-toc-target="5-mcpserver">5. MCPServer</a></li><li class="depth-0"><a href="#常见问题排查" data-toc-target="常见问题排查">✅ 常见问题排查</a></li><li class="depth-0"><a href="#快速调用流程总结" data-toc-target="快速调用流程总结">📌 快速调用流程总结</a></li><li class="depth-0"><a href="#可选增强方案" data-toc-target="可选增强方案">🧭 可选增强方案</a></li></ol></nav>
+</details>
+<div class="prose">
+<p>Cherry Studio 提供了一个兼容 OpenAI 标准的本地 API 接口。你可以用 <code>requests</code> 或任何 OpenAI 客户端来调用它。调用流程和 OpenAI 几乎一致，只是地址和模型名称不同。</p>
+<hr/>
+<h3 id="1-启动和基础信息" tabindex="-1">1. 启动和基础信息</h3>
+<ul>
+<li><strong>本地服务地址</strong>（默认）：</li>
+</ul>
+<figure class="code-block" data-lang="text"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">纯文本</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="纯文本 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">http://localhost:23333/v1</span><br/></pre></td></tr></table></div></figure>
+<ul>
+<li><strong>常用接口：</strong>
+<p aria-hidden="true" class="table-hint">← 表格可左右滚动 →</p><div aria-label="数据表格，可横向滚动" class="table-scroll" role="group" tabindex="0"><table>
+<thead>
+<tr>
+<th>功能</th>
+<th>URL</th>
+<th>方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>获取模型列表</td>
+<td><code>/v1/models</code></td>
+<td>GET</td>
+</tr>
+<tr>
+<td>聊天对话</td>
+<td><code>/v1/chat/completions</code></td>
+<td>POST</td>
+</tr>
+</tbody>
+</table></div>
+</li>
+<li><strong>鉴权方式：</strong><br/>
+所有请求都必须带上 <code>Authorization</code> 头：</li>
+</ul>
+<figure class="code-block" data-lang="python"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">Python</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="Python 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">"Authorization": "Bearer &lt;你的 Cherry Studio API Key&gt;"</span><br/></pre></td></tr></table></div></figure>
+<hr/>
+<h3 id="2-获取可用模型" tabindex="-1">2. 获取可用模型</h3>
+<p>示例代码：</p>
+<figure class="code-block" data-lang="python"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">Python</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="Python 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/><span class="line">2</span><br/><span class="line">3</span><br/><span class="line">4</span><br/><span class="line">5</span><br/><span class="line">6</span><br/><span class="line">7</span><br/><span class="line">8</span><br/><span class="line">9</span><br/><span class="line">10</span><br/></pre></td><td class="code"><pre><span class="line">import requests</span><br/><span class="line"></span><br/><span class="line">url = "http://localhost:23333/v1/models"</span><br/><span class="line">headers = {</span><br/><span class="line">    "Authorization": "Bearer cs-sk-xxxxxx",</span><br/><span class="line">    "Content-Type": "application/json"</span><br/><span class="line">}</span><br/><span class="line"></span><br/><span class="line">resp = requests.get(url, headers=headers)</span><br/><span class="line">print(resp.json())</span><br/></pre></td></tr></table></div></figure>
+<p><strong>响应示例：</strong></p>
+<figure class="code-block" data-lang="json"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">JSON</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="JSON 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/><span class="line">2</span><br/><span class="line">3</span><br/><span class="line">4</span><br/><span class="line">5</span><br/><span class="line">6</span><br/><span class="line">7</span><br/><span class="line">8</span><br/><span class="line">9</span><br/><span class="line">10</span><br/><span class="line">11</span><br/></pre></td><td class="code"><pre><span class="line">{</span><br/><span class="line">  "object": "list",</span><br/><span class="line">  "data": [</span><br/><span class="line">    {</span><br/><span class="line">      "id": "openrouter:tencent/hunyuan-a13b-instruct:free",</span><br/><span class="line">      "object": "model",</span><br/><span class="line">      "created": 1720000000,</span><br/><span class="line">      "owned_by": "tencent"</span><br/><span class="line">    }</span><br/><span class="line">  ]</span><br/><span class="line">}</span><br/></pre></td></tr></table></div></figure>
+<p>这意味着你可以用 <code>"model": "openrouter:tencent/hunyuan-a13b-instruct:free"</code> 来发起对话。</p>
+<hr/>
+<h3 id="3-聊天对话调用示例" tabindex="-1">3. 聊天对话调用示例</h3>
+<figure class="code-block" data-lang="python"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">Python</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="Python 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/><span class="line">2</span><br/><span class="line">3</span><br/><span class="line">4</span><br/><span class="line">5</span><br/><span class="line">6</span><br/><span class="line">7</span><br/><span class="line">8</span><br/><span class="line">9</span><br/><span class="line">10</span><br/><span class="line">11</span><br/><span class="line">12</span><br/><span class="line">13</span><br/><span class="line">14</span><br/><span class="line">15</span><br/><span class="line">16</span><br/><span class="line">17</span><br/><span class="line">18</span><br/><span class="line">19</span><br/><span class="line">20</span><br/><span class="line">21</span><br/></pre></td><td class="code"><pre><span class="line">import requests</span><br/><span class="line">import json</span><br/><span class="line"></span><br/><span class="line">url = "http://localhost:23333/v1/chat/completions"</span><br/><span class="line">headers = {</span><br/><span class="line">    "Authorization": "Bearer cs-sk-xxxxxx",</span><br/><span class="line">    "Content-Type": "application/json"</span><br/><span class="line">}</span><br/><span class="line"></span><br/><span class="line">payload = {</span><br/><span class="line">    "model": "openrouter:tencent/hunyuan-a13b-instruct:free",</span><br/><span class="line">    "messages": [</span><br/><span class="line">        {"role": "system", "content": "你是一个文本分析助手"},</span><br/><span class="line">        {"role": "user", "content": "这款耳机音质很好，就是有点贵"}</span><br/><span class="line">    ],</span><br/><span class="line">    "temperature": 0.7,</span><br/><span class="line">    "max_tokens": 512</span><br/><span class="line">}</span><br/><span class="line"></span><br/><span class="line">resp = requests.post(url, headers=headers, json=payload)</span><br/><span class="line">print(json.dumps(resp.json(), indent=2, ensure_ascii=False))</span><br/></pre></td></tr></table></div></figure>
+<p><strong>响应示例：</strong></p>
+<figure class="code-block" data-lang="json"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">JSON</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="JSON 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/><span class="line">2</span><br/><span class="line">3</span><br/><span class="line">4</span><br/><span class="line">5</span><br/><span class="line">6</span><br/><span class="line">7</span><br/><span class="line">8</span><br/><span class="line">9</span><br/><span class="line">10</span><br/><span class="line">11</span><br/><span class="line">12</span><br/><span class="line">13</span><br/><span class="line">14</span><br/><span class="line">15</span><br/><span class="line">16</span><br/></pre></td><td class="code"><pre><span class="line">{</span><br/><span class="line">  "id": "chatcmpl-123",</span><br/><span class="line">  "object": "chat.completion",</span><br/><span class="line">  "created": 1720001234,</span><br/><span class="line">  "model": "openrouter:tencent/hunyuan-a13b-instruct:free",</span><br/><span class="line">  "choices": [</span><br/><span class="line">    {</span><br/><span class="line">      "index": 0,</span><br/><span class="line">      "message": {</span><br/><span class="line">        "role": "assistant",</span><br/><span class="line">        "content": "标准表达：音质出色，但价格偏高。\n评价分类：轻微负面"</span><br/><span class="line">      },</span><br/><span class="line">      "finish_reason": "stop"</span><br/><span class="line">    }</span><br/><span class="line">  ]</span><br/><span class="line">}</span><br/></pre></td></tr></table></div></figure>
+<hr/>
+<h2 id="数据结构-schemas-解释" tabindex="-1">📦 数据结构（Schemas）解释</h2>
+<p>Cherry Studio 遵循 OpenAI 的标准结构，以下是主要的对象含义：</p>
+<hr/>
+<h3 id="1-error" tabindex="-1">1. <code>Error</code></h3>
+<p>错误响应的标准结构：</p>
+<figure class="code-block" data-lang="json"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">JSON</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="JSON 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/><span class="line">2</span><br/><span class="line">3</span><br/><span class="line">4</span><br/><span class="line">5</span><br/><span class="line">6</span><br/><span class="line">7</span><br/></pre></td><td class="code"><pre><span class="line">{</span><br/><span class="line">  "error": {</span><br/><span class="line">    "message": "Provider not found",</span><br/><span class="line">    "type": "invalid_request_error",</span><br/><span class="line">    "code": "provider_not_found"</span><br/><span class="line">  }</span><br/><span class="line">}</span><br/></pre></td></tr></table></div></figure>
+<ul>
+<li><code>message</code>: 错误说明</li>
+<li><code>type</code>: 错误类型（如 <code>invalid_request_error</code>）</li>
+<li><code>code</code>: 可用于判断错误原因</li>
+</ul>
+<hr/>
+<h3 id="2-chatmessage" tabindex="-1">2. <code>ChatMessage</code></h3>
+<p>单条对话消息对象：</p>
+<figure class="code-block" data-lang="json"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">JSON</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="JSON 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/><span class="line">2</span><br/><span class="line">3</span><br/><span class="line">4</span><br/><span class="line">5</span><br/><span class="line">6</span><br/></pre></td><td class="code"><pre><span class="line">{</span><br/><span class="line">  "role": "user",            // 可选: system, user, assistant, tool</span><br/><span class="line">  "content": "你好",          // 消息内容</span><br/><span class="line">  "name": "optional_name",   // 可选：消息来源的名称</span><br/><span class="line">  "tool_calls": []           // 可选：工具调用（高级功能）</span><br/><span class="line">}</span><br/></pre></td></tr></table></div></figure>
+<hr/>
+<h3 id="3-chatcompletionrequest" tabindex="-1">3. <code>ChatCompletionRequest</code></h3>
+<p>发送到 <code>/v1/chat/completions</code> 的请求体：</p>
+<figure class="code-block" data-lang="json"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">JSON</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="JSON 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/><span class="line">2</span><br/><span class="line">3</span><br/><span class="line">4</span><br/><span class="line">5</span><br/><span class="line">6</span><br/><span class="line">7</span><br/><span class="line">8</span><br/><span class="line">9</span><br/><span class="line">10</span><br/><span class="line">11</span><br/></pre></td><td class="code"><pre><span class="line">{</span><br/><span class="line">  "model": "openrouter:tencent/hunyuan-a13b-instruct:free", // 必填：模型ID</span><br/><span class="line">  "messages": [                                             // 必填：消息列表</span><br/><span class="line">    {"role": "system", "content": "你是助手"},</span><br/><span class="line">    {"role": "user", "content": "推荐一款耳机"}</span><br/><span class="line">  ],</span><br/><span class="line">  "temperature": 0.7,     // 可选：回答的随机性</span><br/><span class="line">  "max_tokens": 512,      // 可选：最大返回字数</span><br/><span class="line">  "stream": false,        // 可选：是否流式输出</span><br/><span class="line">  "tools": []             // 可选：工具调用扩展</span><br/><span class="line">}</span><br/></pre></td></tr></table></div></figure>
+<hr/>
+<h3 id="4-model" tabindex="-1">4. <code>Model</code></h3>
+<p>模型信息对象（来自 <code>/v1/models</code>）：</p>
+<figure class="code-block" data-lang="json"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">JSON</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="JSON 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/><span class="line">2</span><br/><span class="line">3</span><br/><span class="line">4</span><br/><span class="line">5</span><br/><span class="line">6</span><br/></pre></td><td class="code"><pre><span class="line">{</span><br/><span class="line">  "id": "openrouter:tencent/hunyuan-a13b-instruct:free",</span><br/><span class="line">  "object": "model",</span><br/><span class="line">  "created": 1720000000,</span><br/><span class="line">  "owned_by": "tencent"</span><br/><span class="line">}</span><br/></pre></td></tr></table></div></figure>
+<hr/>
+<h3 id="5-mcpserver" tabindex="-1">5. <code>MCPServer</code></h3>
+<p>Cherry Studio 内部 MCP 插件服务器的信息（如果你扩展了 MCP 功能才会用到）：</p>
+<figure class="code-block" data-lang="json"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">JSON</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="JSON 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/><span class="line">2</span><br/><span class="line">3</span><br/><span class="line">4</span><br/><span class="line">5</span><br/><span class="line">6</span><br/><span class="line">7</span><br/><span class="line">8</span><br/><span class="line">9</span><br/><span class="line">10</span><br/></pre></td><td class="code"><pre><span class="line">{</span><br/><span class="line">  "id": "mcp-01",</span><br/><span class="line">  "name": "商品分析插件",</span><br/><span class="line">  "command": "python plugin.py",</span><br/><span class="line">  "args": ["--fast"],</span><br/><span class="line">  "env": {</span><br/><span class="line">    "API_KEY": "xxxx"</span><br/><span class="line">  },</span><br/><span class="line">  "disabled": false</span><br/><span class="line">}</span><br/></pre></td></tr></table></div></figure>
+<ul>
+<li><code>id</code>: 插件 ID</li>
+<li><code>name</code>: 插件名称</li>
+<li><code>command</code>: 启动命令</li>
+<li><code>args</code>: 启动参数</li>
+<li><code>env</code>: 环境变量</li>
+<li><code>disabled</code>: 是否禁用</li>
+</ul>
+<hr/>
+<h2 id="常见问题排查" tabindex="-1">✅ 常见问题排查</h2>
+<p aria-hidden="true" class="table-hint">← 表格可左右滚动 →</p><div aria-label="数据表格，可横向滚动" class="table-scroll" role="group" tabindex="0"><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>原因</th>
+<th>解决办法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>provider_not_found</code></td>
+<td>模型名不正确或未启用</td>
+<td>用 <code>/v1/models</code> 检查模型 ID</td>
+</tr>
+<tr>
+<td><code>401 Unauthorized</code></td>
+<td>API Key 不对</td>
+<td>检查密钥拼写和前缀</td>
+</tr>
+<tr>
+<td>JSON 解析失败</td>
+<td>模型返回非 JSON 内容</td>
+<td>用正则提取 JSON 部分后再解析</td>
+</tr>
+<tr>
+<td><code>500 Internal Server Error</code></td>
+<td>本地服务异常</td>
+<td>重启 Cherry Studio 服务</td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+<h2 id="快速调用流程总结" tabindex="-1">📌 快速调用流程总结</h2>
+<ol>
+<li>启动 Cherry Studio 并确认本地端口（默认 23333）</li>
+<li>使用 <code>/v1/models</code> 获取可用模型 ID</li>
+<li>用 <code>/v1/chat/completions</code> 发送消息和参数</li>
+<li>解析 <code>choices[0].message.content</code> 获取回复</li>
+<li>（可选）用正则清洗模型输出再 <code>json.loads</code> 解析</li>
+</ol>
+<hr/>
+<h2 id="可选增强方案" tabindex="-1">🧭 可选增强方案</h2>
+<ul>
+<li><strong>异常重试机制</strong>：在网络波动或 JSON 出错时自动重试 2~3 次</li>
+<li><strong>批量调用控制</strong>：每条消息之间 <code>time.sleep(1)</code> 防止被限流</li>
+<li><strong>流式输出支持</strong>：<code>stream=True</code> 可边生成边处理</li>
+<li><strong>工具调用</strong>：通过 <code>tools</code> 字段接入本地函数或外部 API</li>
+</ul></div>
+<footer class="post__footer">
+ <div class="post__taxonomy"><span class="post__taxonomy-label"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.6 13.4 12 22 2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg>标签</span><a class="tag-chip" href="/tags/%E6%8C%87%E4%BB%A4/"><span aria-hidden="true">#</span>指令</a><a class="tag-chip" href="/tags/%E5%85%A5%E9%97%A8/"><span aria-hidden="true">#</span>入门</a><a class="tag-chip" href="/tags/AI/"><span aria-hidden="true">#</span>AI</a><a class="tag-chip" href="/tags/RAG/"><span aria-hidden="true">#</span>RAG</a></div>
+ <div class="post__fineprint"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>作者 Ethan Wilkins</span><span><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>最后更新 <time datetime="2025-09-25">2025-09-25</time></span></div>
+</footer>
+</div>
+   <nav class="post-nav" aria-label="相邻文章"><a class="post-nav__item is-prev" href="/2025/09/28/%E5%8F%A4%E6%96%87%E5%B0%8F%E8%BE%91%EF%BC%9A%E6%A6%82%E5%BF%B5%E4%B8%8E%E5%90%8D%E8%AF%8D/" rel="prev"><span class="post-nav__label is-prev"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>上一篇</span><span class="post-nav__title">古文小辑：概念与名词</span><span class="post-nav__date">2025-09-28</span></a><a class="post-nav__item is-next" href="/2025/09/25/linux%E8%B6%85%E7%BA%A7%E5%91%BD%E4%BB%A4%20%E6%B8%85%E7%90%86/" rel="next"><span class="post-nav__label">下一篇<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span><span class="post-nav__title">linux超级命令 清理</span><span class="post-nav__date">2025-09-25</span></a></nav>
+  </article>
+  <aside class="post-rail" aria-label="文章目录">
+ <div class="toc-card">
+  <div class="toc-card__head"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><span>目录</span><span class="toc-card__count">12 节</span></div>
+  <nav aria-label="文章目录"><ol class="toc"><li class="depth-1"><a href="#1-启动和基础信息" data-toc-target="1-启动和基础信息">1. 启动和基础信息</a></li><li class="depth-1"><a href="#2-获取可用模型" data-toc-target="2-获取可用模型">2. 获取可用模型</a></li><li class="depth-1"><a href="#3-聊天对话调用示例" data-toc-target="3-聊天对话调用示例">3. 聊天对话调用示例</a></li><li class="depth-0"><a href="#数据结构-schemas-解释" data-toc-target="数据结构-schemas-解释">📦 数据结构（Schemas）解释</a></li><li class="depth-1"><a href="#1-error" data-toc-target="1-error">1. Error</a></li><li class="depth-1"><a href="#2-chatmessage" data-toc-target="2-chatmessage">2. ChatMessage</a></li><li class="depth-1"><a href="#3-chatcompletionrequest" data-toc-target="3-chatcompletionrequest">3. ChatCompletionRequest</a></li><li class="depth-1"><a href="#4-model" data-toc-target="4-model">4. Model</a></li><li class="depth-1"><a href="#5-mcpserver" data-toc-target="5-mcpserver">5. MCPServer</a></li><li class="depth-0"><a href="#常见问题排查" data-toc-target="常见问题排查">✅ 常见问题排查</a></li><li class="depth-0"><a href="#快速调用流程总结" data-toc-target="快速调用流程总结">📌 快速调用流程总结</a></li><li class="depth-0"><a href="#可选增强方案" data-toc-target="可选增强方案">🧭 可选增强方案</a></li></ol></nav>
+ </div>
+</aside>
+ </div>
+</main>
+<footer class="site-footer"><div class="wrap">© 2026 鱼子酱 · Ethan Wilkins</div></footer>
+<dialog id="search-dialog" class="search-dialog" aria-label="搜索文章">
+ <form class="search-form" role="search" novalidate><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" name="q" placeholder="搜索文章或页面" aria-label="搜索文章或页面" autocomplete="off" spellcheck="false" autofocus><button class="search-close" type="button" aria-label="关闭搜索">×</button></form>
+ <div id="search-results" class="search-results" role="region" aria-label="搜索结果"><div class="search-state"><p>启用 JavaScript 后即可搜索。</p></div></div>
+ <div class="search-foot" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div>
+</dialog>
+<button class="to-top" type="button" aria-label="返回顶部" title="返回顶部" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
+</body>
+</html>

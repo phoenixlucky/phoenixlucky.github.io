@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>自动备份数据库三种常见方案 - 鱼子酱</title>
+<meta name="theme-color" content="#131942">
+  <meta content="自动备份数据库三种常见方案 一、结论 最简单可靠的方式是： 用 mysqldump 备份整个数据库（包含所有表）并配合定时任务（如 Windows 任务计划或 Linux cron）自动执行。 不需要单独枚举表名。 二、实现步骤" name="description"/>
+  <meta content="鱼子酱" name="application-name"/>
+  <meta content="/img/favicon.svg" name="msapplication-TileImage"/>
+  <meta content="yes" name="apple-mobile-web-app-capable"/>
+  <meta content="鱼子酱" name="apple-mobile-web-app-title"/>
+  <meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+  <meta content="blog" property="og:type"/>
+  <meta content="自动备份数据库三种常见方案" property="og:title"/>
+  <meta content="https://phoenixlucky.github.io/2025/10/17/%E8%87%AA%E5%8A%A8%E5%A4%87%E4%BB%BD%E6%95%B0%E6%8D%AE%E5%BA%93%E4%B8%89%E7%A7%8D%E5%B8%B8%E8%A7%81%E6%96%B9%E6%A1%88/" property="og:url"/>
+  <meta content="鱼子酱" property="og:site_name"/>
+  <meta content="自动备份数据库三种常见方案 一、结论 最简单可靠的方式是： 用 mysqldump 备份整个数据库（包含所有表）并配合定时任务（如 Windows 任务计划或 Linux cron）自动执行。 不需要单独枚举表名。 二、实现步骤" property="og:description"/>
+  <meta content="zh_CN" property="og:locale"/>
+  <meta content="https://phoenixlucky.github.io/img/og_image.webp" property="og:image"/>
+  <meta content="2025-10-17T03:44:45.103431253Z" property="article:published_time"/>
+  <meta content="2025-10-17T03:44:45.001142615Z" property="article:modified_time"/>
+  <meta content="Ethan Wilkins" property="article:author"/>
+  <meta content="SQL" property="article:tag"/>
+  <meta content="MYSQL" property="article:tag"/>
+  <meta content="数学" property="article:tag"/>
+  <meta content="summary" name="twitter:card"/>
+  <meta content="https://phoenixlucky.github.io/img/og_image.webp" property="twitter:image:src"/>
+  <link href="/manifest.json" rel="manifest"/>
+  <link href="https://phoenixlucky.github.io/2025/10/17/%E8%87%AA%E5%8A%A8%E5%A4%87%E4%BB%BD%E6%95%B0%E6%8D%AE%E5%BA%93%E4%B8%89%E7%A7%8D%E5%B8%B8%E8%A7%81%E6%96%B9%E6%A1%88/" rel="canonical"/>
+  <link href="/img/favicon.svg" rel="icon"/>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://phoenixlucky.github.io/2025/10/17/%E8%87%AA%E5%8A%A8%E5%A4%87%E4%BB%BD%E6%95%B0%E6%8D%AE%E5%BA%93%E4%B8%89%E7%A7%8D%E5%B8%B8%E8%A7%81%E6%96%B9%E6%A1%88/"}, "headline": "自动备份数据库三种常见方案", "image": ["https://phoenixlucky.github.io/img/og_image.webp"], "datePublished": "2025-10-17T03:44:45.103431253Z", "dateModified": "2025-10-17T03:44:45.001142615Z", "author": {"@type": "Person", "name": "Ethan Wilkins"}, "publisher": {"@type": "Organization", "name": "鱼子酱", "logo": {"@type": "ImageObject", "url": "https://phoenixlucky.github.io/img/logo.svg"}}, "description": "自动备份数据库三种常见方案 一、结论 最简单可靠的方式是： 用 mysqldump 备份整个数据库（包含所有表）并配合定时任务（如 Windows 任务计划或 Linux cron）自动执行。 不需要单独枚举表名。 二、实现步骤"}</script>
+<link rel="preload" as="image" href="/img/night.webp" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="/css/subpage.css?v=20261215-14">
+<script src="/js/subpage.js?v=20261215-14" defer></script>
+</head>
+<body class="page page--post" data-search-index="/search-index.json?v=20261215-14">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="reading-progress" aria-hidden="true"><span></span></div>
+<header class="masthead masthead--post">
+ <div class="wrap bar">
+  <a class="brand" href="/"><svg aria-hidden="true" style="stroke:none" viewbox="0 0 32 32"><path d="M3 6h4v2h3v3h12V8h3V6h4v9h2v10h-3v3H4v-3H1V15h2Z" fill="#fff"></path><path d="M3 6h4v2h3v3h5v4H3Z" fill="#ffac69"></path><path d="M29 6h-4v2h-3v3h-4v4h11Z" fill="#77749c"></path><path d="M8 17h3v4H8zm13 0h3v4h-3zm-7 4h4v2h-4z" fill="#292644"></path><path d="M4 22h5v2H4zm19 0h5v2h-5z" fill="#ff98ad"></path></svg>鱼子酱</a>
+  <nav id="nav" class="nav" aria-label="主导航"><a href="/">首页</a><a href="/archives/">归档</a><a href="/categories/">分类</a><a href="/tags/">标签</a><a href="/about/">关于</a></nav>
+  <button class="search" type="button" aria-label="搜索文章" aria-haspopup="dialog" aria-controls="search-dialog" data-search-open><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd>/</kbd></button>
+  <button class="menu" type="button" aria-label="导航菜单" aria-controls="nav" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+ </div>
+ <div class="wrap hero">
+  <nav class="crumbs" aria-label="面包屑"><ol><li><a href="/">首页</a></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></li><li><a href="/categories/">分类</a></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></li><li><a href="/categories/%E7%BC%96%E7%A8%8B%E5%9F%BA%E7%A1%80/">编程基础</a></li></ol></nav>
+  <h1 class="hero__title">自动备份数据库三种常见方案</h1>
+  <p class="hero__lead">一、结论 最简单可靠的方式是： 用 mysqldump 备份整个数据库（包含所有表）并配合定时任务（如 Windows 任务计划或 Linux cron）…</p>
+  <ul class="hero__meta" aria-label="页面信息"><li><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><span><time datetime="2025-10-17">2025-10-17</time></span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>2 分钟读完</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg><span>约 412 字</span></li></ul>
+ </div>
+</header>
+<main id="main" class="wrap page-main">
+ <div class="post-layout">
+  <article class="post">
+   <div class="post__paper"><details class="toc-mobile">
+ <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><span class="toc-mobile__label">目录</span><span class="toc-mobile__current">共 8 节</span><svg class="toc-mobile__chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></summary>
+ <nav aria-label="文章目录（小屏）"><ol class="toc"><li class="depth-0"><a href="#一-结论" data-toc-target="一-结论">一、结论</a></li><li class="depth-0"><a href="#二-实现步骤" data-toc-target="二-实现步骤">二、实现步骤</a></li><li class="depth-1"><a href="#1-用-mysqldump-备份全部表" data-toc-target="1-用-mysqldump-备份全部表">1. 用 mysqldump 备份全部表</a></li><li class="depth-1"><a href="#2-在-windows-下定时执行" data-toc-target="2-在-windows-下定时执行">2. 在 Windows 下定时执行</a></li><li class="depth-1"><a href="#3-在-linux-下定时执行" data-toc-target="3-在-linux-下定时执行">3. 在 Linux 下定时执行</a></li><li class="depth-1"><a href="#4-如果想每个表单独保存" data-toc-target="4-如果想每个表单独保存">4. 如果想每个表单独保存</a></li><li class="depth-0"><a href="#三-可选方案" data-toc-target="三-可选方案">三、可选方案</a></li><li class="depth-0"><a href="#四-可执行摘要" data-toc-target="四-可执行摘要">四、可执行摘要</a></li></ol></nav>
+</details>
+<div class="prose">
+<hr/>
+<h2 id="一-结论" tabindex="-1">一、结论</h2>
+<p>最简单可靠的方式是：<br/>
+<strong>用 <code>mysqldump</code> 备份整个数据库（包含所有表）并配合定时任务（如 Windows 任务计划或 Linux cron）自动执行。</strong><br/>
+不需要单独枚举表名。</p>
+<hr/>
+<h2 id="二-实现步骤" tabindex="-1">二、实现步骤</h2>
+<h3 id="1-用-mysqldump-备份全部表" tabindex="-1">1. 用 <code>mysqldump</code> 备份全部表</h3>
+<figure class="code-block" data-lang="bash"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">Bash</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="Bash 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">mysqldump -u 用户名 -p密码 数据库名 &gt; /backup/db_$(date +"%Y%m%d_%H%M%S").sql</span><br/></pre></td></tr></table></div></figure>
+<p><strong>说明：</strong></p>
+<ul>
+<li><code>-u</code>：用户名</li>
+<li><code>-p</code>：密码（可写为 <code>-pYourPassword</code>）</li>
+<li><code>数据库名</code>：要备份的数据库</li>
+<li><code>&gt; ...</code>：输出到带日期的文件</li>
+</ul>
+<p><strong>示例：</strong></p>
+<figure class="code-block" data-lang="bash"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">Bash</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="Bash 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">mysqldump -u root -p123456 mydb &gt; /backup/mydb_20251017.sql</span><br/></pre></td></tr></table></div></figure>
+<hr/>
+<h3 id="2-在-windows-下定时执行" tabindex="-1">2. 在 Windows 下定时执行</h3>
+<p>新建批处理文件 <code>backup.bat</code>：</p>
+<figure class="code-block" data-lang="bat"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">Batch</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="Batch 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/><span class="line">2</span><br/><span class="line">3</span><br/></pre></td><td class="code"><pre><span class="line">@echo off</span><br/><span class="line">set DATETIME=%date:~0,4%%date:~5,2%%date:~8,2%_%time:~0,2%%time:~3,2%</span><br/><span class="line">mysqldump -u root -p123456 mydb &gt; D:\backup\mydb_%DATETIME%.sql</span><br/></pre></td></tr></table></div></figure>
+<p>然后在「任务计划程序」里创建任务，设置每天自动运行。</p>
+<hr/>
+<h3 id="3-在-linux-下定时执行" tabindex="-1">3. 在 Linux 下定时执行</h3>
+<p>编辑 crontab：</p>
+<figure class="code-block" data-lang="bash"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">Bash</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="Bash 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">crontab -e</span><br/></pre></td></tr></table></div></figure>
+<p>添加：</p>
+<figure class="code-block" data-lang="bash"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">Bash</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="Bash 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">0 2 * * * mysqldump -u root -p123456 mydb &gt; /backup/mydb_$(date +\%F_\%H-\%M-\%S).sql</span><br/></pre></td></tr></table></div></figure>
+<p>表示每天凌晨 2 点自动备份。</p>
+<hr/>
+<h3 id="4-如果想每个表单独保存" tabindex="-1">4. 如果想每个表单独保存</h3>
+<p>用 shell 或 Python 循环：</p>
+<figure class="code-block" data-lang="bash"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">Bash</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="Bash 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/><span class="line">2</span><br/><span class="line">3</span><br/></pre></td><td class="code"><pre><span class="line">for t in $(mysql -u root -p123456 -Nse 'show tables from mydb'); do</span><br/><span class="line">  mysqldump -u root -p123456 mydb $t &gt; /backup/${t}_$(date +%F).sql</span><br/><span class="line">done</span><br/></pre></td></tr></table></div></figure>
+<hr/>
+<h2 id="三-可选方案" tabindex="-1">三、可选方案</h2>
+<p aria-hidden="true" class="table-hint">← 表格可左右滚动 →</p><div aria-label="数据表格，可横向滚动" class="table-scroll" role="group" tabindex="0"><table>
+<thead>
+<tr>
+<th>方式</th>
+<th>优点</th>
+<th>缺点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mysqldump</code> 整库备份</td>
+<td>简单通用</td>
+<td>文件大</td>
+</tr>
+<tr>
+<td><code>mysqldump</code> 按表备份</td>
+<td>可恢复单表</td>
+<td>生成多个文件</td>
+</tr>
+<tr>
+<td><code>xtrabackup</code></td>
+<td>热备份、速度快</td>
+<td>需安装额外工具</td>
+</tr>
+<tr>
+<td>Python/PowerShell 脚本</td>
+<td>可定制</td>
+<td>稍复杂</td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+<h2 id="四-可执行摘要" tabindex="-1">四、可执行摘要</h2>
+<ol>
+<li>安装好 MySQL 并配置 <code>mysqldump</code> 环境变量。</li>
+<li>建立备份目录。</li>
+<li>写入备份脚本（整库或分表）。</li>
+<li>设置系统定时任务。</li>
+<li>定期测试恢复，确保文件可用。</li>
+</ol></div>
+<footer class="post__footer">
+ <div class="post__taxonomy"><span class="post__taxonomy-label"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.6 13.4 12 22 2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg>标签</span><a class="tag-chip" href="/tags/SQL/"><span aria-hidden="true">#</span>SQL</a><a class="tag-chip" href="/tags/MYSQL/"><span aria-hidden="true">#</span>MYSQL</a><a class="tag-chip" href="/tags/%E6%95%B0%E5%AD%A6/"><span aria-hidden="true">#</span>数学</a></div>
+ <div class="post__fineprint"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>作者 Ethan Wilkins</span><span><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>最后更新 <time datetime="2025-10-17">2025-10-17</time></span></div>
+</footer>
+</div>
+   <nav class="post-nav" aria-label="相邻文章"><a class="post-nav__item is-prev" href="/2025/11/21/AI%E6%8F%90%E7%A4%BA%E8%AF%8D%E6%94%B6%E9%9B%86/" rel="prev"><span class="post-nav__label is-prev"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>上一篇</span><span class="post-nav__title">AI提示词收集</span><span class="post-nav__date">2025-11-21</span></a><a class="post-nav__item is-next" href="/2025/10/09/%E5%A6%82%E4%BD%95%E6%88%90%E4%B8%BA%E4%B8%80%E5%90%8D%E4%BC%98%E7%A7%80%E7%9A%84%E6%8A%95%E8%B5%84%E5%AE%B6/" rel="next"><span class="post-nav__label">下一篇<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span><span class="post-nav__title">如何成为一名优秀的投资家</span><span class="post-nav__date">2025-10-09</span></a></nav>
+  </article>
+  <aside class="post-rail" aria-label="文章目录">
+ <div class="toc-card">
+  <div class="toc-card__head"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><span>目录</span><span class="toc-card__count">8 节</span></div>
+  <nav aria-label="文章目录"><ol class="toc"><li class="depth-0"><a href="#一-结论" data-toc-target="一-结论">一、结论</a></li><li class="depth-0"><a href="#二-实现步骤" data-toc-target="二-实现步骤">二、实现步骤</a></li><li class="depth-1"><a href="#1-用-mysqldump-备份全部表" data-toc-target="1-用-mysqldump-备份全部表">1. 用 mysqldump 备份全部表</a></li><li class="depth-1"><a href="#2-在-windows-下定时执行" data-toc-target="2-在-windows-下定时执行">2. 在 Windows 下定时执行</a></li><li class="depth-1"><a href="#3-在-linux-下定时执行" data-toc-target="3-在-linux-下定时执行">3. 在 Linux 下定时执行</a></li><li class="depth-1"><a href="#4-如果想每个表单独保存" data-toc-target="4-如果想每个表单独保存">4. 如果想每个表单独保存</a></li><li class="depth-0"><a href="#三-可选方案" data-toc-target="三-可选方案">三、可选方案</a></li><li class="depth-0"><a href="#四-可执行摘要" data-toc-target="四-可执行摘要">四、可执行摘要</a></li></ol></nav>
+ </div>
+</aside>
+ </div>
+</main>
+<footer class="site-footer"><div class="wrap">© 2026 鱼子酱 · Ethan Wilkins</div></footer>
+<dialog id="search-dialog" class="search-dialog" aria-label="搜索文章">
+ <form class="search-form" role="search" novalidate><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" name="q" placeholder="搜索文章或页面" aria-label="搜索文章或页面" autocomplete="off" spellcheck="false" autofocus><button class="search-close" type="button" aria-label="关闭搜索">×</button></form>
+ <div id="search-results" class="search-results" role="region" aria-label="搜索结果"><div class="search-state"><p>启用 JavaScript 后即可搜索。</p></div></div>
+ <div class="search-foot" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div>
+</dialog>
+<button class="to-top" type="button" aria-label="返回顶部" title="返回顶部" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
+</body>
+</html>

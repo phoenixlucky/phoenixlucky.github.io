@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>归一化（Normalization） 数据标准化缩放常见方法 - 鱼子酱</title>
+<meta name="theme-color" content="#131942">
+  <meta content="1. Min-Max 归一化（常见） 公式： x′=x−min⁡(x)max⁡(x)−min⁡(x)x' = \frac{x - \min(x)}{\max(x) - \min(x)} 范围：把数据映射到 [0,1] 或其他区间。 优点：直观，保留原始分布比例。 缺点：受极端值影响很大。 2. Z-" name="description"/>
+  <meta content="鱼子酱" name="application-name"/>
+  <meta content="/img/favicon.svg" name="msapplication-TileImage"/>
+  <meta content="yes" name="apple-mobile-web-app-capable"/>
+  <meta content="鱼子酱" name="apple-mobile-web-app-title"/>
+  <meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+  <meta content="blog" property="og:type"/>
+  <meta content="归一化（Normalization） 数据标准化缩放常见方法" property="og:title"/>
+  <meta content="https://phoenixlucky.github.io/2025/09/04/%E5%BD%92%E4%B8%80%E5%8C%96%EF%BC%88Normalization%EF%BC%89%20%E6%95%B0%E6%8D%AE%E6%A0%87%E5%87%86%E5%8C%96%E7%BC%A9%E6%94%BE%E5%B8%B8%E8%A7%81%E6%96%B9%E6%B3%95/" property="og:url"/>
+  <meta content="鱼子酱" property="og:site_name"/>
+  <meta content="1. Min-Max 归一化（常见） 公式： x′=x−min⁡(x)max⁡(x)−min⁡(x)x' = \frac{x - \min(x)}{\max(x) - \min(x)} 范围：把数据映射到 [0,1] 或其他区间。 优点：直观，保留原始分布比例。 缺点：受极端值影响很大。 2. Z-" property="og:description"/>
+  <meta content="zh_CN" property="og:locale"/>
+  <meta content="https://phoenixlucky.github.io/img/og_image.webp" property="og:image"/>
+  <meta content="2025-09-04T07:55:21.417249541Z" property="article:published_time"/>
+  <meta content="2025-09-04T07:56:22.801308251Z" property="article:modified_time"/>
+  <meta content="Ethan Wilkins" property="article:author"/>
+  <meta content="数学" property="article:tag"/>
+  <meta content="SQL" property="article:tag"/>
+  <meta content="数据分析" property="article:tag"/>
+  <meta content="进阶" property="article:tag"/>
+  <meta content="summary" name="twitter:card"/>
+  <meta content="https://phoenixlucky.github.io/img/og_image.webp" property="twitter:image:src"/>
+  <link href="/manifest.json" rel="manifest"/>
+  <link href="https://phoenixlucky.github.io/2025/09/04/%E5%BD%92%E4%B8%80%E5%8C%96%EF%BC%88Normalization%EF%BC%89%20%E6%95%B0%E6%8D%AE%E6%A0%87%E5%87%86%E5%8C%96%E7%BC%A9%E6%94%BE%E5%B8%B8%E8%A7%81%E6%96%B9%E6%B3%95/" rel="canonical"/>
+  <link href="/img/favicon.svg" rel="icon"/>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://phoenixlucky.github.io/2025/09/04/%E5%BD%92%E4%B8%80%E5%8C%96%EF%BC%88Normalization%EF%BC%89%20%E6%95%B0%E6%8D%AE%E6%A0%87%E5%87%86%E5%8C%96%E7%BC%A9%E6%94%BE%E5%B8%B8%E8%A7%81%E6%96%B9%E6%B3%95/"}, "headline": "归一化（Normalization） 数据标准化缩放常见方法", "image": ["https://phoenixlucky.github.io/img/og_image.webp"], "datePublished": "2025-09-04T07:55:21.417249541Z", "dateModified": "2025-09-04T07:56:22.801308251Z", "author": {"@type": "Person", "name": "Ethan Wilkins"}, "publisher": {"@type": "Organization", "name": "鱼子酱", "logo": {"@type": "ImageObject", "url": "https://phoenixlucky.github.io/img/logo.svg"}}, "description": "1. Min-Max 归一化（常见） 公式： x′=x−min⁡(x)max⁡(x)−min⁡(x)x' = \\frac{x - \\min(x)}{\\max(x) - \\min(x)} 范围：把数据映射到 [0,1] 或其他区间。 优点：直观，保留原始分布比例。 缺点：受极端值影响很大。 2. Z-"}</script>
+<link rel="preload" as="image" href="/img/night.webp" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="/css/subpage.css?v=20261215-14">
+<script src="/js/subpage.js?v=20261215-14" defer></script>
+</head>
+<body class="page page--post" data-search-index="/search-index.json?v=20261215-14">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="reading-progress" aria-hidden="true"><span></span></div>
+<header class="masthead masthead--post">
+ <div class="wrap bar">
+  <a class="brand" href="/"><svg aria-hidden="true" style="stroke:none" viewbox="0 0 32 32"><path d="M3 6h4v2h3v3h12V8h3V6h4v9h2v10h-3v3H4v-3H1V15h2Z" fill="#fff"></path><path d="M3 6h4v2h3v3h5v4H3Z" fill="#ffac69"></path><path d="M29 6h-4v2h-3v3h-4v4h11Z" fill="#77749c"></path><path d="M8 17h3v4H8zm13 0h3v4h-3zm-7 4h4v2h-4z" fill="#292644"></path><path d="M4 22h5v2H4zm19 0h5v2h-5z" fill="#ff98ad"></path></svg>鱼子酱</a>
+  <nav id="nav" class="nav" aria-label="主导航"><a href="/">首页</a><a href="/archives/">归档</a><a href="/categories/">分类</a><a href="/tags/">标签</a><a href="/about/">关于</a></nav>
+  <button class="search" type="button" aria-label="搜索文章" aria-haspopup="dialog" aria-controls="search-dialog" data-search-open><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd>/</kbd></button>
+  <button class="menu" type="button" aria-label="导航菜单" aria-controls="nav" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+ </div>
+ <div class="wrap hero">
+  <nav class="crumbs" aria-label="面包屑"><ol><li><a href="/">首页</a></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></li><li><a href="/categories/">分类</a></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></li><li><a href="/categories/%E7%BC%96%E7%A8%8B%E5%9F%BA%E7%A1%80/">编程基础</a></li></ol></nav>
+  <h1 class="hero__title">归一化（Normalization） 数据标准化缩放常见方法</h1>
+  <p class="hero__lead">1. Min-Max 归一化（常见） 公式： x′=x−min⁡(x)max⁡(x)−min⁡(x)x&#x27; = \frac{x - \min(x)}{\ma…</p>
+  <ul class="hero__meta" aria-label="页面信息"><li><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><span><time datetime="2025-09-04">2025-09-04</time></span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>2 分钟读完</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg><span>约 575 字</span></li></ul>
+ </div>
+</header>
+<main id="main" class="wrap page-main">
+ <div class="post-layout">
+  <article class="post">
+   <div class="post__paper"><details class="toc-mobile">
+ <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><span class="toc-mobile__label">目录</span><span class="toc-mobile__current">共 9 节</span><svg class="toc-mobile__chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></summary>
+ <nav aria-label="文章目录（小屏）"><ol class="toc"><li class="depth-0"><a href="#1-min-max-归一化-常见" data-toc-target="1-min-max-归一化-常见">1. Min-Max 归一化（常见）</a></li><li class="depth-0"><a href="#2-z-score-标准化-零均值单位方差" data-toc-target="2-z-score-标准化-零均值单位方差">2. Z-Score 标准化（零均值单位方差）</a></li><li class="depth-0"><a href="#3-小数定标归一化-decimal-scaling" data-toc-target="3-小数定标归一化-decimal-scaling">3. 小数定标归一化（Decimal Scaling）</a></li><li class="depth-0"><a href="#4-log-对数缩放" data-toc-target="4-log-对数缩放">4. Log/对数缩放</a></li><li class="depth-0"><a href="#5-分位数归一化-quantile-normalization" data-toc-target="5-分位数归一化-quantile-normalization">5. 分位数归一化（Quantile Normalization）</a></li><li class="depth-0"><a href="#6-max-abs-缩放" data-toc-target="6-max-abs-缩放">6. Max-Abs 缩放</a></li><li class="depth-0"><a href="#7-robust-scaling-基于中位数和-iqr" data-toc-target="7-robust-scaling-基于中位数和-iqr">7. Robust Scaling（基于中位数和 IQR）</a></li><li class="depth-0"><a href="#8-单位向量归一化-l2-norm" data-toc-target="8-单位向量归一化-l2-norm">8. 单位向量归一化（L2 Norm）</a></li><li class="depth-1"><a href="#sql-里能直接做的" data-toc-target="sql-里能直接做的">SQL 里能直接做的</a></li></ol></nav>
+</details>
+<div class="prose"><h2 id="1-min-max-归一化-常见">1. Min-Max 归一化（常见）</h2>
+<p>公式：</p>
+<p>x′=x−min⁡(x)max⁡(x)−min⁡(x)x' = \frac{x - \min(x)}{\max(x) - \min(x)}</p>
+<ul>
+<li><strong>范围</strong>：把数据映射到 [0,1] 或其他区间。</li>
+<li><strong>优点</strong>：直观，保留原始分布比例。</li>
+<li><strong>缺点</strong>：受极端值影响很大。</li>
+</ul>
+<hr/>
+<h2 id="2-z-score-标准化-零均值单位方差">2. Z-Score 标准化（零均值单位方差）</h2>
+<p>公式：</p>
+<p>x′=x−μσx' = \frac{x - \mu}{\sigma}</p>
+<p>其中 μ\mu 是均值，σ\sigma 是标准差。</p>
+<ul>
+<li><strong>范围</strong>：不固定，但均值 = 0，标准差 = 1。</li>
+<li><strong>优点</strong>：对极值更稳健，常用于机器学习。</li>
+<li><strong>缺点</strong>：数据要近似正态分布时效果最佳。</li>
+</ul>
+<hr/>
+<h2 id="3-小数定标归一化-decimal-scaling">3. 小数定标归一化（Decimal Scaling）</h2>
+<p>公式：</p>
+<p>x′=x10kx' = \frac{x}{10^k}</p>
+<p>其中 kk 取使得 ∣x′∣&lt;1|x'| &lt; 1 的最小整数。</p>
+<ul>
+<li><strong>例子</strong>：如果数据在 [–985, 962]，则取 k=3k=3，数据缩放到 [–0.985, 0.962]。</li>
+<li><strong>优点</strong>：计算快，适合大整数。</li>
+<li><strong>缺点</strong>：不考虑分布特征。</li>
+</ul>
+<hr/>
+<h2 id="4-log-对数缩放">4. Log/对数缩放</h2>
+<p>公式：</p>
+<p>x′=log⁡(x+1)x' = \log(x+1)</p>
+<ul>
+<li><strong>适用</strong>：数据分布极度偏斜（长尾），如收入、点击次数。</li>
+<li><strong>优点</strong>：压缩大值，放大小值。</li>
+<li><strong>缺点</strong>：要求数据非负。</li>
+</ul>
+<hr/>
+<h2 id="5-分位数归一化-quantile-normalization">5. 分位数归一化（Quantile Normalization）</h2>
+<ul>
+<li>方法：将数据映射到分位数（如 0~1 的百分位）。</li>
+<li><strong>例子</strong>：95% 的值 → 0.95。</li>
+<li><strong>适用</strong>：数据分布差异很大，希望结果均匀分布在 [0,1]。</li>
+</ul>
+<hr/>
+<h2 id="6-max-abs-缩放">6. Max-Abs 缩放</h2>
+<p>公式：</p>
+<p>x′=xmax⁡(∣x∣)x' = \frac{x}{\max(|x|)}</p>
+<ul>
+<li><strong>范围</strong>：[-1, 1]。</li>
+<li><strong>适用</strong>：稀疏矩阵（文本 TF-IDF），不破坏稀疏性。</li>
+</ul>
+<hr/>
+<h2 id="7-robust-scaling-基于中位数和-iqr">7. Robust Scaling（基于中位数和 IQR）</h2>
+<p>公式：</p>
+<p>x′=x−median(x)IQR(x)x' = \frac{x - \text{median}(x)}{IQR(x)}</p>
+<p>其中 IQR=Q3−Q1IQR = Q3 - Q1。</p>
+<ul>
+<li><strong>适用</strong>：有极端值时，效果比 Z-Score 更稳健。</li>
+</ul>
+<hr/>
+<h2 id="8-单位向量归一化-l2-norm">8. 单位向量归一化（L2 Norm）</h2>
+<p>公式：</p>
+<p>x′=x∥x∥x' = \frac{x}{|x|}</p>
+<ul>
+<li><strong>适用</strong>：向量（如文本 embedding），保证长度为 1。</li>
+<li><strong>范围</strong>：每个样本向量的范数归一化。</li>
+</ul>
+<hr/>
+<h3 id="sql-里能直接做的">SQL 里能直接做的</h3>
+<ul>
+<li><strong>Min-Max</strong> ✅</li>
+<li><strong>Z-Score</strong> ✅（用 <code>AVG()</code> 和 <code>STDDEV()</code>）</li>
+<li><strong>Max-Abs</strong> ✅</li>
+<li><strong>Decimal Scaling</strong> ✅</li>
+<li><strong>Log 缩放</strong> ✅</li>
+</ul>
+<p>更复杂的（分位数归一化、Robust Scaling、单位向量归一化）通常在 Python/R 里做更方便。</p>
+<hr/>
+<p>✅ <strong>行动建议</strong></p>
+<ul>
+<li>如果只是表内数值清洗 → 用 SQL 做 Min-Max 或 Z-Score。</li>
+<li>如果要喂给机器学习模型 → 推荐 Z-Score 或 Robust。</li>
+<li>如果数据有极端值/偏斜 → 考虑 Log 或分位数。</li>
+<li>如果是文本向量 → 单位向量归一化。</li>
+</ul></div>
+<footer class="post__footer">
+ <div class="post__taxonomy"><span class="post__taxonomy-label"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.6 13.4 12 22 2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg>标签</span><a class="tag-chip" href="/tags/%E6%95%B0%E5%AD%A6/"><span aria-hidden="true">#</span>数学</a><a class="tag-chip" href="/tags/SQL/"><span aria-hidden="true">#</span>SQL</a><a class="tag-chip" href="/tags/%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/"><span aria-hidden="true">#</span>数据分析</a><a class="tag-chip" href="/tags/%E8%BF%9B%E9%98%B6/"><span aria-hidden="true">#</span>进阶</a></div>
+ <div class="post__fineprint"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>作者 Ethan Wilkins</span><span><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>最后更新 <time datetime="2025-09-04">2025-09-04</time></span></div>
+</footer>
+</div>
+   <nav class="post-nav" aria-label="相邻文章"><a class="post-nav__item is-prev" href="/2025/09/05/SQL%20%E6%95%99%E5%AD%A6%E6%96%87%E6%A1%A3%EF%BC%9A%E6%AD%A3%E5%B8%B8%E5%86%99%E6%B3%95%20vs%20%E5%8F%98%E9%87%8F%E5%86%99%E6%B3%95/" rel="prev"><span class="post-nav__label is-prev"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>上一篇</span><span class="post-nav__title">SQL 教学文档：正常写法 vs 变量写法 </span><span class="post-nav__date">2025-09-05</span></a><a class="post-nav__item is-next" href="/2025/09/03/%E5%9C%A8%E5%B8%82%E5%9C%BA%E6%83%85%E7%BB%AA%E5%92%8C%E5%AE%9A%E4%BB%B7%E4%B8%AD%E5%AF%BB%E6%89%BE%E6%9C%BA%E4%BC%9A/" rel="next"><span class="post-nav__label">下一篇<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span><span class="post-nav__title">在市场情绪和定价中寻找机会</span><span class="post-nav__date">2025-09-03</span></a></nav>
+  </article>
+  <aside class="post-rail" aria-label="文章目录">
+ <div class="toc-card">
+  <div class="toc-card__head"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><span>目录</span><span class="toc-card__count">9 节</span></div>
+  <nav aria-label="文章目录"><ol class="toc"><li class="depth-0"><a href="#1-min-max-归一化-常见" data-toc-target="1-min-max-归一化-常见">1. Min-Max 归一化（常见）</a></li><li class="depth-0"><a href="#2-z-score-标准化-零均值单位方差" data-toc-target="2-z-score-标准化-零均值单位方差">2. Z-Score 标准化（零均值单位方差）</a></li><li class="depth-0"><a href="#3-小数定标归一化-decimal-scaling" data-toc-target="3-小数定标归一化-decimal-scaling">3. 小数定标归一化（Decimal Scaling）</a></li><li class="depth-0"><a href="#4-log-对数缩放" data-toc-target="4-log-对数缩放">4. Log/对数缩放</a></li><li class="depth-0"><a href="#5-分位数归一化-quantile-normalization" data-toc-target="5-分位数归一化-quantile-normalization">5. 分位数归一化（Quantile Normalization）</a></li><li class="depth-0"><a href="#6-max-abs-缩放" data-toc-target="6-max-abs-缩放">6. Max-Abs 缩放</a></li><li class="depth-0"><a href="#7-robust-scaling-基于中位数和-iqr" data-toc-target="7-robust-scaling-基于中位数和-iqr">7. Robust Scaling（基于中位数和 IQR）</a></li><li class="depth-0"><a href="#8-单位向量归一化-l2-norm" data-toc-target="8-单位向量归一化-l2-norm">8. 单位向量归一化（L2 Norm）</a></li><li class="depth-1"><a href="#sql-里能直接做的" data-toc-target="sql-里能直接做的">SQL 里能直接做的</a></li></ol></nav>
+ </div>
+</aside>
+ </div>
+</main>
+<footer class="site-footer"><div class="wrap">© 2026 鱼子酱 · Ethan Wilkins</div></footer>
+<dialog id="search-dialog" class="search-dialog" aria-label="搜索文章">
+ <form class="search-form" role="search" novalidate><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" name="q" placeholder="搜索文章或页面" aria-label="搜索文章或页面" autocomplete="off" spellcheck="false" autofocus><button class="search-close" type="button" aria-label="关闭搜索">×</button></form>
+ <div id="search-results" class="search-results" role="region" aria-label="搜索结果"><div class="search-state"><p>启用 JavaScript 后即可搜索。</p></div></div>
+ <div class="search-foot" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div>
+</dialog>
+<button class="to-top" type="button" aria-label="返回顶部" title="返回顶部" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
+</body>
+</html>

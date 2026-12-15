@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>网页元素定位技巧 - 鱼子酱</title>
+<meta name="theme-color" content="#131942">
+  <meta content="网页元素定位技巧 结论 元素定位的核心是：优先语义，其次结构，最后才是位置。 一、定位的基本顺序 原则顺序 属性 ＞ 文本 ＞ 相对结构 ＞ 位置。 原因很简单： 越接近“人理解的含义”，越不容易被改版破坏。" name="description"/>
+  <meta content="鱼子酱" name="application-name"/>
+  <meta content="/img/favicon.svg" name="msapplication-TileImage"/>
+  <meta content="yes" name="apple-mobile-web-app-capable"/>
+  <meta content="鱼子酱" name="apple-mobile-web-app-title"/>
+  <meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+  <meta content="blog" property="og:type"/>
+  <meta content="网页元素定位技巧" property="og:title"/>
+  <meta content="https://phoenixlucky.github.io/2025/12/19/%E7%BD%91%E9%A1%B5%E5%85%83%E7%B4%A0%E5%AE%9A%E4%BD%8D%E6%8A%80%E5%B7%A7/" property="og:url"/>
+  <meta content="鱼子酱" property="og:site_name"/>
+  <meta content="网页元素定位技巧 结论 元素定位的核心是：优先语义，其次结构，最后才是位置。 一、定位的基本顺序 原则顺序 属性 ＞ 文本 ＞ 相对结构 ＞ 位置。 原因很简单： 越接近“人理解的含义”，越不容易被改版破坏。" property="og:description"/>
+  <meta content="zh_CN" property="og:locale"/>
+  <meta content="https://phoenixlucky.github.io/img/og_image.webp" property="og:image"/>
+  <meta content="2025-12-19T03:49:42.099687197Z" property="article:published_time"/>
+  <meta content="2025-12-19T03:49:41.819386593Z" property="article:modified_time"/>
+  <meta content="Ethan Wilkins" property="article:author"/>
+  <meta content="HTML" property="article:tag"/>
+  <meta content="Web" property="article:tag"/>
+  <meta content="爬虫" property="article:tag"/>
+  <meta content="summary" name="twitter:card"/>
+  <meta content="https://phoenixlucky.github.io/img/og_image.webp" property="twitter:image:src"/>
+  <link href="/manifest.json" rel="manifest"/>
+  <link href="https://phoenixlucky.github.io/2025/12/19/%E7%BD%91%E9%A1%B5%E5%85%83%E7%B4%A0%E5%AE%9A%E4%BD%8D%E6%8A%80%E5%B7%A7/" rel="canonical"/>
+  <link href="/img/favicon.svg" rel="icon"/>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://phoenixlucky.github.io/2025/12/19/%E7%BD%91%E9%A1%B5%E5%85%83%E7%B4%A0%E5%AE%9A%E4%BD%8D%E6%8A%80%E5%B7%A7/"}, "headline": "网页元素定位技巧", "image": ["https://phoenixlucky.github.io/img/og_image.webp"], "datePublished": "2025-12-19T03:49:42.099687197Z", "dateModified": "2025-12-19T03:49:41.819386593Z", "author": {"@type": "Person", "name": "Ethan Wilkins"}, "publisher": {"@type": "Organization", "name": "鱼子酱", "logo": {"@type": "ImageObject", "url": "https://phoenixlucky.github.io/img/logo.svg"}}, "description": "网页元素定位技巧 结论 元素定位的核心是：优先语义，其次结构，最后才是位置。 一、定位的基本顺序 原则顺序 属性 ＞ 文本 ＞ 相对结构 ＞ 位置。 原因很简单： 越接近“人理解的含义”，越不容易被改版破坏。"}</script>
+<link rel="preload" as="image" href="/img/night.webp" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="/css/subpage.css?v=20261215-14">
+<script src="/js/subpage.js?v=20261215-14" defer></script>
+</head>
+<body class="page page--post" data-search-index="/search-index.json?v=20261215-14">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="reading-progress" aria-hidden="true"><span></span></div>
+<header class="masthead masthead--post">
+ <div class="wrap bar">
+  <a class="brand" href="/"><svg aria-hidden="true" style="stroke:none" viewbox="0 0 32 32"><path d="M3 6h4v2h3v3h12V8h3V6h4v9h2v10h-3v3H4v-3H1V15h2Z" fill="#fff"></path><path d="M3 6h4v2h3v3h5v4H3Z" fill="#ffac69"></path><path d="M29 6h-4v2h-3v3h-4v4h11Z" fill="#77749c"></path><path d="M8 17h3v4H8zm13 0h3v4h-3zm-7 4h4v2h-4z" fill="#292644"></path><path d="M4 22h5v2H4zm19 0h5v2h-5z" fill="#ff98ad"></path></svg>鱼子酱</a>
+  <nav id="nav" class="nav" aria-label="主导航"><a href="/">首页</a><a href="/archives/">归档</a><a href="/categories/">分类</a><a href="/tags/">标签</a><a href="/about/">关于</a></nav>
+  <button class="search" type="button" aria-label="搜索文章" aria-haspopup="dialog" aria-controls="search-dialog" data-search-open><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd>/</kbd></button>
+  <button class="menu" type="button" aria-label="导航菜单" aria-controls="nav" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+ </div>
+ <div class="wrap hero">
+  <nav class="crumbs" aria-label="面包屑"><ol><li><a href="/">首页</a></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></li><li><a href="/categories/">分类</a></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></li><li><a href="/categories/Web%E5%BC%80%E5%8F%91/">Web开发</a></li></ol></nav>
+  <h1 class="hero__title">网页元素定位技巧</h1>
+  <p class="hero__lead">结论 元素定位的核心是：优先语义，其次结构，最后才是位置。一、定位的基本顺序 原则顺序 属性 ＞ 文本 ＞ 相对结构 ＞ 位置。</p>
+  <ul class="hero__meta" aria-label="页面信息"><li><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><span><time datetime="2025-12-19">2025-12-19</time></span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>2 分钟读完</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg><span>约 485 字</span></li></ul>
+ </div>
+</header>
+<main id="main" class="wrap page-main">
+ <div class="post-layout">
+  <article class="post">
+   <div class="post__paper"><details class="toc-mobile">
+ <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><span class="toc-mobile__label">目录</span><span class="toc-mobile__current">共 15 节</span><svg class="toc-mobile__chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></summary>
+ <nav aria-label="文章目录（小屏）"><ol class="toc"><li class="depth-0"><a href="#一-定位的基本顺序" data-toc-target="一-定位的基本顺序">一、定位的基本顺序</a></li><li class="depth-0"><a href="#二-常用定位技巧-附代码" data-toc-target="二-常用定位技巧-附代码">二、常用定位技巧（附代码）</a></li><li class="depth-1"><a href="#1-用稳定属性定位-首选" data-toc-target="1-用稳定属性定位-首选">1️⃣ 用稳定属性定位（首选）</a></li><li class="depth-1"><a href="#2-用文本定位-适合按钮-标签" data-toc-target="2-用文本定位-适合按钮-标签">2️⃣ 用文本定位（适合按钮、标签）</a></li><li class="depth-1"><a href="#3-限定范围-再向下查找-强烈推荐" data-toc-target="3-限定范围-再向下查找-强烈推荐">3️⃣ 限定范围，再向下查找（强烈推荐）</a></li><li class="depth-1"><a href="#4-用-contains-但要收紧范围" data-toc-target="4-用-contains-但要收紧范围">4️⃣ 用 contains，但要收紧范围</a></li><li class="depth-1"><a href="#5-用-position-但只在-最后一层" data-toc-target="5-用-position-但只在-最后一层">5️⃣ 用 position，但只在“最后一层”</a></li><li class="depth-1"><a href="#6-跳过不稳定层级-用" data-toc-target="6-跳过不稳定层级-用">6️⃣ 跳过不稳定层级，用 //</a></li><li class="depth-1"><a href="#7-多根节点兼容-a-b-测试常见" data-toc-target="7-多根节点兼容-a-b-测试常见">7️⃣ 多根节点兼容（A/B 测试常见）</a></li><li class="depth-1"><a href="#8-利用结构特征-而不是编号" data-toc-target="8-利用结构特征-而不是编号">8️⃣ 利用结构特征，而不是编号</a></li><li class="depth-0"><a href="#三-不同工具的示例" data-toc-target="三-不同工具的示例">三、不同工具的示例</a></li><li class="depth-1"><a href="#selenium-python" data-toc-target="selenium-python">Selenium（Python）</a></li><li class="depth-1"><a href="#playwright-python" data-toc-target="playwright-python">Playwright（Python）</a></li><li class="depth-1"><a href="#影刀-xpath" data-toc-target="影刀-xpath">影刀（XPath）</a></li><li class="depth-0"><a href="#四-常见坑位提醒" data-toc-target="四-常见坑位提醒">四、常见坑位提醒</a></li></ol></nav>
+</details>
+<div class="prose">
+<p><strong>结论</strong><br/>
+元素定位的核心是：优先语义，其次结构，最后才是位置。</p>
+<hr/>
+<h2 id="一-定位的基本顺序" tabindex="-1">一、定位的基本顺序</h2>
+<p><strong>原则顺序</strong><br/>
+属性 ＞ 文本 ＞ 相对结构 ＞ 位置。</p>
+<p>原因很简单：<br/>
+越接近“人理解的含义”，越不容易被改版破坏。</p>
+<hr/>
+<h2 id="二-常用定位技巧-附代码" tabindex="-1">二、常用定位技巧（附代码）</h2>
+<h3 id="1-用稳定属性定位-首选" tabindex="-1">1️⃣ 用稳定属性定位（首选）</h3>
+<p><strong>适用场景</strong><br/>
+有 <code>id</code>、<code>name</code>、<code>data-*</code>、<code>aria-*</code>。</p>
+<p><strong>XPath</strong></p>
+<figure class="code-block" data-lang="xpath"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">XPath</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="XPath 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">//*[@data-testid='review-tab']</span><br/></pre></td></tr></table></div></figure>
+<p><strong>CSS</strong></p>
+<figure class="code-block" data-lang="css"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">CSS</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="CSS 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">[data-testid="review-tab"]</span><br/></pre></td></tr></table></div></figure>
+<p><strong>Selenium（Python）</strong></p>
+<figure class="code-block" data-lang="python"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">Python</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="Python 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">driver.find_element(By.XPATH, "//*[@data-testid='review-tab']")</span><br/></pre></td></tr></table></div></figure>
+<hr/>
+<h3 id="2-用文本定位-适合按钮-标签" tabindex="-1">2️⃣ 用文本定位（适合按钮、标签）</h3>
+<p><strong>注意</strong><br/>
+文本可能有空格，要用 <code>normalize-space()</code>。</p>
+<p><strong>XPath</strong></p>
+<figure class="code-block" data-lang="xpath"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">XPath</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="XPath 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">//button[normalize-space()='Reviews']</span><br/></pre></td></tr></table></div></figure>
+<p>或：</p>
+<figure class="code-block" data-lang="xpath"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">XPath</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="XPath 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">//div[normalize-space(text())='Reviews']</span><br/></pre></td></tr></table></div></figure>
+<hr/>
+<h3 id="3-限定范围-再向下查找-强烈推荐" tabindex="-1">3️⃣ 限定范围，再向下查找（强烈推荐）</h3>
+<p><strong>思想</strong><br/>
+先缩小范围，再精确命中。</p>
+<p><strong>XPath</strong></p>
+<figure class="code-block" data-lang="xpath"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">XPath</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="XPath 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">//*[@id='pdp-main']//button[.//text()='Reviews']</span><br/></pre></td></tr></table></div></figure>
+<p>好处：<br/>
+避免页面其他地方的同名元素。</p>
+<hr/>
+<h3 id="4-用-contains-但要收紧范围" tabindex="-1">4️⃣ 用 contains，但要收紧范围</h3>
+<p><strong>不推荐裸用</strong></p>
+<figure class="code-block" data-lang="xpath"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">XPath</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="XPath 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">//div[contains(text(),'Review')]</span><br/></pre></td></tr></table></div></figure>
+<p><strong>推荐写法</strong></p>
+<figure class="code-block" data-lang="xpath"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">XPath</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="XPath 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">//*[@id='pdp-main']//div[contains(text(),'Review')]</span><br/></pre></td></tr></table></div></figure>
+<hr/>
+<h3 id="5-用-position-但只在-最后一层" tabindex="-1">5️⃣ 用 position，但只在“最后一层”</h3>
+<p><strong>正确用法</strong></p>
+<figure class="code-block" data-lang="xpath"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">XPath</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="XPath 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">//div[@class='list']/div[position()&gt;2]</span><br/></pre></td></tr></table></div></figure>
+<p><strong>错误用法</strong></p>
+<figure class="code-block" data-lang="xpath"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">XPath</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="XPath 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">//div[3]/div[2]/div[5]</span><br/></pre></td></tr></table></div></figure>
+<p>原因：<br/>
+中间层一变，全废。</p>
+<hr/>
+<h3 id="6-跳过不稳定层级-用" tabindex="-1">6️⃣ 跳过不稳定层级，用 //</h3>
+<p><strong>不稳定</strong></p>
+<figure class="code-block" data-lang="xpath"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">XPath</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="XPath 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">//*[@id='app']/div[2]/div/div/div/span/div</span><br/></pre></td></tr></table></div></figure>
+<p><strong>稳定</strong></p>
+<figure class="code-block" data-lang="xpath"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">XPath</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="XPath 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">//*[@id='app']//span/div</span><br/></pre></td></tr></table></div></figure>
+<hr/>
+<h3 id="7-多根节点兼容-a-b-测试常见" tabindex="-1">7️⃣ 多根节点兼容（A/B 测试常见）</h3>
+<p><strong>XPath</strong></p>
+<figure class="code-block" data-lang="xpath"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">XPath</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="XPath 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">//*[@id='app' or @id='pdp-main']//button</span><br/></pre></td></tr></table></div></figure>
+<hr/>
+<h3 id="8-利用结构特征-而不是编号" tabindex="-1">8️⃣ 利用结构特征，而不是编号</h3>
+<p><strong>例子：有两个子 div 的容器</strong></p>
+<figure class="code-block" data-lang="xpath"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">XPath</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="XPath 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">//div[count(div)=2]</span><br/></pre></td></tr></table></div></figure>
+<hr/>
+<h2 id="三-不同工具的示例" tabindex="-1">三、不同工具的示例</h2>
+<h3 id="selenium-python" tabindex="-1">Selenium（Python）</h3>
+<figure class="code-block" data-lang="python"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">Python</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="Python 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/><span class="line">2</span><br/><span class="line">3</span><br/><span class="line">4</span><br/><span class="line">5</span><br/><span class="line">6</span><br/></pre></td><td class="code"><pre><span class="line">from selenium.webdriver.common.by import By</span><br/><span class="line"></span><br/><span class="line">el = driver.find_element(</span><br/><span class="line">    By.XPATH,</span><br/><span class="line">    "//*[@id='pdp-main']//button[.//text()='Reviews']"</span><br/><span class="line">)</span><br/></pre></td></tr></table></div></figure>
+<hr/>
+<h3 id="playwright-python" tabindex="-1">Playwright（Python）</h3>
+<figure class="code-block" data-lang="python"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">Python</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="Python 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">page.locator("text=Reviews").first.click()</span><br/></pre></td></tr></table></div></figure>
+<p>或：</p>
+<figure class="code-block" data-lang="python"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">Python</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="Python 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">page.locator("#pdp-main button", has_text="Reviews").click()</span><br/></pre></td></tr></table></div></figure>
+<hr/>
+<h3 id="影刀-xpath" tabindex="-1">影刀（XPath）</h3>
+<figure class="code-block" data-lang="xpath"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">XPath</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="XPath 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">//*[@id='pdp-main']//div[position()&gt;2]</span><br/></pre></td></tr></table></div></figure>
+<hr/>
+<h2 id="四-常见坑位提醒" tabindex="-1">四、常见坑位提醒</h2>
+<p><strong>1️⃣ 不要依赖 div 层级数量</strong><br/>
+React 一次渲染就会变。</p>
+<p><strong>2️⃣ class 经常是动态的</strong><br/>
+看到 <code>css-xxx-123</code>，直接放弃。</p>
+<p><strong>3️⃣ 文本有国际化风险</strong><br/>
+多语言页面，文本不是长期方案。</p>
+<p><strong>4️⃣ position 只适合列表，不适合布局</strong></p>
+<p><strong>5️⃣ 能不用 XPath，就不用绝对 XPath</strong></p></div>
+<footer class="post__footer">
+ <div class="post__taxonomy"><span class="post__taxonomy-label"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.6 13.4 12 22 2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg>标签</span><a class="tag-chip" href="/tags/HTML/"><span aria-hidden="true">#</span>HTML</a><a class="tag-chip" href="/tags/Web/"><span aria-hidden="true">#</span>Web</a><a class="tag-chip" href="/tags/%E7%88%AC%E8%99%AB/"><span aria-hidden="true">#</span>爬虫</a></div>
+ <div class="post__fineprint"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>作者 Ethan Wilkins</span><span><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>最后更新 <time datetime="2025-12-19">2025-12-19</time></span></div>
+</footer>
+</div>
+   <nav class="post-nav" aria-label="相邻文章"><a class="post-nav__item is-next is-single" href="/2025/11/21/AI%E6%8F%90%E7%A4%BA%E8%AF%8D%E6%94%B6%E9%9B%86/" rel="next"><span class="post-nav__label">下一篇<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span><span class="post-nav__title">AI提示词收集</span><span class="post-nav__date">2025-11-21</span></a></nav>
+  </article>
+  <aside class="post-rail" aria-label="文章目录">
+ <div class="toc-card">
+  <div class="toc-card__head"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><span>目录</span><span class="toc-card__count">15 节</span></div>
+  <nav aria-label="文章目录"><ol class="toc"><li class="depth-0"><a href="#一-定位的基本顺序" data-toc-target="一-定位的基本顺序">一、定位的基本顺序</a></li><li class="depth-0"><a href="#二-常用定位技巧-附代码" data-toc-target="二-常用定位技巧-附代码">二、常用定位技巧（附代码）</a></li><li class="depth-1"><a href="#1-用稳定属性定位-首选" data-toc-target="1-用稳定属性定位-首选">1️⃣ 用稳定属性定位（首选）</a></li><li class="depth-1"><a href="#2-用文本定位-适合按钮-标签" data-toc-target="2-用文本定位-适合按钮-标签">2️⃣ 用文本定位（适合按钮、标签）</a></li><li class="depth-1"><a href="#3-限定范围-再向下查找-强烈推荐" data-toc-target="3-限定范围-再向下查找-强烈推荐">3️⃣ 限定范围，再向下查找（强烈推荐）</a></li><li class="depth-1"><a href="#4-用-contains-但要收紧范围" data-toc-target="4-用-contains-但要收紧范围">4️⃣ 用 contains，但要收紧范围</a></li><li class="depth-1"><a href="#5-用-position-但只在-最后一层" data-toc-target="5-用-position-但只在-最后一层">5️⃣ 用 position，但只在“最后一层”</a></li><li class="depth-1"><a href="#6-跳过不稳定层级-用" data-toc-target="6-跳过不稳定层级-用">6️⃣ 跳过不稳定层级，用 //</a></li><li class="depth-1"><a href="#7-多根节点兼容-a-b-测试常见" data-toc-target="7-多根节点兼容-a-b-测试常见">7️⃣ 多根节点兼容（A/B 测试常见）</a></li><li class="depth-1"><a href="#8-利用结构特征-而不是编号" data-toc-target="8-利用结构特征-而不是编号">8️⃣ 利用结构特征，而不是编号</a></li><li class="depth-0"><a href="#三-不同工具的示例" data-toc-target="三-不同工具的示例">三、不同工具的示例</a></li><li class="depth-1"><a href="#selenium-python" data-toc-target="selenium-python">Selenium（Python）</a></li><li class="depth-1"><a href="#playwright-python" data-toc-target="playwright-python">Playwright（Python）</a></li><li class="depth-1"><a href="#影刀-xpath" data-toc-target="影刀-xpath">影刀（XPath）</a></li><li class="depth-0"><a href="#四-常见坑位提醒" data-toc-target="四-常见坑位提醒">四、常见坑位提醒</a></li></ol></nav>
+ </div>
+</aside>
+ </div>
+</main>
+<footer class="site-footer"><div class="wrap">© 2026 鱼子酱 · Ethan Wilkins</div></footer>
+<dialog id="search-dialog" class="search-dialog" aria-label="搜索文章">
+ <form class="search-form" role="search" novalidate><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" name="q" placeholder="搜索文章或页面" aria-label="搜索文章或页面" autocomplete="off" spellcheck="false" autofocus><button class="search-close" type="button" aria-label="关闭搜索">×</button></form>
+ <div id="search-results" class="search-results" role="region" aria-label="搜索结果"><div class="search-state"><p>启用 JavaScript 后即可搜索。</p></div></div>
+ <div class="search-foot" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div>
+</dialog>
+<button class="to-top" type="button" aria-label="返回顶部" title="返回顶部" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
+</body>
+</html>

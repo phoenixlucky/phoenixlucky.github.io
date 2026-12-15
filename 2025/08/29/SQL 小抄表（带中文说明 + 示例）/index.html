@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SQL 小抄表（带中文说明 + 示例） - 鱼子酱</title>
+<meta name="theme-color" content="#131942">
+  <meta content="SQL 小抄表（带中文说明 + 示例） 1. 基础命令 SELECT：选择要查询的列 SELECT name, salary FROM employees;
+ WHERE：筛选符合条件的记录 SELECT * FROM employees WHERE age &gt; 30;
+&lt;" name="description"/>
+  <meta content="鱼子酱" name="application-name"/>
+  <meta content="/img/favicon.svg" name="msapplication-TileImage"/>
+  <meta content="yes" name="apple-mobile-web-app-capable"/>
+  <meta content="鱼子酱" name="apple-mobile-web-app-title"/>
+  <meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+  <meta content="blog" property="og:type"/>
+  <meta content="SQL 小抄表（带中文说明 + 示例）" property="og:title"/>
+  <meta content="https://phoenixlucky.github.io/2025/08/29/SQL%20%E5%B0%8F%E6%8A%84%E8%A1%A8%EF%BC%88%E5%B8%A6%E4%B8%AD%E6%96%87%E8%AF%B4%E6%98%8E%20%2B%20%E7%A4%BA%E4%BE%8B%EF%BC%89/" property="og:url"/>
+  <meta content="鱼子酱" property="og:site_name"/>
+  <meta content="SQL 小抄表（带中文说明 + 示例） 1. 基础命令 SELECT：选择要查询的列 SELECT name, salary FROM employees;
+ WHERE：筛选符合条件的记录 SELECT * FROM employees WHERE age &gt; 30;
+&lt;" property="og:description"/>
+  <meta content="zh_CN" property="og:locale"/>
+  <meta content="https://phoenixlucky.github.io/img/og_image.webp" property="og:image"/>
+  <meta content="2025-08-29T08:25:52.199393371Z" property="article:published_time"/>
+  <meta content="2025-08-29T08:25:51.945276254Z" property="article:modified_time"/>
+  <meta content="Ethan Wilkins" property="article:author"/>
+  <meta content="数据分析" property="article:tag"/>
+  <meta content="进阶" property="article:tag"/>
+  <meta content="MYSQL" property="article:tag"/>
+  <meta content="SQL" property="article:tag"/>
+  <meta content="summary" name="twitter:card"/>
+  <meta content="https://phoenixlucky.github.io/img/og_image.webp" property="twitter:image:src"/>
+  <link href="/manifest.json" rel="manifest"/>
+  <link href="https://phoenixlucky.github.io/2025/08/29/SQL%20%E5%B0%8F%E6%8A%84%E8%A1%A8%EF%BC%88%E5%B8%A6%E4%B8%AD%E6%96%87%E8%AF%B4%E6%98%8E%20%2B%20%E7%A4%BA%E4%BE%8B%EF%BC%89/" rel="canonical"/>
+  <link href="/img/favicon.svg" rel="icon"/>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://phoenixlucky.github.io/2025/08/29/SQL%20%E5%B0%8F%E6%8A%84%E8%A1%A8%EF%BC%88%E5%B8%A6%E4%B8%AD%E6%96%87%E8%AF%B4%E6%98%8E%20%2B%20%E7%A4%BA%E4%BE%8B%EF%BC%89/"}, "headline": "SQL 小抄表（带中文说明 + 示例）", "image": ["https://phoenixlucky.github.io/img/og_image.webp"], "datePublished": "2025-08-29T08:25:52.199393371Z", "dateModified": "2025-08-29T08:25:51.945276254Z", "author": {"@type": "Person", "name": "Ethan Wilkins"}, "publisher": {"@type": "Organization", "name": "鱼子酱", "logo": {"@type": "ImageObject", "url": "https://phoenixlucky.github.io/img/logo.svg"}}, "description": "SQL 小抄表（带中文说明 + 示例） 1. 基础命令 SELECT：选择要查询的列 SELECT name, salary FROM employees;\n WHERE：筛选符合条件的记录 SELECT * FROM employees WHERE age > 30;\n<"}</script>
+<link rel="preload" as="image" href="/img/night.webp" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="/css/subpage.css?v=20261215-14">
+<script src="/js/subpage.js?v=20261215-14" defer></script>
+</head>
+<body class="page page--post" data-search-index="/search-index.json?v=20261215-14">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="reading-progress" aria-hidden="true"><span></span></div>
+<header class="masthead masthead--post">
+ <div class="wrap bar">
+  <a class="brand" href="/"><svg aria-hidden="true" style="stroke:none" viewbox="0 0 32 32"><path d="M3 6h4v2h3v3h12V8h3V6h4v9h2v10h-3v3H4v-3H1V15h2Z" fill="#fff"></path><path d="M3 6h4v2h3v3h5v4H3Z" fill="#ffac69"></path><path d="M29 6h-4v2h-3v3h-4v4h11Z" fill="#77749c"></path><path d="M8 17h3v4H8zm13 0h3v4h-3zm-7 4h4v2h-4z" fill="#292644"></path><path d="M4 22h5v2H4zm19 0h5v2h-5z" fill="#ff98ad"></path></svg>鱼子酱</a>
+  <nav id="nav" class="nav" aria-label="主导航"><a href="/">首页</a><a href="/archives/">归档</a><a href="/categories/">分类</a><a href="/tags/">标签</a><a href="/about/">关于</a></nav>
+  <button class="search" type="button" aria-label="搜索文章" aria-haspopup="dialog" aria-controls="search-dialog" data-search-open><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd>/</kbd></button>
+  <button class="menu" type="button" aria-label="导航菜单" aria-controls="nav" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+ </div>
+ <div class="wrap hero">
+  <nav class="crumbs" aria-label="面包屑"><ol><li><a href="/">首页</a></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></li><li><a href="/categories/">分类</a></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></li><li><a href="/categories/%E7%BC%96%E7%A8%8B%E5%9F%BA%E7%A1%80/">编程基础</a></li></ol></nav>
+  <h1 class="hero__title">SQL 小抄表（带中文说明 + 示例）</h1>
+  <p class="hero__lead">1. 基础命令 SELECT：选择要查询的列 SELECT name, salary FROM employees; WHERE：筛选符合条件的记录 SE…</p>
+  <ul class="hero__meta" aria-label="页面信息"><li><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><span><time datetime="2025-08-29">2025-08-29</time></span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>4 分钟读完</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg><span>约 960 字</span></li></ul>
+ </div>
+</header>
+<main id="main" class="wrap page-main">
+ <div class="post-layout">
+  <article class="post">
+   <div class="post__paper"><details class="toc-mobile">
+ <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><span class="toc-mobile__label">目录</span><span class="toc-mobile__current">共 15 节</span><svg class="toc-mobile__chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></summary>
+ <nav aria-label="文章目录（小屏）"><ol class="toc"><li class="depth-0"><a href="#1-基础命令" data-toc-target="1-基础命令">1. 基础命令</a></li><li class="depth-0"><a href="#2-数据聚合" data-toc-target="2-数据聚合">2. 数据聚合</a></li><li class="depth-0"><a href="#3-数据修改" data-toc-target="3-数据修改">3. 数据修改</a></li><li class="depth-0"><a href="#4-数据过滤" data-toc-target="4-数据过滤">4. 数据过滤</a></li><li class="depth-0"><a href="#5-排序与限制" data-toc-target="5-排序与限制">5. 排序与限制</a></li><li class="depth-0"><a href="#6-集合操作" data-toc-target="6-集合操作">6. 集合操作</a></li><li class="depth-0"><a href="#7-表连接" data-toc-target="7-表连接">7. 表连接</a></li><li class="depth-0"><a href="#8-索引" data-toc-target="8-索引">8. 索引</a></li><li class="depth-0"><a href="#9-转换函数" data-toc-target="9-转换函数">9. 转换函数</a></li><li class="depth-0"><a href="#10-字符串函数" data-toc-target="10-字符串函数">10. 字符串函数</a></li><li class="depth-0"><a href="#11-空值处理" data-toc-target="11-空值处理">11. 空值处理</a></li><li class="depth-0"><a href="#12-条件函数" data-toc-target="12-条件函数">12. 条件函数</a></li><li class="depth-0"><a href="#13-日期与时间函数" data-toc-target="13-日期与时间函数">13. 日期与时间函数</a></li><li class="depth-0"><a href="#14-子查询" data-toc-target="14-子查询">14. 子查询</a></li><li class="depth-0"><a href="#15-窗口函数" data-toc-target="15-窗口函数">15. 窗口函数</a></li></ol></nav>
+</details>
+<div class="prose">
+<h2 id="1-基础命令" tabindex="-1">1. 基础命令</h2>
+<ul>
+<li>
+<p><strong>SELECT</strong>：选择要查询的列</p>
+<figure class="code-block" data-lang="sql"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">SQL</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="SQL 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">SELECT name, salary FROM employees;</span><br/></pre></td></tr></table></div></figure>
+</li>
+<li>
+<p><strong>WHERE</strong>：筛选符合条件的记录</p>
+<figure class="code-block" data-lang="sql"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">SQL</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="SQL 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">SELECT * FROM employees WHERE age &gt; 30;</span><br/></pre></td></tr></table></div></figure>
+</li>
+<li>
+<p><strong>FROM</strong>：指定数据表</p>
+<figure class="code-block" data-lang="sql"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">SQL</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="SQL 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">SELECT * FROM employees FROM employees;</span><br/></pre></td></tr></table></div></figure>
+</li>
+<li>
+<p><strong>AS (别名)</strong>：给列或表取临时名字</p>
+<figure class="code-block" data-lang="sql"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">SQL</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="SQL 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">SELECT name AS employee_name FROM employees;</span><br/></pre></td></tr></table></div></figure>
+</li>
+<li>
+<p><strong>DISTINCT</strong>：去除重复值</p>
+<figure class="code-block" data-lang="sql"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">SQL</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="SQL 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">SELECT DISTINCT age FROM employees;</span><br/></pre></td></tr></table></div></figure>
+</li>
+</ul>
+<hr/>
+<h2 id="2-数据聚合" tabindex="-1">2. 数据聚合</h2>
+<ul>
+<li>
+<p><strong>COUNT</strong>：统计行数</p>
+<figure class="code-block" data-lang="sql"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">SQL</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="SQL 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">SELECT COUNT(*) FROM employees;</span><br/></pre></td></tr></table></div></figure>
+</li>
+<li>
+<p><strong>SUM</strong>：求和</p>
+<figure class="code-block" data-lang="sql"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">SQL</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="SQL 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">SELECT SUM(salary) FROM employees;</span><br/></pre></td></tr></table></div></figure>
+</li>
+<li>
+<p><strong>AVG</strong>：平均值</p>
+<figure class="code-block" data-lang="sql"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">SQL</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="SQL 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">SELECT AVG(salary) FROM employees;</span><br/></pre></td></tr></table></div></figure>
+</li>
+<li>
+<p><strong>MIN / MAX</strong>：最小值、最大值</p>
+<figure class="code-block" data-lang="sql"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">SQL</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="SQL 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">SELECT MIN(age), MAX(age) FROM employees;</span><br/></pre></td></tr></table></div></figure>
+</li>
+<li>
+<p><strong>GROUP BY</strong>：分组聚合</p>
+<figure class="code-block" data-lang="sql"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">SQL</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="SQL 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">SELECT age, COUNT(*) FROM employees GROUP BY age;</span><br/></pre></td></tr></table></div></figure>
+</li>
+<li>
+<p><strong>HAVING</strong>：对分组结果进行过滤</p>
+<figure class="code-block" data-lang="sql"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">SQL</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="SQL 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">SELECT age, COUNT(*) FROM employees GROUP BY age HAVING COUNT(*) &gt; 2;</span><br/></pre></td></tr></table></div></figure>
+</li>
+</ul>
+<hr/>
+<h2 id="3-数据修改" tabindex="-1">3. 数据修改</h2>
+<ul>
+<li>
+<p><strong>INSERT</strong>：插入数据</p>
+<figure class="code-block" data-lang="sql"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">SQL</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="SQL 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">INSERT INTO employees (name, age, salary) VALUES ('Tom', 28, 5000);</span><br/></pre></td></tr></table></div></figure>
+</li>
+<li>
+<p><strong>UPDATE</strong>：更新数据</p>
+<figure class="code-block" data-lang="sql"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">SQL</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="SQL 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">UPDATE employees SET salary = 6000 WHERE name = 'Tom';</span><br/></pre></td></tr></table></div></figure>
+</li>
+<li>
+<p><strong>DELETE</strong>：删除数据</p>
+<figure class="code-block" data-lang="sql"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">SQL</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="SQL 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">DELETE FROM employees WHERE age &lt; 25;</span><br/></pre></td></tr></table></div></figure>
+</li>
+<li>
+<p><strong>TRUNCATE</strong>：清空表数据（不可回滚）</p>
+<figure class="code-block" data-lang="sql"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">SQL</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="SQL 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">TRUNCATE TABLE employees;</span><br/></pre></td></tr></table></div></figure>
+</li>
+</ul>
+<hr/>
+<h2 id="4-数据过滤" tabindex="-1">4. 数据过滤</h2>
+<ul>
+<li>
+<p><strong>BETWEEN</strong>：范围筛选</p>
+<figure class="code-block" data-lang="sql"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">SQL</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="SQL 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">SELECT * FROM employees WHERE age BETWEEN 25 AND 35;</span><br/></pre></td></tr></table></div></figure>
+</li>
+<li>
+<p><strong>LIKE</strong>：模糊匹配</p>
+<figure class="code-block" data-lang="sql"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">SQL</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="SQL 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">SELECT * FROM employees WHERE name LIKE 'A%';</span><br/></pre></td></tr></table></div></figure>
+</li>
+<li>
+<p><strong>IN</strong>：多值匹配</p>
+<figure class="code-block" data-lang="sql"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">SQL</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="SQL 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">SELECT * FROM employees WHERE age IN (25, 30, 35);</span><br/></pre></td></tr></table></div></figure>
+</li>
+<li>
+<p><strong>AND / OR / NOT</strong>：逻辑条件</p>
+<figure class="code-block" data-lang="sql"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">SQL</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="SQL 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">SELECT * FROM employees WHERE age &gt; 30 AND salary &gt; 5000;</span><br/></pre></td></tr></table></div></figure>
+</li>
+</ul>
+<hr/>
+<h2 id="5-排序与限制" tabindex="-1">5. 排序与限制</h2>
+<ul>
+<li>
+<p><strong>ORDER BY</strong>：排序</p>
+<figure class="code-block" data-lang="sql"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">SQL</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="SQL 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">SELECT * FROM employees ORDER BY salary DESC;</span><br/></pre></td></tr></table></div></figure>
+</li>
+<li>
+<p><strong>LIMIT</strong>：限制返回行数</p>
+<figure class="code-block" data-lang="sql"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">SQL</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="SQL 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">SELECT * FROM employees LIMIT 5;</span><br/></pre></td></tr></table></div></figure>
+</li>
+<li>
+<p><strong>OFFSET</strong>：跳过前几行</p>
+<figure class="code-block" data-lang="sql"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">SQL</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="SQL 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">SELECT * FROM employees LIMIT 5 OFFSET 10;</span><br/></pre></td></tr></table></div></figure>
+</li>
+</ul>
+<hr/>
+<h2 id="6-集合操作" tabindex="-1">6. 集合操作</h2>
+<ul>
+<li>
+<p><strong>UNION</strong>：合并去重</p>
+<figure class="code-block" data-lang="sql"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">SQL</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="SQL 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/><span class="line">2</span><br/><span class="line">3</span><br/></pre></td><td class="code"><pre><span class="line">SELECT name FROM employees WHERE age &lt; 30</span><br/><span class="line">UNION</span><br/><span class="line">SELECT name FROM employees WHERE salary &gt; 7000;</span><br/></pre></td></tr></table></div></figure>
+</li>
+<li>
+<p><strong>UNION ALL</strong>：合并不去重</p>
+<figure class="code-block" data-lang="sql"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">SQL</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="SQL 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/><span class="line">2</span><br/><span class="line">3</span><br/></pre></td><td class="code"><pre><span class="line">SELECT name FROM employees WHERE age &lt; 30</span><br/><span class="line">UNION ALL</span><br/><span class="line">SELECT name FROM employees WHERE salary &gt; 7000;</span><br/></pre></td></tr></table></div></figure>
+</li>
+<li>
+<p><strong>INTERSECT</strong>：取交集</p>
+<figure class="code-block" data-lang="sql"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">SQL</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="SQL 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/><span class="line">2</span><br/><span class="line">3</span><br/></pre></td><td class="code"><pre><span class="line">SELECT name FROM employees WHERE age &lt; 30</span><br/><span class="line">INTERSECT</span><br/><span class="line">SELECT name FROM employees WHERE salary &gt; 7000;</span><br/></pre></td></tr></table></div></figure>
+</li>
+<li>
+<p><strong>EXCEPT / MINUS</strong>：取差集</p>
+<figure class="code-block" data-lang="sql"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">SQL</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="SQL 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/><span class="line">2</span><br/><span class="line">3</span><br/></pre></td><td class="code"><pre><span class="line">SELECT name FROM employees WHERE age &lt; 30</span><br/><span class="line">EXCEPT</span><br/><span class="line">SELECT name FROM employees WHERE salary &gt; 7000;</span><br/></pre></td></tr></table></div></figure>
+</li>
+</ul>
+<hr/>
+<h2 id="7-表连接" tabindex="-1">7. 表连接</h2>
+<ul>
+<li>
+<p><strong>INNER JOIN</strong>：取两表交集部分</p>
+<figure class="code-block" data-lang="sql"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">SQL</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="SQL 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/><span class="line">2</span><br/><span class="line">3</span><br/></pre></td><td class="code"><pre><span class="line">SELECT e.name, d.department_name</span><br/><span class="line">FROM employees e</span><br/><span class="line">INNER JOIN departments d ON e.dept_id = d.id;</span><br/></pre></td></tr></table></div></figure>
+</li>
+<li>
+<p><strong>LEFT JOIN</strong>：保留左表所有数据</p>
+<figure class="code-block" data-lang="sql"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">SQL</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="SQL 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/><span class="line">2</span><br/><span class="line">3</span><br/></pre></td><td class="code"><pre><span class="line">SELECT e.name, d.department_name</span><br/><span class="line">FROM employees e</span><br/><span class="line">LEFT JOIN departments d ON e.dept_id = d.id;</span><br/></pre></td></tr></table></div></figure>
+</li>
+<li>
+<p><strong>RIGHT JOIN</strong>：保留右表所有数据</p>
+<figure class="code-block" data-lang="sql"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">SQL</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="SQL 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/><span class="line">2</span><br/><span class="line">3</span><br/></pre></td><td class="code"><pre><span class="line">SELECT e.name, d.department_name</span><br/><span class="line">FROM employees e</span><br/><span class="line">RIGHT JOIN departments d ON e.dept_id = d.id;</span><br/></pre></td></tr></table></div></figure>
+</li>
+<li>
+<p><strong>FULL JOIN</strong>：并集，左右表都保留</p>
+<figure class="code-block" data-lang="sql"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">SQL</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="SQL 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/><span class="line">2</span><br/><span class="line">3</span><br/></pre></td><td class="code"><pre><span class="line">SELECT e.name, d.department_name</span><br/><span class="line">FROM employees e</span><br/><span class="line">FULL JOIN departments d ON e.dept_id = d.id;</span><br/></pre></td></tr></table></div></figure>
+</li>
+</ul>
+<hr/>
+<h2 id="8-索引" tabindex="-1">8. 索引</h2>
+<ul>
+<li>
+<p><strong>CREATE INDEX</strong>：创建索引，加快查询</p>
+<figure class="code-block" data-lang="sql"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">SQL</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="SQL 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">CREATE INDEX idx_age ON employees(age);</span><br/></pre></td></tr></table></div></figure>
+</li>
+<li>
+<p><strong>DROP INDEX</strong>：删除索引</p>
+<figure class="code-block" data-lang="sql"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">SQL</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="SQL 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">DROP INDEX idx_age;</span><br/></pre></td></tr></table></div></figure>
+</li>
+<li>
+<p><strong>Unique Index</strong>：唯一索引（不允许重复值）</p>
+<figure class="code-block" data-lang="sql"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">SQL</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="SQL 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">CREATE UNIQUE INDEX idx_name ON employees(name);</span><br/></pre></td></tr></table></div></figure>
+</li>
+</ul>
+<hr/>
+<h2 id="9-转换函数" tabindex="-1">9. 转换函数</h2>
+<ul>
+<li>
+<p><strong>CAST</strong>：类型转换</p>
+<figure class="code-block" data-lang="sql"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">SQL</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="SQL 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">SELECT CAST(salary AS CHAR) FROM employees;</span><br/></pre></td></tr></table></div></figure>
+</li>
+<li>
+<p><strong>COALESCE</strong>：返回第一个非空值</p>
+<figure class="code-block" data-lang="sql"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">SQL</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="SQL 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">SELECT COALESCE(middle_name, 'N/A') FROM employees;</span><br/></pre></td></tr></table></div></figure>
+</li>
+</ul>
+<hr/>
+<h2 id="10-字符串函数" tabindex="-1">10. 字符串函数</h2>
+<ul>
+<li>
+<p><strong>CONCAT</strong>：拼接字符串</p>
+<figure class="code-block" data-lang="sql"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">SQL</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="SQL 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">SELECT CONCAT(name, ' - ', age) FROM employees;</span><br/></pre></td></tr></table></div></figure>
+</li>
+<li>
+<p><strong>SUBSTRING</strong>：截取子串</p>
+<figure class="code-block" data-lang="sql"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">SQL</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="SQL 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">SELECT SUBSTRING(name, 1, 3) FROM employees;</span><br/></pre></td></tr></table></div></figure>
+</li>
+<li>
+<p><strong>UPPER / LOWER</strong>：大小写转换</p>
+<figure class="code-block" data-lang="sql"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">SQL</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="SQL 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">SELECT UPPER(name) FROM employees;</span><br/></pre></td></tr></table></div></figure>
+</li>
+<li>
+<p><strong>TRIM</strong>：去除空格</p>
+<figure class="code-block" data-lang="sql"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">SQL</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="SQL 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">SELECT TRIM('   Tom   ');</span><br/></pre></td></tr></table></div></figure>
+</li>
+<li>
+<p><strong>REPLACE</strong>：替换字符</p>
+<figure class="code-block" data-lang="sql"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">SQL</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="SQL 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">SELECT REPLACE(name, 'a', 'A') FROM employees;</span><br/></pre></td></tr></table></div></figure>
+</li>
+</ul>
+<hr/>
+<h2 id="11-空值处理" tabindex="-1">11. 空值处理</h2>
+<ul>
+<li>
+<p><strong>ISNULL / IFNULL / NVL</strong>：替换空值</p>
+<figure class="code-block" data-lang="sql"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">SQL</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="SQL 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">SELECT ISNULL(middle_name, 'None') FROM employees;</span><br/></pre></td></tr></table></div></figure>
+</li>
+</ul>
+<hr/>
+<h2 id="12-条件函数" tabindex="-1">12. 条件函数</h2>
+<ul>
+<li>
+<p><strong>CASE</strong>：条件判断</p>
+<figure class="code-block" data-lang="sql"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">SQL</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="SQL 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/><span class="line">2</span><br/><span class="line">3</span><br/><span class="line">4</span><br/><span class="line">5</span><br/></pre></td><td class="code"><pre><span class="line">SELECT name,</span><br/><span class="line">       CASE WHEN salary &gt; 7000 THEN 'High'</span><br/><span class="line">            ELSE 'Normal'</span><br/><span class="line">       END AS salary_level</span><br/><span class="line">FROM employees;</span><br/></pre></td></tr></table></div></figure>
+</li>
+<li>
+<p><strong>IIF</strong>：简写条件</p>
+<figure class="code-block" data-lang="sql"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">SQL</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="SQL 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">SELECT IIF(salary &gt; 7000, 'High', 'Normal') FROM employees;</span><br/></pre></td></tr></table></div></figure>
+</li>
+</ul>
+<hr/>
+<h2 id="13-日期与时间函数" tabindex="-1">13. 日期与时间函数</h2>
+<ul>
+<li>
+<p><strong>CURRENT_DATE</strong>：当前日期</p>
+<figure class="code-block" data-lang="sql"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">SQL</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="SQL 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">SELECT CURRENT_DATE;</span><br/></pre></td></tr></table></div></figure>
+</li>
+<li>
+<p><strong>NOW / SYSDATE</strong>：当前时间戳</p>
+<figure class="code-block" data-lang="sql"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">SQL</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="SQL 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">SELECT NOW();</span><br/></pre></td></tr></table></div></figure>
+</li>
+<li>
+<p><strong>DATEADD / ADD_MONTHS</strong>：增加时间</p>
+<figure class="code-block" data-lang="sql"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">SQL</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="SQL 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">SELECT DATEADD(MONTH, 3, hire_date) FROM employees;</span><br/></pre></td></tr></table></div></figure>
+</li>
+<li>
+<p><strong>DATEDIFF</strong>：计算日期差</p>
+<figure class="code-block" data-lang="sql"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">SQL</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="SQL 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">SELECT DATEDIFF(CURRENT_DATE, hire_date) FROM employees;</span><br/></pre></td></tr></table></div></figure>
+</li>
+<li>
+<p><strong>EXTRACT</strong>：提取年/月/日</p>
+<figure class="code-block" data-lang="sql"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">SQL</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="SQL 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">SELECT EXTRACT(YEAR FROM hire_date) FROM employees;</span><br/></pre></td></tr></table></div></figure>
+</li>
+</ul>
+<hr/>
+<h2 id="14-子查询" tabindex="-1">14. 子查询</h2>
+<ul>
+<li>
+<p><strong>EXISTS</strong>：判断子查询结果是否存在</p>
+<figure class="code-block" data-lang="sql"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">SQL</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="SQL 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/><span class="line">2</span><br/></pre></td><td class="code"><pre><span class="line">SELECT * FROM employees e</span><br/><span class="line">WHERE EXISTS (SELECT 1 FROM departments d WHERE e.dept_id = d.id);</span><br/></pre></td></tr></table></div></figure>
+</li>
+<li>
+<p><strong>标量子查询</strong>：返回单个值</p>
+<figure class="code-block" data-lang="sql"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">SQL</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="SQL 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">SELECT name, (SELECT AVG(salary) FROM employees) AS avg_salary FROM employees;</span><br/></pre></td></tr></table></div></figure>
+</li>
+</ul>
+<hr/>
+<h2 id="15-窗口函数" tabindex="-1">15. 窗口函数</h2>
+<ul>
+<li>
+<p><strong>ROW_NUMBER</strong>：行号（连续编号）</p>
+<figure class="code-block" data-lang="sql"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">SQL</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="SQL 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/><span class="line">2</span><br/></pre></td><td class="code"><pre><span class="line">SELECT name, ROW_NUMBER() OVER (ORDER BY salary DESC) AS row_num</span><br/><span class="line">FROM employees;</span><br/></pre></td></tr></table></div></figure>
+</li>
+<li>
+<p><strong>RANK</strong>：排名（跳号）</p>
+<figure class="code-block" data-lang="sql"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">SQL</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="SQL 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/><span class="line">2</span><br/></pre></td><td class="code"><pre><span class="line">SELECT name, RANK() OVER (ORDER BY salary DESC) AS rank_num</span><br/><span class="line">FROM employees;</span><br/></pre></td></tr></table></div></figure>
+</li>
+<li>
+<p><strong>DENSE_RANK</strong>：排名（不跳号）</p>
+<figure class="code-block" data-lang="sql"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">SQL</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="SQL 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/><span class="line">2</span><br/></pre></td><td class="code"><pre><span class="line">SELECT name, DENSE_RANK() OVER (ORDER BY salary DESC) AS rank_num</span><br/><span class="line">FROM employees;</span><br/></pre></td></tr></table></div></figure>
+</li>
+<li>
+<p><strong>NTILE</strong>：分桶</p>
+<figure class="code-block" data-lang="sql"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">SQL</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="SQL 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/><span class="line">2</span><br/></pre></td><td class="code"><pre><span class="line">SELECT name, NTILE(4) OVER (ORDER BY salary DESC) AS quartile</span><br/><span class="line">FROM employees;</span><br/></pre></td></tr></table></div></figure>
+</li>
+</ul>
+<hr/>
+<p>✅ <strong>总结</strong>：<br/>
+这份小抄表涵盖了 <strong>SQL 查询、过滤、聚合、修改、索引、函数、子查询、窗口函数</strong> 等常用操作，每个功能都带有一句中文说明 + 一个最小示例，拿来就能用。</p></div>
+<footer class="post__footer">
+ <div class="post__taxonomy"><span class="post__taxonomy-label"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.6 13.4 12 22 2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg>标签</span><a class="tag-chip" href="/tags/%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/"><span aria-hidden="true">#</span>数据分析</a><a class="tag-chip" href="/tags/%E8%BF%9B%E9%98%B6/"><span aria-hidden="true">#</span>进阶</a><a class="tag-chip" href="/tags/MYSQL/"><span aria-hidden="true">#</span>MYSQL</a><a class="tag-chip" href="/tags/SQL/"><span aria-hidden="true">#</span>SQL</a></div>
+ <div class="post__fineprint"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>作者 Ethan Wilkins</span><span><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>最后更新 <time datetime="2025-08-29">2025-08-29</time></span></div>
+</footer>
+</div>
+   <nav class="post-nav" aria-label="相邻文章"><a class="post-nav__item is-prev" href="/2025/08/31/nanobanana%E6%8F%90%E7%A4%BA%E8%AF%8D%E6%95%B4%E7%90%86/" rel="prev"><span class="post-nav__label is-prev"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>上一篇</span><span class="post-nav__title">nanobanana提示词整理</span><span class="post-nav__date">2025-08-31</span></a><a class="post-nav__item is-next" href="/2025/08/28/AI%20%E7%9A%84%E5%BA%95%E5%B1%82%E7%AE%97%E6%B3%95%E6%A8%A1%E5%9E%8B%E6%9E%B6%E6%9E%84/" rel="next"><span class="post-nav__label">下一篇<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span><span class="post-nav__title">AI 的底层算法模型架构</span><span class="post-nav__date">2025-08-28</span></a></nav>
+  </article>
+  <aside class="post-rail" aria-label="文章目录">
+ <div class="toc-card">
+  <div class="toc-card__head"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><span>目录</span><span class="toc-card__count">15 节</span></div>
+  <nav aria-label="文章目录"><ol class="toc"><li class="depth-0"><a href="#1-基础命令" data-toc-target="1-基础命令">1. 基础命令</a></li><li class="depth-0"><a href="#2-数据聚合" data-toc-target="2-数据聚合">2. 数据聚合</a></li><li class="depth-0"><a href="#3-数据修改" data-toc-target="3-数据修改">3. 数据修改</a></li><li class="depth-0"><a href="#4-数据过滤" data-toc-target="4-数据过滤">4. 数据过滤</a></li><li class="depth-0"><a href="#5-排序与限制" data-toc-target="5-排序与限制">5. 排序与限制</a></li><li class="depth-0"><a href="#6-集合操作" data-toc-target="6-集合操作">6. 集合操作</a></li><li class="depth-0"><a href="#7-表连接" data-toc-target="7-表连接">7. 表连接</a></li><li class="depth-0"><a href="#8-索引" data-toc-target="8-索引">8. 索引</a></li><li class="depth-0"><a href="#9-转换函数" data-toc-target="9-转换函数">9. 转换函数</a></li><li class="depth-0"><a href="#10-字符串函数" data-toc-target="10-字符串函数">10. 字符串函数</a></li><li class="depth-0"><a href="#11-空值处理" data-toc-target="11-空值处理">11. 空值处理</a></li><li class="depth-0"><a href="#12-条件函数" data-toc-target="12-条件函数">12. 条件函数</a></li><li class="depth-0"><a href="#13-日期与时间函数" data-toc-target="13-日期与时间函数">13. 日期与时间函数</a></li><li class="depth-0"><a href="#14-子查询" data-toc-target="14-子查询">14. 子查询</a></li><li class="depth-0"><a href="#15-窗口函数" data-toc-target="15-窗口函数">15. 窗口函数</a></li></ol></nav>
+ </div>
+</aside>
+ </div>
+</main>
+<footer class="site-footer"><div class="wrap">© 2026 鱼子酱 · Ethan Wilkins</div></footer>
+<dialog id="search-dialog" class="search-dialog" aria-label="搜索文章">
+ <form class="search-form" role="search" novalidate><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" name="q" placeholder="搜索文章或页面" aria-label="搜索文章或页面" autocomplete="off" spellcheck="false" autofocus><button class="search-close" type="button" aria-label="关闭搜索">×</button></form>
+ <div id="search-results" class="search-results" role="region" aria-label="搜索结果"><div class="search-state"><p>启用 JavaScript 后即可搜索。</p></div></div>
+ <div class="search-foot" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div>
+</dialog>
+<button class="to-top" type="button" aria-label="返回顶部" title="返回顶部" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
+</body>
+</html>

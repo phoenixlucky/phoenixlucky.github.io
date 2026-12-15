@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数据预处理 - 鱼子酱</title>
+<meta name="theme-color" content="#131942">
+  <meta content="preprocessing 是 Scikit-learn 库中的一个 数据预处理模块，提供了许多数据转换工具，主要用于标准化、归一化、编码和特征工程等任务。数据预处理对于机器学习来说非常重要，因为原始数据可能存在不同的尺度、不均衡的分布或类别特征，需要进行转换以提高模型的效果。 1. 主要功能 (1" name="description"/>
+  <meta content="鱼子酱" name="application-name"/>
+  <meta content="/img/favicon.svg" name="msapplication-TileImage"/>
+  <meta content="yes" name="apple-mobile-web-app-capable"/>
+  <meta content="鱼子酱" name="apple-mobile-web-app-title"/>
+  <meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+  <meta content="blog" property="og:type"/>
+  <meta content="数据预处理" property="og:title"/>
+  <meta content="https://phoenixlucky.github.io/2025/08/09/%E6%95%B0%E6%8D%AE%E9%A2%84%E5%A4%84%E7%90%86/" property="og:url"/>
+  <meta content="鱼子酱" property="og:site_name"/>
+  <meta content="preprocessing 是 Scikit-learn 库中的一个 数据预处理模块，提供了许多数据转换工具，主要用于标准化、归一化、编码和特征工程等任务。数据预处理对于机器学习来说非常重要，因为原始数据可能存在不同的尺度、不均衡的分布或类别特征，需要进行转换以提高模型的效果。 1. 主要功能 (1" property="og:description"/>
+  <meta content="zh_CN" property="og:locale"/>
+  <meta content="https://phoenixlucky.github.io/img/og_image.webp" property="og:image"/>
+  <meta content="2025-08-09T06:08:40.336369783Z" property="article:published_time"/>
+  <meta content="2025-08-09T08:05:59.651005125Z" property="article:modified_time"/>
+  <meta content="Ethan Wilkins" property="article:author"/>
+  <meta content="数据分析" property="article:tag"/>
+  <meta content="summary" name="twitter:card"/>
+  <meta content="https://phoenixlucky.github.io/img/og_image.webp" property="twitter:image:src"/>
+  <link href="/manifest.json" rel="manifest"/>
+  <link href="https://phoenixlucky.github.io/2025/08/09/%E6%95%B0%E6%8D%AE%E9%A2%84%E5%A4%84%E7%90%86/" rel="canonical"/>
+  <link href="/img/favicon.svg" rel="icon"/>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://phoenixlucky.github.io/2025/08/09/%E6%95%B0%E6%8D%AE%E9%A2%84%E5%A4%84%E7%90%86/"}, "headline": "数据预处理", "image": ["https://phoenixlucky.github.io/img/og_image.webp"], "datePublished": "2025-08-09T06:08:40.336369783Z", "dateModified": "2025-08-09T08:05:59.651005125Z", "author": {"@type": "Person", "name": "Ethan Wilkins"}, "publisher": {"@type": "Organization", "name": "鱼子酱", "logo": {"@type": "ImageObject", "url": "https://phoenixlucky.github.io/img/logo.svg"}}, "description": "preprocessing 是 Scikit-learn 库中的一个 数据预处理模块，提供了许多数据转换工具，主要用于标准化、归一化、编码和特征工程等任务。数据预处理对于机器学习来说非常重要，因为原始数据可能存在不同的尺度、不均衡的分布或类别特征，需要进行转换以提高模型的效果。 1. 主要功能 (1"}</script>
+<link rel="preload" as="image" href="/img/night.webp" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="/css/subpage.css?v=20261215-14">
+<script src="/js/subpage.js?v=20261215-14" defer></script>
+</head>
+<body class="page page--post" data-search-index="/search-index.json?v=20261215-14">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="reading-progress" aria-hidden="true"><span></span></div>
+<header class="masthead masthead--post">
+ <div class="wrap bar">
+  <a class="brand" href="/"><svg aria-hidden="true" style="stroke:none" viewbox="0 0 32 32"><path d="M3 6h4v2h3v3h12V8h3V6h4v9h2v10h-3v3H4v-3H1V15h2Z" fill="#fff"></path><path d="M3 6h4v2h3v3h5v4H3Z" fill="#ffac69"></path><path d="M29 6h-4v2h-3v3h-4v4h11Z" fill="#77749c"></path><path d="M8 17h3v4H8zm13 0h3v4h-3zm-7 4h4v2h-4z" fill="#292644"></path><path d="M4 22h5v2H4zm19 0h5v2h-5z" fill="#ff98ad"></path></svg>鱼子酱</a>
+  <nav id="nav" class="nav" aria-label="主导航"><a href="/">首页</a><a href="/archives/">归档</a><a href="/categories/">分类</a><a href="/tags/">标签</a><a href="/about/">关于</a></nav>
+  <button class="search" type="button" aria-label="搜索文章" aria-haspopup="dialog" aria-controls="search-dialog" data-search-open><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd>/</kbd></button>
+  <button class="menu" type="button" aria-label="导航菜单" aria-controls="nav" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+ </div>
+ <div class="wrap hero">
+  <nav class="crumbs" aria-label="面包屑"><ol><li><a href="/">首页</a></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></li><li><a href="/categories/">分类</a></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></li><li><a href="/categories/%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90%E4%B8%8E%E5%8F%AF%E8%A7%86%E5%8C%96/">数据分析与可视化</a></li></ol></nav>
+  <h1 class="hero__title">数据预处理</h1>
+  <p class="hero__lead">preprocessing 是 Scikit-learn 库中的一个 数据预处理模块，提供了许多数据转换工具，主要用于标准化、归一化、编码和特征工程等任务。</p>
+  <ul class="hero__meta" aria-label="页面信息"><li><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><span><time datetime="2025-08-09">2025-08-09</time></span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>4 分钟读完</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg><span>约 1041 字</span></li></ul>
+ </div>
+</header>
+<main id="main" class="wrap page-main">
+ <div class="post-layout">
+  <article class="post">
+   <div class="post__paper"><details class="toc-mobile">
+ <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><span class="toc-mobile__label">目录</span><span class="toc-mobile__current">共 15 节</span><svg class="toc-mobile__chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></summary>
+ <nav aria-label="文章目录（小屏）"><ol class="toc"><li class="depth-0"><a href="#1-主要功能" data-toc-target="1-主要功能">1. 主要功能</a></li><li class="depth-1"><a href="#1-数据标准化-standardization" data-toc-target="1-数据标准化-standardization">(1) 数据标准化（Standardization）</a></li><li class="depth-2"><a href="#示例" data-toc-target="示例">示例</a></li><li class="depth-1"><a href="#2-数据归一化-normalization" data-toc-target="2-数据归一化-normalization">(2) 数据归一化（Normalization）</a></li><li class="depth-2"><a href="#示例-5" data-toc-target="示例-5">示例</a></li><li class="depth-1"><a href="#3-归一化处理-normalization-for-samples" data-toc-target="3-归一化处理-normalization-for-samples">(3) 归一化处理（Normalization for Samples）</a></li><li class="depth-2"><a href="#示例-7" data-toc-target="示例-7">示例</a></li><li class="depth-1"><a href="#4-独热编码-one-hot-encoding" data-toc-target="4-独热编码-one-hot-encoding">(4) 独热编码（One-Hot Encoding）</a></li><li class="depth-2"><a href="#示例-9" data-toc-target="示例-9">示例</a></li><li class="depth-1"><a href="#5-标签编码-label-encoding" data-toc-target="5-标签编码-label-encoding">(5) 标签编码（Label Encoding）</a></li><li class="depth-2"><a href="#示例-11" data-toc-target="示例-11">示例</a></li><li class="depth-1"><a href="#6-生成多项式特征" data-toc-target="6-生成多项式特征">(6) 生成多项式特征</a></li><li class="depth-2"><a href="#示例-13" data-toc-target="示例-13">示例</a></li><li class="depth-0"><a href="#2-预处理的选用建议" data-toc-target="2-预处理的选用建议">2. 预处理的选用建议</a></li><li class="depth-0"><a href="#3-总结" data-toc-target="3-总结">3. 总结</a></li></ol></nav>
+</details>
+<div class="prose"><p><code>preprocessing</code> 是 <strong>Scikit-learn</strong> 库中的一个 <strong>数据预处理模块</strong>，提供了许多数据转换工具，主要用于标准化、归一化、编码和特征工程等任务。数据预处理对于机器学习来说非常重要，因为原始数据可能存在不同的尺度、不均衡的分布或类别特征，需要进行转换以提高模型的效果。</p>
+<hr/>
+<h2 id="1-主要功能"><strong>1. 主要功能</strong></h2>
+<h3 id="1-数据标准化-standardization"><strong>(1) 数据标准化（Standardization）</strong></h3>
+<p><strong>方法：<code>StandardScaler()</code></strong></p>
+<ul>
+<li>作用：将数据转换为均值为 0，标准差为 1 的标准正态分布。</li>
+<li>适用场景：适用于 <strong>大多数机器学习模型</strong>，特别是基于梯度下降的算法（如<strong>线性回归、逻辑回归、SVM、神经网络</strong>等）。</li>
+</ul>
+<h4 id="示例"><strong>示例</strong></h4>
+<figure class="code-block" data-lang="python"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">Python</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="Python 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/><span class="line">2</span><br/><span class="line">3</span><br/><span class="line">4</span><br/><span class="line">5</span><br/><span class="line">6</span><br/><span class="line">7</span><br/><span class="line">8</span><br/><span class="line">9</span><br/><span class="line">10</span><br/><span class="line">11</span><br/><span class="line">12</span><br/><span class="line">13</span><br/></pre></td><td class="code"><pre><span class="line">from sklearn.preprocessing import StandardScaler</span><br/><span class="line">import numpy as np</span><br/><span class="line"></span><br/><span class="line"># 创建数据</span><br/><span class="line">data = np.array([[1.0, 2.0, 3.0], [4.0, 5.0, 6.0], [7.0, 8.0, 9.0]])</span><br/><span class="line"></span><br/><span class="line"># 初始化 StandardScaler</span><br/><span class="line">scaler = StandardScaler()</span><br/><span class="line"></span><br/><span class="line"># 进行标准化</span><br/><span class="line">data_scaled = scaler.fit_transform(data)</span><br/><span class="line"></span><br/><span class="line">print(data_scaled)</span><br/></pre></td></tr></table></div></figure>
+<p><strong>标准化公式</strong>：</p>
+<ul>
+<li><span class="image-missing" role="img">［原图缺失：image-20250306170850467.png］</span></li>
+</ul>
+<hr/>
+<h3 id="2-数据归一化-normalization"><strong>(2) 数据归一化（Normalization）</strong></h3>
+<p><strong>方法：<code>MinMaxScaler()</code></strong></p>
+<ul>
+<li>作用：将数据缩放到 <strong>指定范围</strong>（默认是 [0,1]）。</li>
+<li>适用场景：适用于 <strong>深度学习、KNN、SVM</strong> 等对数据范围敏感的模型。</li>
+</ul>
+<h4 id="示例-5"><strong>示例</strong></h4>
+<figure class="code-block" data-lang="python"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">Python</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="Python 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/><span class="line">2</span><br/><span class="line">3</span><br/><span class="line">4</span><br/><span class="line">5</span><br/><span class="line">6</span><br/><span class="line">7</span><br/><span class="line">8</span><br/><span class="line">9</span><br/></pre></td><td class="code"><pre><span class="line">from sklearn.preprocessing import MinMaxScaler</span><br/><span class="line"></span><br/><span class="line"># 初始化 MinMaxScaler</span><br/><span class="line">scaler = MinMaxScaler(feature_range=(0, 1))</span><br/><span class="line"></span><br/><span class="line"># 归一化数据</span><br/><span class="line">data_normalized = scaler.fit_transform(data)</span><br/><span class="line"></span><br/><span class="line">print(data_normalized)</span><br/></pre></td></tr></table></div></figure>
+<p><strong>归一化公式</strong>：</p>
+<ul>
+<li><span class="image-missing" role="img">［原图缺失：image-20250306170910143.png］</span></li>
+</ul>
+<hr/>
+<h3 id="3-归一化处理-normalization-for-samples"><strong>(3) 归一化处理（Normalization for Samples）</strong></h3>
+<p><strong>方法：<code>normalize()</code></strong></p>
+<ul>
+<li>作用：按 <strong>行</strong> 归一化，使每个样本的 <strong>L2 范数（欧几里得长度）</strong> 变为 1。</li>
+<li>适用场景：用于<strong>文本处理（如 TF-IDF）、KNN、深度学习</strong>等。</li>
+</ul>
+<h4 id="示例-7"><strong>示例</strong></h4>
+<figure class="code-block" data-lang="python"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">Python</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="Python 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/><span class="line">2</span><br/><span class="line">3</span><br/><span class="line">4</span><br/><span class="line">5</span><br/><span class="line">6</span><br/></pre></td><td class="code"><pre><span class="line">from sklearn.preprocessing import normalize</span><br/><span class="line"></span><br/><span class="line"># 进行归一化</span><br/><span class="line">data_l2_normalized = normalize(data, norm='l2')</span><br/><span class="line"></span><br/><span class="line">print(data_l2_normalized)</span><br/></pre></td></tr></table></div></figure>
+<p><strong>L2 归一化公式</strong>：</p>
+<p><span class="image-missing" role="img">［原图缺失：image-20250306170823763.png］</span></p>
+<hr/>
+<h3 id="4-独热编码-one-hot-encoding"><strong>(4) 独热编码（One-Hot Encoding）</strong></h3>
+<p><strong>方法：<code>OneHotEncoder()</code></strong></p>
+<ul>
+<li>作用：将<strong>分类变量</strong>转换为 <strong>独热编码</strong>（One-Hot Encoding）。</li>
+<li>适用场景：适用于<strong>类别型数据</strong>（如性别、城市、职业等）。</li>
+</ul>
+<h4 id="示例-9"><strong>示例</strong></h4>
+<figure class="code-block" data-lang="python"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">Python</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="Python 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/><span class="line">2</span><br/><span class="line">3</span><br/><span class="line">4</span><br/><span class="line">5</span><br/><span class="line">6</span><br/><span class="line">7</span><br/><span class="line">8</span><br/><span class="line">9</span><br/><span class="line">10</span><br/><span class="line">11</span><br/><span class="line">12</span><br/></pre></td><td class="code"><pre><span class="line">from sklearn.preprocessing import OneHotEncoder</span><br/><span class="line"></span><br/><span class="line"># 创建类别数据</span><br/><span class="line">categories = np.array([["red"], ["green"], ["blue"], ["red"]])</span><br/><span class="line"></span><br/><span class="line"># 初始化 OneHotEncoder</span><br/><span class="line">encoder = OneHotEncoder(sparse=False)</span><br/><span class="line"></span><br/><span class="line"># 进行独热编码</span><br/><span class="line">encoded_categories = encoder.fit_transform(categories)</span><br/><span class="line"></span><br/><span class="line">print(encoded_categories)</span><br/></pre></td></tr></table></div></figure>
+<p><strong>输出：</strong></p>
+<figure class="code-block" data-lang="text"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">纯文本</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="纯文本 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/><span class="line">2</span><br/><span class="line">3</span><br/><span class="line">4</span><br/></pre></td><td class="code"><pre><span class="line">[[1. 0. 0.]</span><br/><span class="line"> [0. 1. 0.]</span><br/><span class="line"> [0. 0. 1.]</span><br/><span class="line"> [1. 0. 0.]]</span><br/></pre></td></tr></table></div></figure>
+<hr/>
+<h3 id="5-标签编码-label-encoding"><strong>(5) 标签编码（Label Encoding）</strong></h3>
+<p><strong>方法：<code>LabelEncoder()</code></strong></p>
+<ul>
+<li>作用：将<strong>类别变量</strong>转换为<strong>整数索引</strong>（0, 1, 2...）。</li>
+<li>适用场景：适用于<strong>类别变量</strong>，但一般只用于<strong>有序类别</strong>，否则可能导致模型误解类别间的关系。</li>
+</ul>
+<h4 id="示例-11"><strong>示例</strong></h4>
+<figure class="code-block" data-lang="python"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">Python</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="Python 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/><span class="line">2</span><br/><span class="line">3</span><br/><span class="line">4</span><br/><span class="line">5</span><br/><span class="line">6</span><br/><span class="line">7</span><br/><span class="line">8</span><br/><span class="line">9</span><br/><span class="line">10</span><br/><span class="line">11</span><br/><span class="line">12</span><br/></pre></td><td class="code"><pre><span class="line">from sklearn.preprocessing import LabelEncoder</span><br/><span class="line"></span><br/><span class="line"># 创建类别数据</span><br/><span class="line">labels = np.array(["red", "green", "blue", "red"])</span><br/><span class="line"></span><br/><span class="line"># 初始化 LabelEncoder</span><br/><span class="line">encoder = LabelEncoder()</span><br/><span class="line"></span><br/><span class="line"># 进行标签编码</span><br/><span class="line">encoded_labels = encoder.fit_transform(labels)</span><br/><span class="line"></span><br/><span class="line">print(encoded_labels)</span><br/></pre></td></tr></table></div></figure>
+<p><strong>输出：</strong></p>
+<figure class="code-block" data-lang="text"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">纯文本</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="纯文本 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">[2 1 0 2]</span><br/></pre></td></tr></table></div></figure>
+<p><strong>注意：</strong></p>
+<ul>
+<li><code>LabelEncoder</code> 将类别变量 <strong>按照字母顺序</strong> 转换为数值，如 <code>blue -&gt; 0, green -&gt; 1, red -&gt; 2</code>。</li>
+<li>如果类别是<strong>无序的</strong>（如“城市名”），请使用 <code>OneHotEncoder()</code> 而不是 <code>LabelEncoder()</code>。</li>
+</ul>
+<hr/>
+<h3 id="6-生成多项式特征"><strong>(6) 生成多项式特征</strong></h3>
+<p><strong>方法：<code>PolynomialFeatures(degree=n)</code></strong></p>
+<ul>
+<li>作用：生成 <strong>多项式特征</strong>，用于<strong>非线性回归</strong>和<strong>特征交互</strong>。</li>
+<li>适用场景：用于<strong>线性模型扩展到非线性场景</strong>。</li>
+</ul>
+<h4 id="示例-13"><strong>示例</strong></h4>
+<figure class="code-block" data-lang="python"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">Python</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="Python 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/><span class="line">2</span><br/><span class="line">3</span><br/><span class="line">4</span><br/><span class="line">5</span><br/><span class="line">6</span><br/><span class="line">7</span><br/><span class="line">8</span><br/><span class="line">9</span><br/><span class="line">10</span><br/><span class="line">11</span><br/><span class="line">12</span><br/></pre></td><td class="code"><pre><span class="line">from sklearn.preprocessing import PolynomialFeatures</span><br/><span class="line"></span><br/><span class="line"># 创建示例数据</span><br/><span class="line">X = np.array([[2, 3]])</span><br/><span class="line"></span><br/><span class="line"># 初始化 PolynomialFeatures，degree=2</span><br/><span class="line">poly = PolynomialFeatures(degree=2)</span><br/><span class="line"></span><br/><span class="line"># 进行特征扩展</span><br/><span class="line">X_poly = poly.fit_transform(X)</span><br/><span class="line"></span><br/><span class="line">print(X_poly)</span><br/></pre></td></tr></table></div></figure>
+<p><strong>输出：</strong></p>
+<figure class="code-block" data-lang="text"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">纯文本</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="纯文本 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">[[1. 2. 3. 4. 6. 9.]]</span><br/></pre></td></tr></table></div></figure>
+<p><strong>解释：</strong></p>
+<ul>
+<li><code>X = [[2, 3]]</code></li>
+<li>生成的新特征：
+<ul>
+<li><code>1</code>（常数项）</li>
+<li><code>2</code>（原始特征 1）</li>
+<li><code>3</code>（原始特征 2）</li>
+<li><code>4</code>（<code>2^2</code>）</li>
+<li><code>6</code>（<code>2*3</code>）</li>
+<li><code>9</code>（<code>3^2</code>）</li>
+</ul>
+</li>
+</ul>
+<hr/>
+<h2 id="2-预处理的选用建议"><strong>2. 预处理的选用建议</strong></h2>
+<p aria-hidden="true" class="table-hint">← 表格可左右滚动 →</p><div aria-label="数据表格，可横向滚动" class="table-scroll" role="group" tabindex="0"><table>
+<thead>
+<tr>
+<th>任务</th>
+<th>推荐方法</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>归一化（Normalization）</td>
+<td><code>MinMaxScaler()</code></td>
+<td>适用于<strong>深度学习、KNN、SVM</strong></td>
+</tr>
+<tr>
+<td>标准化（Standardization）</td>
+<td><code>StandardScaler()</code></td>
+<td>适用于<strong>线性回归、SVM、神经网络</strong></td>
+</tr>
+<tr>
+<td>归一化处理（L2 范数）</td>
+<td><code>normalize()</code></td>
+<td><strong>文本处理、KNN、推荐系统</strong></td>
+</tr>
+<tr>
+<td>独热编码（One-Hot Encoding）</td>
+<td><code>OneHotEncoder()</code></td>
+<td><strong>类别变量（无序）</strong></td>
+</tr>
+<tr>
+<td>标签编码（Label Encoding）</td>
+<td><code>LabelEncoder()</code></td>
+<td><strong>类别变量（有序）</strong></td>
+</tr>
+<tr>
+<td>多项式特征扩展</td>
+<td><code>PolynomialFeatures()</code></td>
+<td><strong>非线性回归</strong></td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+<h2 id="3-总结"><strong>3. 总结</strong></h2>
+<ul>
+<li><strong><code>preprocessing</code></strong> 模块主要用于数据<strong>标准化、归一化、编码、特征工程</strong>等任务。</li>
+<li><strong><code>StandardScaler()</code></strong> 适用于大多数<strong>机器学习算法</strong>（如线性回归、SVM）。</li>
+<li><strong><code>MinMaxScaler()</code></strong> 适用于<strong>神经网络、KNN</strong> 等<strong>对数值范围敏感</strong>的模型。</li>
+<li><strong><code>OneHotEncoder()</code></strong> 适用于<strong>类别变量（无序）</strong>，<strong><code>LabelEncoder()</code></strong> 适用于<strong>类别变量（有序）</strong>。</li>
+<li><strong><code>PolynomialFeatures()</code></strong> 用于<strong>生成多项式特征，扩展线性模型的能力</strong>。</li>
+</ul></div>
+<footer class="post__footer">
+ <div class="post__taxonomy"><span class="post__taxonomy-label"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.6 13.4 12 22 2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg>标签</span><a class="tag-chip" href="/tags/%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/"><span aria-hidden="true">#</span>数据分析</a></div>
+ <div class="post__fineprint"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>作者 Ethan Wilkins</span><span><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>最后更新 <time datetime="2025-08-09">2025-08-09</time></span></div>
+</footer>
+</div>
+   <nav class="post-nav" aria-label="相邻文章"><a class="post-nav__item is-prev" href="/2025/08/09/%E5%BF%AB%E9%80%9F%E6%8F%90%E5%8D%87%E7%94%B5%E5%95%86%E7%BD%91%E7%AB%99%E7%9A%84%E6%B5%81%E9%87%8F%E5%92%8C%E8%8E%B7%E5%AE%A2/" rel="prev"><span class="post-nav__label is-prev"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>上一篇</span><span class="post-nav__title">快速提升电商网站的流量和获客</span><span class="post-nav__date">2025-08-09</span></a><a class="post-nav__item is-next" href="/2025/08/08/%E9%81%BF%E5%85%8D%20AI%20%E9%94%99%E8%AF%AF%E5%9B%BA%E5%8C%96%E7%9A%84%E6%8F%90%E9%97%AE%E6%8A%80%E5%B7%A7/" rel="next"><span class="post-nav__label">下一篇<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span><span class="post-nav__title">避免 AI 错误固化的提问技巧</span><span class="post-nav__date">2025-08-08</span></a></nav>
+  </article>
+  <aside class="post-rail" aria-label="文章目录">
+ <div class="toc-card">
+  <div class="toc-card__head"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><span>目录</span><span class="toc-card__count">15 节</span></div>
+  <nav aria-label="文章目录"><ol class="toc"><li class="depth-0"><a href="#1-主要功能" data-toc-target="1-主要功能">1. 主要功能</a></li><li class="depth-1"><a href="#1-数据标准化-standardization" data-toc-target="1-数据标准化-standardization">(1) 数据标准化（Standardization）</a></li><li class="depth-2"><a href="#示例" data-toc-target="示例">示例</a></li><li class="depth-1"><a href="#2-数据归一化-normalization" data-toc-target="2-数据归一化-normalization">(2) 数据归一化（Normalization）</a></li><li class="depth-2"><a href="#示例-5" data-toc-target="示例-5">示例</a></li><li class="depth-1"><a href="#3-归一化处理-normalization-for-samples" data-toc-target="3-归一化处理-normalization-for-samples">(3) 归一化处理（Normalization for Samples）</a></li><li class="depth-2"><a href="#示例-7" data-toc-target="示例-7">示例</a></li><li class="depth-1"><a href="#4-独热编码-one-hot-encoding" data-toc-target="4-独热编码-one-hot-encoding">(4) 独热编码（One-Hot Encoding）</a></li><li class="depth-2"><a href="#示例-9" data-toc-target="示例-9">示例</a></li><li class="depth-1"><a href="#5-标签编码-label-encoding" data-toc-target="5-标签编码-label-encoding">(5) 标签编码（Label Encoding）</a></li><li class="depth-2"><a href="#示例-11" data-toc-target="示例-11">示例</a></li><li class="depth-1"><a href="#6-生成多项式特征" data-toc-target="6-生成多项式特征">(6) 生成多项式特征</a></li><li class="depth-2"><a href="#示例-13" data-toc-target="示例-13">示例</a></li><li class="depth-0"><a href="#2-预处理的选用建议" data-toc-target="2-预处理的选用建议">2. 预处理的选用建议</a></li><li class="depth-0"><a href="#3-总结" data-toc-target="3-总结">3. 总结</a></li></ol></nav>
+ </div>
+</aside>
+ </div>
+</main>
+<footer class="site-footer"><div class="wrap">© 2026 鱼子酱 · Ethan Wilkins</div></footer>
+<dialog id="search-dialog" class="search-dialog" aria-label="搜索文章">
+ <form class="search-form" role="search" novalidate><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" name="q" placeholder="搜索文章或页面" aria-label="搜索文章或页面" autocomplete="off" spellcheck="false" autofocus><button class="search-close" type="button" aria-label="关闭搜索">×</button></form>
+ <div id="search-results" class="search-results" role="region" aria-label="搜索结果"><div class="search-state"><p>启用 JavaScript 后即可搜索。</p></div></div>
+ <div class="search-foot" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div>
+</dialog>
+<button class="to-top" type="button" aria-label="返回顶部" title="返回顶部" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
+</body>
+</html>

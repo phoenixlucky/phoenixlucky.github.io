@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SQL 教学文档：正常写法 vs 变量写法  - 鱼子酱</title>
+<meta name="theme-color" content="#131942">
+  <meta content="SQL 教学文档：正常写法 vs 变量写法 一、背景介绍 MACD 指标常用于金融量化分析，核心计算公式： EMA12 = 12 日指数移动平均 EMA26 = 26 日指数移动平均 DIF = EMA12 - EMA26 DEA = DIF 的 9 日 EMA MACD = 2 × (DIF -" name="description"/>
+  <meta content="鱼子酱" name="application-name"/>
+  <meta content="/img/favicon.svg" name="msapplication-TileImage"/>
+  <meta content="yes" name="apple-mobile-web-app-capable"/>
+  <meta content="鱼子酱" name="apple-mobile-web-app-title"/>
+  <meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+  <meta content="blog" property="og:type"/>
+  <meta content="SQL 教学文档：正常写法 vs 变量写法 " property="og:title"/>
+  <meta content="https://phoenixlucky.github.io/2025/09/05/SQL%20%E6%95%99%E5%AD%A6%E6%96%87%E6%A1%A3%EF%BC%9A%E6%AD%A3%E5%B8%B8%E5%86%99%E6%B3%95%20vs%20%E5%8F%98%E9%87%8F%E5%86%99%E6%B3%95/" property="og:url"/>
+  <meta content="鱼子酱" property="og:site_name"/>
+  <meta content="SQL 教学文档：正常写法 vs 变量写法 一、背景介绍 MACD 指标常用于金融量化分析，核心计算公式： EMA12 = 12 日指数移动平均 EMA26 = 26 日指数移动平均 DIF = EMA12 - EMA26 DEA = DIF 的 9 日 EMA MACD = 2 × (DIF -" property="og:description"/>
+  <meta content="zh_CN" property="og:locale"/>
+  <meta content="https://phoenixlucky.github.io/img/og_image.webp" property="og:image"/>
+  <meta content="2025-09-05T08:11:54.795380497Z" property="article:published_time"/>
+  <meta content="2025-09-06T03:35:21.949785912Z" property="article:modified_time"/>
+  <meta content="Ethan Wilkins" property="article:author"/>
+  <meta content="SQL" property="article:tag"/>
+  <meta content="MYSQL" property="article:tag"/>
+  <meta content="数学" property="article:tag"/>
+  <meta content="金融" property="article:tag"/>
+  <meta content="summary" name="twitter:card"/>
+  <meta content="https://phoenixlucky.github.io/img/og_image.webp" property="twitter:image:src"/>
+  <link href="/manifest.json" rel="manifest"/>
+  <link href="https://phoenixlucky.github.io/2025/09/05/SQL%20%E6%95%99%E5%AD%A6%E6%96%87%E6%A1%A3%EF%BC%9A%E6%AD%A3%E5%B8%B8%E5%86%99%E6%B3%95%20vs%20%E5%8F%98%E9%87%8F%E5%86%99%E6%B3%95/" rel="canonical"/>
+  <link href="/img/favicon.svg" rel="icon"/>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://phoenixlucky.github.io/2025/09/05/SQL%20%E6%95%99%E5%AD%A6%E6%96%87%E6%A1%A3%EF%BC%9A%E6%AD%A3%E5%B8%B8%E5%86%99%E6%B3%95%20vs%20%E5%8F%98%E9%87%8F%E5%86%99%E6%B3%95/"}, "headline": "SQL 教学文档：正常写法 vs 变量写法 ", "image": ["https://phoenixlucky.github.io/img/og_image.webp"], "datePublished": "2025-09-05T08:11:54.795380497Z", "dateModified": "2025-09-06T03:35:21.949785912Z", "author": {"@type": "Person", "name": "Ethan Wilkins"}, "publisher": {"@type": "Organization", "name": "鱼子酱", "logo": {"@type": "ImageObject", "url": "https://phoenixlucky.github.io/img/logo.svg"}}, "description": "SQL 教学文档：正常写法 vs 变量写法 一、背景介绍 MACD 指标常用于金融量化分析，核心计算公式： EMA12 = 12 日指数移动平均 EMA26 = 26 日指数移动平均 DIF = EMA12 - EMA26 DEA = DIF 的 9 日 EMA MACD = 2 × (DIF -"}</script>
+<link rel="preload" as="image" href="/img/night.webp" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="/css/subpage.css?v=20261215-14">
+<script src="/js/subpage.js?v=20261215-14" defer></script>
+</head>
+<body class="page page--post" data-search-index="/search-index.json?v=20261215-14">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="reading-progress" aria-hidden="true"><span></span></div>
+<header class="masthead masthead--post">
+ <div class="wrap bar">
+  <a class="brand" href="/"><svg aria-hidden="true" style="stroke:none" viewbox="0 0 32 32"><path d="M3 6h4v2h3v3h12V8h3V6h4v9h2v10h-3v3H4v-3H1V15h2Z" fill="#fff"></path><path d="M3 6h4v2h3v3h5v4H3Z" fill="#ffac69"></path><path d="M29 6h-4v2h-3v3h-4v4h11Z" fill="#77749c"></path><path d="M8 17h3v4H8zm13 0h3v4h-3zm-7 4h4v2h-4z" fill="#292644"></path><path d="M4 22h5v2H4zm19 0h5v2h-5z" fill="#ff98ad"></path></svg>鱼子酱</a>
+  <nav id="nav" class="nav" aria-label="主导航"><a href="/">首页</a><a href="/archives/">归档</a><a href="/categories/">分类</a><a href="/tags/">标签</a><a href="/about/">关于</a></nav>
+  <button class="search" type="button" aria-label="搜索文章" aria-haspopup="dialog" aria-controls="search-dialog" data-search-open><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd>/</kbd></button>
+  <button class="menu" type="button" aria-label="导航菜单" aria-controls="nav" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+ </div>
+ <div class="wrap hero">
+  <nav class="crumbs" aria-label="面包屑"><ol><li><a href="/">首页</a></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></li><li><a href="/categories/">分类</a></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></li><li><a href="/categories/%E7%BC%96%E7%A8%8B%E5%9F%BA%E7%A1%80/">编程基础</a></li></ol></nav>
+  <h1 class="hero__title">SQL 教学文档：正常写法 vs 变量写法 </h1>
+  <p class="hero__lead">一、背景介绍 MACD 指标常用于金融量化分析，核心计算公式： EMA12 = 12 日指数移动平均 EMA26 = 26 日指数移动平均 DIF = E…</p>
+  <ul class="hero__meta" aria-label="页面信息"><li><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><span><time datetime="2025-09-05">2025-09-05</time></span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>3 分钟读完</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg><span>约 654 字</span></li></ul>
+ </div>
+</header>
+<main id="main" class="wrap page-main">
+ <div class="post-layout">
+  <article class="post">
+   <div class="post__paper"><details class="toc-mobile">
+ <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><span class="toc-mobile__label">目录</span><span class="toc-mobile__current">共 11 节</span><svg class="toc-mobile__chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></summary>
+ <nav aria-label="文章目录（小屏）"><ol class="toc"><li class="depth-0"><a href="#一-背景介绍" data-toc-target="一-背景介绍">一、背景介绍</a></li><li class="depth-0"><a href="#二-正常写法-递归-cte" data-toc-target="二-正常写法-递归-cte">二、正常写法（递归 CTE）</a></li><li class="depth-1"><a href="#原理" data-toc-target="原理">原理</a></li><li class="depth-1"><a href="#示例-sql" data-toc-target="示例-sql">示例 SQL</a></li><li class="depth-1"><a href="#特点" data-toc-target="特点">特点</a></li><li class="depth-0"><a href="#三-变量写法-性能优化" data-toc-target="三-变量写法-性能优化">三、变量写法（性能优化）</a></li><li class="depth-1"><a href="#原理-7" data-toc-target="原理-7">原理</a></li><li class="depth-1"><a href="#示例-sql-8" data-toc-target="示例-sql-8">示例 SQL</a></li><li class="depth-1"><a href="#特点-9" data-toc-target="特点-9">特点</a></li><li class="depth-0"><a href="#四-两种方法对比" data-toc-target="四-两种方法对比">四、两种方法对比</a></li><li class="depth-0"><a href="#五-总结" data-toc-target="五-总结">五、总结</a></li></ol></nav>
+</details>
+<div class="prose">
+<h2 id="一-背景介绍">一、背景介绍</h2>
+<p>MACD 指标常用于金融量化分析，核心计算公式：</p>
+<ol>
+<li>EMA12 = 12 日指数移动平均</li>
+<li>EMA26 = 26 日指数移动平均</li>
+<li>DIF = EMA12 - EMA26</li>
+<li>DEA = DIF 的 9 日 EMA</li>
+<li>MACD = 2 × (DIF - DEA)</li>
+</ol>
+<p>难点：EMA 是递推公式，不能直接用 <code>AVG()</code> 这种窗口函数来算。</p>
+<hr/>
+<h2 id="二-正常写法-递归-cte">二、正常写法（递归 CTE）</h2>
+<h3 id="原理">原理</h3>
+<ul>
+<li>MySQL 8.0 支持 <strong>递归 CTE</strong>，可以一行行地递推计算。</li>
+<li>第一天初始化 EMA = 当日收盘价，DEA = DIF。</li>
+<li>后续每天按公式迭代。</li>
+</ul>
+<h3 id="示例-sql">示例 SQL</h3>
+<figure class="code-block" data-lang="sql"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">SQL</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="SQL 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/><span class="line">2</span><br/><span class="line">3</span><br/><span class="line">4</span><br/><span class="line">5</span><br/><span class="line">6</span><br/><span class="line">7</span><br/><span class="line">8</span><br/><span class="line">9</span><br/><span class="line">10</span><br/><span class="line">11</span><br/><span class="line">12</span><br/><span class="line">13</span><br/><span class="line">14</span><br/><span class="line">15</span><br/><span class="line">16</span><br/><span class="line">17</span><br/><span class="line">18</span><br/><span class="line">19</span><br/><span class="line">20</span><br/><span class="line">21</span><br/><span class="line">22</span><br/><span class="line">23</span><br/><span class="line">24</span><br/><span class="line">25</span><br/><span class="line">26</span><br/><span class="line">27</span><br/><span class="line">28</span><br/><span class="line">29</span><br/><span class="line">30</span><br/><span class="line">31</span><br/><span class="line">32</span><br/><span class="line">33</span><br/><span class="line">34</span><br/></pre></td><td class="code"><pre><span class="line">WITH RECURSIVE ema_calc AS (</span><br/><span class="line">    -- 初始化：取最早一天</span><br/><span class="line">    SELECT</span><br/><span class="line">        date,</span><br/><span class="line">        normalization_net_asset_value AS price,</span><br/><span class="line">        normalization_net_asset_value AS ema12,</span><br/><span class="line">        normalization_net_asset_value AS ema26,</span><br/><span class="line">        0.0 AS dea</span><br/><span class="line">    FROM funds_normalization</span><br/><span class="line">    WHERE date = (SELECT MIN(date) FROM funds_normalization)</span><br/><span class="line"></span><br/><span class="line">    UNION ALL</span><br/><span class="line"></span><br/><span class="line">    -- 递推计算</span><br/><span class="line">    SELECT</span><br/><span class="line">        f.date,</span><br/><span class="line">        f.normalization_net_asset_value AS price,</span><br/><span class="line">        e.ema12 + (2.0/13) * (f.normalization_net_asset_value - e.ema12) AS ema12,</span><br/><span class="line">        e.ema26 + (2.0/27) * (f.normalization_net_asset_value - e.ema26) AS ema26,</span><br/><span class="line">        e.dea + (2.0/10) * (( (e.ema12 + (2.0/13) * (f.normalization_net_asset_value - e.ema12))</span><br/><span class="line">                            - (e.ema26 + (2.0/27) * (f.normalization_net_asset_value - e.ema26))) - e.dea) AS dea</span><br/><span class="line">    FROM ema_calc e</span><br/><span class="line">    JOIN funds_normalization f</span><br/><span class="line">      ON f.date = (SELECT MIN(date) FROM funds_normalization WHERE date &gt; e.date)</span><br/><span class="line">)</span><br/><span class="line">SELECT</span><br/><span class="line">    date,</span><br/><span class="line">    price,</span><br/><span class="line">    ema12,</span><br/><span class="line">    ema26,</span><br/><span class="line">    (ema12 - ema26) AS dif,</span><br/><span class="line">    dea,</span><br/><span class="line">    2 * ((ema12 - ema26) - dea) AS macd</span><br/><span class="line">FROM ema_calc;</span><br/></pre></td></tr></table></div></figure>
+<h3 id="特点">特点</h3>
+<p>✅ 可读性强，逻辑清晰<br/>
+❌ 每次递归要扫表，性能差，数据量大时速度慢</p>
+<hr/>
+<h2 id="三-变量写法-性能优化">三、变量写法（性能优化）</h2>
+<h3 id="原理-7">原理</h3>
+<ul>
+<li>MySQL 用户变量可以在 <code>SELECT</code> 中保存中间结果。</li>
+<li>按 <code>ORDER BY date</code> 顺序遍历数据，逐行迭代计算 EMA、DEA。</li>
+<li>只需一次扫描，性能 O(n)。</li>
+</ul>
+<h3 id="示例-sql-8">示例 SQL</h3>
+<figure class="code-block" data-lang="sql"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">SQL</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="SQL 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/><span class="line">2</span><br/><span class="line">3</span><br/><span class="line">4</span><br/><span class="line">5</span><br/><span class="line">6</span><br/><span class="line">7</span><br/><span class="line">8</span><br/><span class="line">9</span><br/><span class="line">10</span><br/><span class="line">11</span><br/><span class="line">12</span><br/><span class="line">13</span><br/><span class="line">14</span><br/><span class="line">15</span><br/><span class="line">16</span><br/><span class="line">17</span><br/><span class="line">18</span><br/></pre></td><td class="code"><pre><span class="line">-- 初始化变量</span><br/><span class="line">SET @ema12 := NULL;</span><br/><span class="line">SET @ema26 := NULL;</span><br/><span class="line">SET @dea   := 0.0;</span><br/><span class="line"></span><br/><span class="line">SELECT</span><br/><span class="line">    date,</span><br/><span class="line">    price,</span><br/><span class="line">    @ema12 := IF(@ema12 IS NULL, price, @ema12 + (2.0/13) * (price - @ema12)) AS ema12,</span><br/><span class="line">    @ema26 := IF(@ema26 IS NULL, price, @ema26 + (2.0/27) * (price - @ema26)) AS ema26,</span><br/><span class="line">    (@ema12 - @ema26) AS dif,</span><br/><span class="line">    @dea   := IF(@ema12 IS NULL, 0.0, @dea + (2.0/10) * ((@ema12 - @ema26) - @dea)) AS dea,</span><br/><span class="line">    2 * ((@ema12 - @ema26) - @dea) AS macd</span><br/><span class="line">FROM (</span><br/><span class="line">    SELECT date, normalization_net_asset_value AS price</span><br/><span class="line">    FROM funds_normalization</span><br/><span class="line">    ORDER BY date</span><br/><span class="line">) t;</span><br/></pre></td></tr></table></div></figure>
+<h3 id="特点-9">特点</h3>
+<p>✅ 高性能（一次扫描即可）<br/>
+✅ 代码简洁<br/>
+❌ 可移植性差（依赖 MySQL 用户变量，Oracle/SQL Server 不一定支持）<br/>
+❌ 逻辑不如 CTE 直观</p>
+<hr/>
+<h2 id="四-两种方法对比">四、两种方法对比</h2>
+<p aria-hidden="true" class="table-hint">← 表格可左右滚动 →</p><div aria-label="数据表格，可横向滚动" class="table-scroll" role="group" tabindex="0"><table>
+<thead>
+<tr>
+<th>对比项</th>
+<th>正常写法（递归 CTE）</th>
+<th>变量写法（用户变量）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>可读性</td>
+<td>清晰，接近数学公式</td>
+<td>偏技巧，初学者难懂</td>
+</tr>
+<tr>
+<td>性能</td>
+<td>慢，O(n²)</td>
+<td>快，O(n)</td>
+</tr>
+<tr>
+<td>可移植性</td>
+<td>高（标准 SQL）</td>
+<td>低（依赖 MySQL 特性）</td>
+</tr>
+<tr>
+<td>适合场景</td>
+<td>教学、逻辑验证、小数据</td>
+<td>实际生产、大数据量</td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+<h2 id="五-总结">五、总结</h2>
+<ul>
+<li><strong>递归 CTE</strong>：适合教学和原理展示，逻辑直观但慢。</li>
+<li><strong>用户变量</strong>：适合实战和大数据分析，性能好但写法技巧性强。</li>
+</ul>
+<p>👉 在实际项目里，<strong>推荐先用变量写法算 EMA/MACD</strong>，如果要跨平台或写报告，可以用递归 CTE 展示公式逻辑。</p></div>
+<footer class="post__footer">
+ <div class="post__taxonomy"><span class="post__taxonomy-label"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.6 13.4 12 22 2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg>标签</span><a class="tag-chip" href="/tags/SQL/"><span aria-hidden="true">#</span>SQL</a><a class="tag-chip" href="/tags/MYSQL/"><span aria-hidden="true">#</span>MYSQL</a><a class="tag-chip" href="/tags/%E6%95%B0%E5%AD%A6/"><span aria-hidden="true">#</span>数学</a><a class="tag-chip" href="/tags/%E9%87%91%E8%9E%8D/"><span aria-hidden="true">#</span>金融</a></div>
+ <div class="post__fineprint"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>作者 Ethan Wilkins</span><span><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>最后更新 <time datetime="2025-09-06">2025-09-06</time></span></div>
+</footer>
+</div>
+   <nav class="post-nav" aria-label="相邻文章"><a class="post-nav__item is-prev" href="/2025/09/06/%E8%90%A8%E5%A7%86%E5%A4%A7%E6%95%B0%E6%B3%95%E5%88%99%EF%BC%88Law%20of%20Large%20Numbers%2C%20LLN%EF%BC%89/" rel="prev"><span class="post-nav__label is-prev"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>上一篇</span><span class="post-nav__title">萨姆大数法则（Law of Large Numbers, LLN）</span><span class="post-nav__date">2025-09-06</span></a><a class="post-nav__item is-next" href="/2025/09/04/%E5%BD%92%E4%B8%80%E5%8C%96%EF%BC%88Normalization%EF%BC%89%20%E6%95%B0%E6%8D%AE%E6%A0%87%E5%87%86%E5%8C%96%E7%BC%A9%E6%94%BE%E5%B8%B8%E8%A7%81%E6%96%B9%E6%B3%95/" rel="next"><span class="post-nav__label">下一篇<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span><span class="post-nav__title">归一化（Normalization） 数据标准化缩放常见方法</span><span class="post-nav__date">2025-09-04</span></a></nav>
+  </article>
+  <aside class="post-rail" aria-label="文章目录">
+ <div class="toc-card">
+  <div class="toc-card__head"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><span>目录</span><span class="toc-card__count">11 节</span></div>
+  <nav aria-label="文章目录"><ol class="toc"><li class="depth-0"><a href="#一-背景介绍" data-toc-target="一-背景介绍">一、背景介绍</a></li><li class="depth-0"><a href="#二-正常写法-递归-cte" data-toc-target="二-正常写法-递归-cte">二、正常写法（递归 CTE）</a></li><li class="depth-1"><a href="#原理" data-toc-target="原理">原理</a></li><li class="depth-1"><a href="#示例-sql" data-toc-target="示例-sql">示例 SQL</a></li><li class="depth-1"><a href="#特点" data-toc-target="特点">特点</a></li><li class="depth-0"><a href="#三-变量写法-性能优化" data-toc-target="三-变量写法-性能优化">三、变量写法（性能优化）</a></li><li class="depth-1"><a href="#原理-7" data-toc-target="原理-7">原理</a></li><li class="depth-1"><a href="#示例-sql-8" data-toc-target="示例-sql-8">示例 SQL</a></li><li class="depth-1"><a href="#特点-9" data-toc-target="特点-9">特点</a></li><li class="depth-0"><a href="#四-两种方法对比" data-toc-target="四-两种方法对比">四、两种方法对比</a></li><li class="depth-0"><a href="#五-总结" data-toc-target="五-总结">五、总结</a></li></ol></nav>
+ </div>
+</aside>
+ </div>
+</main>
+<footer class="site-footer"><div class="wrap">© 2026 鱼子酱 · Ethan Wilkins</div></footer>
+<dialog id="search-dialog" class="search-dialog" aria-label="搜索文章">
+ <form class="search-form" role="search" novalidate><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" name="q" placeholder="搜索文章或页面" aria-label="搜索文章或页面" autocomplete="off" spellcheck="false" autofocus><button class="search-close" type="button" aria-label="关闭搜索">×</button></form>
+ <div id="search-results" class="search-results" role="region" aria-label="搜索结果"><div class="search-state"><p>启用 JavaScript 后即可搜索。</p></div></div>
+ <div class="search-foot" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div>
+</dialog>
+<button class="to-top" type="button" aria-label="返回顶部" title="返回顶部" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
+</body>
+</html>

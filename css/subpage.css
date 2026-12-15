@@ -615,6 +615,17 @@ svg {
   border-radius: 12px;
 }
 
+.prose .image-missing {
+  display: inline-block;
+  margin: .25em 0;
+  padding: .25em .6em;
+  border: 1px dashed #cbc6e8;
+  border-radius: 6px;
+  background: #f7f5ff;
+  color: var(--muted);
+  font-size: .9em;
+}
+
 .prose code {
   padding: .16em .42em;
   border-radius: 6px;
