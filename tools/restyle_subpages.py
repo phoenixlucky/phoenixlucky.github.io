@@ -1574,6 +1574,7 @@ def main() -> None:
         outputs[rel] = (
             text.replace("/img/og_image.png", "/img/og_image.webp")
             .replace("/img/head.jpg", "/img/head.webp")
+            .replace("/img/favicon.svg", f"/img/favicon.svg?v={ASSET_VERSION}")
         )
 
     for rel, text in outputs.items():
@@ -1585,6 +1586,7 @@ def main() -> None:
         render_home(site)
         .replace("/img/og_image.png", "/img/og_image.webp")
         .replace("/img/head.jpg", "/img/head.webp")
+        .replace("/img/favicon.svg", f"/img/favicon.svg?v={ASSET_VERSION}")
     )
     (ROOT / "index.html").write_text(homepage, encoding="utf-8", newline="\n")
 
