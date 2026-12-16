@@ -7,7 +7,7 @@ permalink: "/archives/nanobananati-shi-ci-zheng-li"
 author: "Ethan Wilkins"
 categories: ["AI与新技术"]
 tags: ["AI", "颜色"]
-excerpt: "nanobanana图片变3D模型 提示词： 1.请把照片的角色用nanobanana模型重画，突出主体，去掉背景等无关元素，100%完整还原人物形象，保持面部特征、表情不变，保持穿着装饰不变 2.请把重绘后的照片用 nanobanana 模型变成一个角色手办。在手办后面，放置一个印有角色形象的包装"
+excerpt: "收录 nanobanana 等图片生成与编辑提示词，涵盖手办化、证件照、发型设计、分镜和贴图等场景。"
 cover: "https://image.baidu.com/search/down?url=https://tvax3.sinaimg.cn//large/0072Vf1pgy1foxlhyr0vsj31hc0u0ndt.jpg"
 cover_file: null
 halo_post: "141e3b70-5a2b-4309-ab8f-ef8f0a4ffc54"

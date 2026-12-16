@@ -7,7 +7,7 @@ permalink: "/archives/css-%E9%80%9F%E6%9F%A5%E8%A1%A8-%28cheat-sheet%29"
 author: "Ethan Wilkins"
 categories: ["Web开发"]
 tags: ["动画", "页面效果", "Web"]
-excerpt: "CSS 速查表 (Cheat Sheet) 1. 基本语法 选择器 {\n  属性: 值;\n}\n 2. 选择器 p { }           /* 标签选择器 */\n.title { }      /* 类选择器 */\n#main { }       /* id选择器 */\ndiv p { }"
+excerpt: "汇总 CSS 基础语法、选择器、文本、盒模型、布局、过渡动画与响应式常用写法。"
 cover: "https://image.baidu.com/search/down?url=https://tvax3.sinaimg.cn//large/0072Vf1pgy1foxkeyolv6j31kw0w07v2.jpg"
 cover_file: null
 halo_post: "b50f2b32-1fb6-4bca-9f2e-69b0caea3f4b"
@@ -99,7 +99,7 @@ display: grid;           /* 网格布局 */
 ```css
 position: static;        /* 默认 */
 position: relative;      /* 相对定位 */
-position: absolute;      /* 绝对定位（相对父元素） */
+position: absolute;      /* 绝对定位（相对最近的已定位祖先） */
 position: fixed;         /* 固定定位 */
 top: 10px; left: 20px;
 z-index: 10;             /* 层级 */
@@ -113,7 +113,8 @@ z-index: 10;             /* 层级 */
 display: flex;
 justify-content: center;     /* 主轴对齐: 左右居中 */
 align-items: center;         /* 交叉轴对齐: 上下居中 */
-flex-direction: row/column;  /* 横排 / 竖排 */
+flex-direction: row;      /* 横排 */
+flex-direction: column;   /* 竖排 */
 flex-wrap: wrap;             /* 自动换行 */
 gap: 10px;                   /* 元素间距 */
 ```

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>归一化（Normalization） 数据标准化缩放常见方法 - 鱼子酱</title>
 <meta name="theme-color" content="#131942">
-  <meta content="1. Min-Max 归一化（常见） 公式： x′=x−min⁡(x)max⁡(x)−min⁡(x)x' = \frac{x - \min(x)}{\max(x) - \min(x)} 范围：把数据映射到 [0,1] 或其他区间。 优点：直观，保留原始分布比例。 缺点：受极端值影响很大。 2. Z-" name="description"/>
+  <meta content="梳理 Min-Max、Z-Score、小数定标、Log、分位数、Max-Abs、Robust 与 L2 归一化的公式和适用场景。" name="description"/>
   <meta content="鱼子酱" name="application-name"/>
   <meta content="/img/favicon.svg?v=20261216-3" name="msapplication-TileImage"/>
   <meta content="yes" name="apple-mobile-web-app-capable"/>
@@ -15,7 +15,7 @@
   <meta content="归一化（Normalization） 数据标准化缩放常见方法" property="og:title"/>
   <meta content="https://phoenixlucky.github.io/2025/09/04/%E5%BD%92%E4%B8%80%E5%8C%96%EF%BC%88Normalization%EF%BC%89%20%E6%95%B0%E6%8D%AE%E6%A0%87%E5%87%86%E5%8C%96%E7%BC%A9%E6%94%BE%E5%B8%B8%E8%A7%81%E6%96%B9%E6%B3%95/" property="og:url"/>
   <meta content="鱼子酱" property="og:site_name"/>
-  <meta content="1. Min-Max 归一化（常见） 公式： x′=x−min⁡(x)max⁡(x)−min⁡(x)x' = \frac{x - \min(x)}{\max(x) - \min(x)} 范围：把数据映射到 [0,1] 或其他区间。 优点：直观，保留原始分布比例。 缺点：受极端值影响很大。 2. Z-" property="og:description"/>
+  <meta content="梳理 Min-Max、Z-Score、小数定标、Log、分位数、Max-Abs、Robust 与 L2 归一化的公式和适用场景。" property="og:description"/>
   <meta content="zh_CN" property="og:locale"/>
   <meta content="https://phoenixlucky.github.io/img/og_image.webp" property="og:image"/>
   <meta content="2025-09-04T07:55:21.417249541Z" property="article:published_time"/>
@@ -30,7 +30,7 @@
   <link href="/manifest.json" rel="manifest"/>
   <link href="https://phoenixlucky.github.io/2025/09/04/%E5%BD%92%E4%B8%80%E5%8C%96%EF%BC%88Normalization%EF%BC%89%20%E6%95%B0%E6%8D%AE%E6%A0%87%E5%87%86%E5%8C%96%E7%BC%A9%E6%94%BE%E5%B8%B8%E8%A7%81%E6%96%B9%E6%B3%95/" rel="canonical"/>
   <link href="/img/favicon.svg?v=20261216-3" rel="icon"/>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://phoenixlucky.github.io/2025/09/04/%E5%BD%92%E4%B8%80%E5%8C%96%EF%BC%88Normalization%EF%BC%89%20%E6%95%B0%E6%8D%AE%E6%A0%87%E5%87%86%E5%8C%96%E7%BC%A9%E6%94%BE%E5%B8%B8%E8%A7%81%E6%96%B9%E6%B3%95/"}, "headline": "归一化（Normalization） 数据标准化缩放常见方法", "image": ["https://phoenixlucky.github.io/img/og_image.webp"], "datePublished": "2025-09-04T07:55:21.417249541Z", "dateModified": "2025-09-04T07:56:22.801308251Z", "author": {"@type": "Person", "name": "Ethan Wilkins"}, "publisher": {"@type": "Organization", "name": "鱼子酱", "logo": {"@type": "ImageObject", "url": "https://phoenixlucky.github.io/img/logo.svg"}}, "description": "1. Min-Max 归一化（常见） 公式： x′=x−min⁡(x)max⁡(x)−min⁡(x)x' = \\frac{x - \\min(x)}{\\max(x) - \\min(x)} 范围：把数据映射到 [0,1] 或其他区间。 优点：直观，保留原始分布比例。 缺点：受极端值影响很大。 2. Z-"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://phoenixlucky.github.io/2025/09/04/%E5%BD%92%E4%B8%80%E5%8C%96%EF%BC%88Normalization%EF%BC%89%20%E6%95%B0%E6%8D%AE%E6%A0%87%E5%87%86%E5%8C%96%E7%BC%A9%E6%94%BE%E5%B8%B8%E8%A7%81%E6%96%B9%E6%B3%95/"}, "headline": "归一化（Normalization） 数据标准化缩放常见方法", "image": ["https://phoenixlucky.github.io/img/og_image.webp"], "datePublished": "2025-09-04T07:55:21.417249541Z", "dateModified": "2025-09-04T07:56:22.801308251Z", "author": {"@type": "Person", "name": "Ethan Wilkins"}, "publisher": {"@type": "Organization", "name": "鱼子酱", "logo": {"@type": "ImageObject", "url": "https://phoenixlucky.github.io/img/logo.svg"}}, "description": "梳理 Min-Max、Z-Score、小数定标、Log、分位数、Max-Abs、Robust 与 L2 归一化的公式和适用场景。"}</script>
 <link rel="preload" as="image" href="/img/night.webp" type="image/webp" fetchpriority="high">
 <link rel="stylesheet" href="/css/subpage.css?v=20261216-3">
 <script src="/js/subpage.js?v=20261216-3" defer></script>
@@ -52,8 +52,8 @@
  <div class="wrap hero">
   <nav class="crumbs" aria-label="面包屑"><ol><li><a href="/">首页</a></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></li><li><a href="/categories/">分类</a></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></li><li><a href="/categories/%E7%BC%96%E7%A8%8B%E5%9F%BA%E7%A1%80/">编程基础</a></li></ol></nav>
   <h1 class="hero__title">归一化（Normalization） 数据标准化缩放常见方法</h1>
-  <p class="hero__lead">1. Min-Max 归一化（常见） 公式： x′=x−min⁡(x)max⁡(x)−min⁡(x)x&#x27; = \frac{x - \min(x)}{\ma…</p>
-  <ul class="hero__meta" aria-label="页面信息"><li><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><span><time datetime="2025-09-04">2025-09-04</time></span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>2 分钟读完</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg><span>约 575 字</span></li></ul>
+  <p class="hero__lead">梳理 Min-Max、Z-Score、小数定标、Log、分位数、Max-Abs、Robust 与 L2 归一化的公式和适用场景。</p>
+  <ul class="hero__meta" aria-label="页面信息"><li><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><span><time datetime="2025-09-04">2025-09-04</time></span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>3 分钟读完</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg><span>约 681 字</span></li></ul>
  </div>
 </header>
 <main id="main" class="wrap page-main">
@@ -72,7 +72,7 @@
 </details>
 <div class="prose"><h2 id="1-min-max-归一化-常见">1. Min-Max 归一化（常见）</h2>
 <p>公式：</p>
-<p>x′=x−min⁡(x)max⁡(x)−min⁡(x)x' = \frac{x - \min(x)}{\max(x) - \min(x)}</p>
+<p><code>x′ = (x − min(x)) / (max(x) − min(x))</code></p>
 <ul>
 <li><strong>范围</strong>：把数据映射到 [0,1] 或其他区间。</li>
 <li><strong>优点</strong>：直观，保留原始分布比例。</li>
@@ -81,43 +81,43 @@
 <hr/>
 <h2 id="2-z-score-标准化-零均值单位方差">2. Z-Score 标准化（零均值单位方差）</h2>
 <p>公式：</p>
-<p>x′=x−μσx' = \frac{x - \mu}{\sigma}</p>
-<p>其中 μ\mu 是均值，σ\sigma 是标准差。</p>
+<p><code>x′ = (x − μ) / σ</code></p>
+<p>其中 μ 是均值，σ 是标准差（总体标准差）；样本标准差常用于估计总体标准差。</p>
 <ul>
 <li><strong>范围</strong>：不固定，但均值 = 0，标准差 = 1。</li>
-<li><strong>优点</strong>：对极值更稳健，常用于机器学习。</li>
-<li><strong>缺点</strong>：数据要近似正态分布时效果最佳。</li>
+<li><strong>优点</strong>：消除量纲差异，常用于梯度下降等优化。</li>
+<li><strong>缺点</strong>：均值和标准差都会受极端值影响；标准化不会把数据变成正态分布。</li>
 </ul>
 <hr/>
 <h2 id="3-小数定标归一化-decimal-scaling">3. 小数定标归一化（Decimal Scaling）</h2>
 <p>公式：</p>
-<p>x′=x10kx' = \frac{x}{10^k}</p>
-<p>其中 kk 取使得 ∣x′∣&lt;1|x'| &lt; 1 的最小整数。</p>
+<p><code>x′ = x / 10^k</code></p>
+<p>其中 k 取使得 |x′| &lt; 1 的最小整数。</p>
 <ul>
-<li><strong>例子</strong>：如果数据在 [–985, 962]，则取 k=3k=3，数据缩放到 [–0.985, 0.962]。</li>
+<li><strong>例子</strong>：如果数据在 [–985, 962]，则取 k = 3，数据缩放到 [–0.985, 0.962]。</li>
 <li><strong>优点</strong>：计算快，适合大整数。</li>
 <li><strong>缺点</strong>：不考虑分布特征。</li>
 </ul>
 <hr/>
 <h2 id="4-log-对数缩放">4. Log/对数缩放</h2>
 <p>公式：</p>
-<p>x′=log⁡(x+1)x' = \log(x+1)</p>
+<p><code>x′ = log(x + 1)</code></p>
 <ul>
 <li><strong>适用</strong>：数据分布极度偏斜（长尾），如收入、点击次数。</li>
-<li><strong>优点</strong>：压缩大值，放大小值。</li>
+<li><strong>优点</strong>：压缩大值区间，相对保留小值之间的差异。</li>
 <li><strong>缺点</strong>：要求数据非负。</li>
 </ul>
 <hr/>
 <h2 id="5-分位数归一化-quantile-normalization">5. 分位数归一化（Quantile Normalization）</h2>
 <ul>
-<li>方法：将数据映射到分位数（如 0~1 的百分位）。</li>
-<li><strong>例子</strong>：95% 的值 → 0.95。</li>
-<li><strong>适用</strong>：数据分布差异很大，希望结果均匀分布在 [0,1]。</li>
+<li>方法：将多个样本的分布对齐到同一个参考分布，使各样本在同一分位点取相同的值；它不等于把单个观测值换算成百分位排名。</li>
+<li><strong>适用</strong>：多个样本或批次之间的整体分布差异很大，希望对齐后再比较（常见于基因表达等组学数据）。</li>
+<li><strong>注意</strong>：单纯的百分位映射通常称为分位数缩放或排名变换，应和多样本的分位数归一化区分。</li>
 </ul>
 <hr/>
 <h2 id="6-max-abs-缩放">6. Max-Abs 缩放</h2>
 <p>公式：</p>
-<p>x′=xmax⁡(∣x∣)x' = \frac{x}{\max(|x|)}</p>
+<p><code>x′ = x / max(|x|)</code></p>
 <ul>
 <li><strong>范围</strong>：[-1, 1]。</li>
 <li><strong>适用</strong>：稀疏矩阵（文本 TF-IDF），不破坏稀疏性。</li>
@@ -125,15 +125,15 @@
 <hr/>
 <h2 id="7-robust-scaling-基于中位数和-iqr">7. Robust Scaling（基于中位数和 IQR）</h2>
 <p>公式：</p>
-<p>x′=x−median(x)IQR(x)x' = \frac{x - \text{median}(x)}{IQR(x)}</p>
-<p>其中 IQR=Q3−Q1IQR = Q3 - Q1。</p>
+<p><code>x′ = (x − median(x)) / IQR(x)</code></p>
+<p>其中 IQR = Q3 − Q1。</p>
 <ul>
 <li><strong>适用</strong>：有极端值时，效果比 Z-Score 更稳健。</li>
 </ul>
 <hr/>
 <h2 id="8-单位向量归一化-l2-norm">8. 单位向量归一化（L2 Norm）</h2>
 <p>公式：</p>
-<p>x′=x∥x∥x' = \frac{x}{|x|}</p>
+<p><code>x′ = x / ‖x‖₂</code></p>
 <ul>
 <li><strong>适用</strong>：向量（如文本 embedding），保证长度为 1。</li>
 <li><strong>范围</strong>：每个样本向量的范数归一化。</li>
@@ -152,7 +152,7 @@
 <p>✅ <strong>行动建议</strong></p>
 <ul>
 <li>如果只是表内数值清洗 → 用 SQL 做 Min-Max 或 Z-Score。</li>
-<li>如果要喂给机器学习模型 → 推荐 Z-Score 或 Robust。</li>
+<li>如果要喂给对特征尺度敏感的机器学习模型 → 常选 Z-Score 或 Robust；树模型通常不需要缩放。</li>
 <li>如果数据有极端值/偏斜 → 考虑 Log 或分位数。</li>
 <li>如果是文本向量 → 单位向量归一化。</li>
 </ul></div>

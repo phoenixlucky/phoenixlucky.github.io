@@ -7,7 +7,7 @@ permalink: "/archives/%E5%AD%97%E5%85%B8%E4%BC%A0%E5%8F%82"
 author: "Ethan Wilkins"
 categories: ["编程基础"]
 tags: ["python"]
-excerpt: "一、什么是“字典传参”？ “字典传参”指的是：使用字典作为函数的参数进行传递或解包。 有两种主要方式： 把字典整体作为一个参数传入函数 用 \\**字典 解包，把字典的键值对变成关键字参数传入函数 🧪 二、基础示例讲解 ✅ 示例 1：把字典作为一个整体传进去 def greet(info):"
+excerpt: "解释把字典作为整体传入与用 ** 解包为关键字参数的区别，并梳理 *args、**kwargs 及常见陷阱。"
 cover: "https://image.baidu.com/search/down?url=https://tvax3.sinaimg.cn//large/0072Vf1pgy1foxkjjaqimj31hc0u07jh.jpg"
 cover_file: null
 halo_post: "e542c880-2904-4319-b293-150dca528dd1"
@@ -25,7 +25,7 @@ in_current_site: false
 有两种主要方式：
 
 1. **把字典整体作为一个参数传入函数**
-2. **用 `\**字典` 解包，把字典的键值对变成关键字参数传入函数**
+2. **用 `**字典` 解包，把字典的键值对变成关键字参数传入函数**
 
 ---
 

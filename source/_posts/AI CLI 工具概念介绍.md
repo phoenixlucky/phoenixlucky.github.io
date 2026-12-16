@@ -7,7 +7,7 @@ permalink: "/archives/ai-cli-gong-ju-gai-nian-jie-shao"
 author: "Ethan Wilkins"
 categories: ["AI与新技术"]
 tags: ["AI", "RAG", "入门"]
-excerpt: "AI CLI 工具概念介绍 1. 什么是 AI CLI 工具 AI CLI 工具，就是一个 在命令行里使用 AI 功能的小程序。 它把 AI 模型的能力（比如对话、写代码、翻译、生成文本）封装成命令行命令，你只需要输入一行指令，就能得到结果。 可以理解为： 普通 CLI 工具：帮你管理文件、安装依赖"
+excerpt: "1. 什么是 AI CLI 工具 AI CLI 工具，就是一个 在命令行里使用 AI 功能的小程序。"
 cover: "https://image.baidu.com/search/down?url=https://tvax3.sinaimg.cn//large/0072Vf1pgy1fodqoysytvj31hc0u0qcq.jpg"
 cover_file: null
 halo_post: "e763ea8a-1d8e-4810-a4dd-6f45c6444559"
@@ -162,9 +162,3 @@ llm chat "生成一个Markdown模板"
 1. **快速测试 / 生成代码** → OpenAI CLI / Claude CLI
 2. **本地离线或多模型实验** → llm / GPT4All
 3. **项目自动化 + Python 集成** → DeepSeek API 封装
-
----
-
-我可以帮你再做一张 **“AI CLI 工具使用场景对照表”**，告诉你每个工具最适合用在哪种任务，方便选型和组合。
-
-你希望我帮你做吗？

@@ -7,7 +7,7 @@ permalink: "/archives/linuxde-shell-ming-ling-he-bash-te-xing"
 author: "Ethan Wilkins"
 categories: ["编程基础"]
 tags: ["Linux", "指令"]
-excerpt: "linux的shell 命令和bash 特性 1. /bin/sh 定义：系统默认的 shell，一般是 dash（Ubuntu）或 bash 的兼容模式。 特点： 启动快，占用资源少。 只支持 最基本的 shell 命令，很多 bash 特性（如 source、[[ ]] 测试、数组等）不支持。"
+excerpt: "1. /bin/sh 定义：系统默认的 shell，一般是 dash（Ubuntu）或 bash 的兼容模式。"
 cover: "https://image.baidu.com/search/down?url=https://tvax3.sinaimg.cn//large/0072Vf1pgy1foxkg3fvi4j31hc0u0h35.jpg"
 cover_file: null
 halo_post: "ff02262b-f6ba-4416-b560-709f6e5b42a2"
@@ -50,9 +50,9 @@ in_current_site: false
 
 ```bash
 bash -i -c "
-source /root/miniconda3/etc/profile.d/conda.sh
-conda activate streamlit_env
-python /home/pywork/funds/FundTrack30/fundmrp.py
+source /path/to/miniconda3/etc/profile.d/conda.sh
+conda activate myenv
+python /path/to/project/script.py
 "
 ```
 

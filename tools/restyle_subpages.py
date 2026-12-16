@@ -17,9 +17,11 @@ import subprocess
 import sys
 from collections import Counter
 from pathlib import Path
-from urllib.parse import quote, unquote, urlsplit
+from urllib.parse import parse_qsl, quote, unquote, urlencode, urlsplit, urlunsplit
 
 from bs4 import BeautifulSoup, NavigableString, Tag
+
+from legacy_article_fixes import LEGACY_HTML_REPLACEMENTS, MATRIX_ARTICLE, MATRIX_CLEAN_HTML
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -81,6 +83,22 @@ def norm_title(value: str) -> str:
 
 def esc(value: object) -> str:
     return html.escape(str(value), quote=True)
+
+
+TRACKING_QUERY_KEYS = {"srsltid", "gclid", "fbclid", "mc_cid", "mc_eid"}
+
+
+def clean_external_url(href: str) -> str:
+    """移除引用链接里从搜索结果继承的跟踪参数，保留其余查询参数与锚点。"""
+    parts = urlsplit(href)
+    if parts.scheme not in ("http", "https") or not parts.query:
+        return href
+    query = [
+        (key, value)
+        for key, value in parse_qsl(parts.query, keep_blank_values=True)
+        if not key.lower().startswith("utm_") and key.lower() not in TRACKING_QUERY_KEYS
+    ]
+    return urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(query), parts.fragment))
 
 
 ICONS: dict[str, str] = {
@@ -374,8 +392,17 @@ def prepare_content(content: Tag, soup: BeautifulSoup, dedup_title: str) -> tupl
 
     # 标题层级按实际出现的最小层级归一到 h2 起，避免有的文章只有 h3/h4
     headings = list(content.find_all(["h1", "h2", "h3", "h4", "h5", "h6"]))
-    levels = sorted({int(h.name[1]) for h in headings})
-    level_map = {level: index + 2 for index, level in enumerate(levels)}
+    levels = {int(h.name[1]) for h in headings}
+    # 有的迁移稿正文从 h3 起写，结尾却把总结写成 h2。以正文最先出现的层级为
+    # 顶级，保证目录从 h2 起；原来更低数字的层级（通常是末尾总结）也归为顶级。
+    if levels:
+        top = int(headings[0].name[1])
+        shifted = sorted(level for level in levels if level >= top)
+        level_map = {level: index + 2 for index, level in enumerate(shifted)}
+        for level in levels:
+            level_map.setdefault(level, 2)
+    else:
+        level_map = {}
     used_ids: set[str] = set()
     for index, heading in enumerate(headings, 1):
         heading.name = f"h{level_map[int(heading.name[1])]}"
@@ -452,6 +479,11 @@ def prepare_content(content: Tag, soup: BeautifulSoup, dedup_title: str) -> tupl
         figure["data-lang"] = lang
         figure.append(bar)
         figure.append(scroll)
+
+    # 引用来源沿用搜索工具生成的 utm_source=chatgpt.com 等参数，既泄露来源工具，
+    # 也让同一来源因参数不同被当成不同链接。展示前统一剥离跟踪参数。
+    for anchor in content.find_all("a", href=True):
+        anchor["href"] = clean_external_url(anchor["href"])
 
     toc = [
         {
@@ -567,6 +599,30 @@ def plain_text_from_prose(prose_html: str) -> str:
     for noise in fragment.select("td.gutter, .code-block__bar"):
         noise.decompose()
     return " ".join(fragment.get_text(" ", strip=True).split())
+
+
+def apply_legacy_editorial_fixes(site: dict) -> None:
+    """对基线旧稿应用已经复核的定点修复，并同步目录和字数。"""
+    for post in site["posts"].values():
+        title = post["title"]
+        if title == MATRIX_ARTICLE:
+            prose_html, toc = prepare_recovered_content(MATRIX_CLEAN_HTML, title)
+            text = plain_text_from_prose(prose_html)
+            words = len(re.findall(r"[\u4e00-\u9fff]|[A-Za-z0-9_]+", text))
+            post.update(
+                prose_html=prose_html,
+                toc=toc,
+                words=words,
+                reading=max(1, math.ceil(words / 300)),
+            )
+        for old, new in LEGACY_HTML_REPLACEMENTS.get(title, []):
+            if old not in post["prose_html"]:
+                raise RuntimeError(f"旧稿修订未命中：{title} / {old[:60]!r}")
+            post["prose_html"] = post["prose_html"].replace(old, new)
+            post["toc"] = [
+                {**item, "text": item["text"].replace("你对哪个部分更感兴趣？", "")}
+                for item in post["toc"]
+            ]
 
 
 def clean_path_title(title: str) -> str:
@@ -1585,6 +1641,7 @@ def build_content_json(site: dict) -> None:
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     site = load_site()
+    apply_legacy_editorial_fixes(site)
     merge_recovered_site(site)
     build_archives(site)
 

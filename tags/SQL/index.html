@@ -56,7 +56,7 @@
   <span class="thumb tint-teal" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0"/></svg></span>
   <span class="post-row__body">
    <h2 class="post-row__title">自动备份数据库三种常见方案</h2>
-   <span class="post-row__summary">一、结论 最简单可靠的方式是： 用 mysqldump 备份整个数据库（包含所有表）并配合定时任务（如 Windows 任务计划或 Linux cron）…</span>
+   <span class="post-row__summary">介绍用 mysqldump 配合 Windows 任务计划或 Linux cron 自动备份 MySQL 的常见方案与选择要点。</span>
    <span class="post-row__meta"><span><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><time datetime="2025-10-17">2025-10-17</time></span><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 6a2 2 0 0 1 2-2h5l3 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2Z"/></svg>编程基础</span></span>
   </span>
   <svg class="post-row__arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
@@ -67,7 +67,7 @@
   <span class="thumb tint-teal" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6l2 2 4-5m3 3h9M3 16l2 2 4-5m3 3h9M12 11h6m-6 10h6"/></svg></span>
   <span class="post-row__body">
    <h2 class="post-row__title">插入与更新的测试方法</h2>
-   <span class="post-row__summary">1. 插入（INSERT）相关测试 （1）INSERT IGNORE INSERT IGNORE INTO hd_user_reviews_1tn (id…</span>
+   <span class="post-row__summary">整理 MySQL 中测试 INSERT、UPDATE 及混合写入的常见语句、警告检查与事务回滚思路，生产执行前需核实影响范围。</span>
    <span class="post-row__meta"><span><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><time datetime="2025-09-08">2025-09-08</time></span><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 6a2 2 0 0 1 2-2h5l3 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2Z"/></svg>编程基础</span></span>
   </span>
   <svg class="post-row__arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
@@ -78,7 +78,7 @@
   <span class="thumb tint-teal" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0"/></svg></span>
   <span class="post-row__body">
    <h2 class="post-row__title">SQL 教学文档：正常写法 vs 变量写法 </h2>
-   <span class="post-row__summary">一、背景介绍 MACD 指标常用于金融量化分析，核心计算公式： EMA12 = 12 日指数移动平均 EMA26 = 26 日指数移动平均 DIF = E…</span>
+   <span class="post-row__summary">以 MySQL 递归 CTE 与用户变量两种写法计算 EMA、DIF、DEA 和 MACD，并比较可读性、性能与可移植性；生产使用前需核对结果与方言限制。</span>
    <span class="post-row__meta"><span><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><time datetime="2025-09-05">2025-09-05</time></span><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 6a2 2 0 0 1 2-2h5l3 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2Z"/></svg>编程基础</span></span>
   </span>
   <svg class="post-row__arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
@@ -89,7 +89,7 @@
   <span class="thumb tint-teal" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z"/></svg></span>
   <span class="post-row__body">
    <h2 class="post-row__title">归一化（Normalization） 数据标准化缩放常见方法</h2>
-   <span class="post-row__summary">1. Min-Max 归一化（常见） 公式： x′=x−min⁡(x)max⁡(x)−min⁡(x)x&#x27; = \frac{x - \min(x)}{\ma…</span>
+   <span class="post-row__summary">梳理 Min-Max、Z-Score、小数定标、Log、分位数、Max-Abs、Robust 与 L2 归一化的公式和适用场景。</span>
    <span class="post-row__meta"><span><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><time datetime="2025-09-04">2025-09-04</time></span><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 6a2 2 0 0 1 2-2h5l3 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2Z"/></svg>编程基础</span></span>
   </span>
   <svg class="post-row__arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
@@ -100,7 +100,7 @@
   <span class="thumb tint-teal" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0"/></svg></span>
   <span class="post-row__body">
    <h2 class="post-row__title">SQL 小抄表（带中文说明 + 示例）</h2>
-   <span class="post-row__summary">1. 基础命令 SELECT：选择要查询的列 SELECT name, salary FROM employees; WHERE：筛选符合条件的记录 SE…</span>
+   <span class="post-row__summary">按基础查询、聚合、修改、过滤、连接、索引、函数、子查询和窗口函数分类的 SQL 速查表，每项附示例。</span>
    <span class="post-row__meta"><span><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><time datetime="2025-08-29">2025-08-29</time></span><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 6a2 2 0 0 1 2-2h5l3 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2Z"/></svg>编程基础</span></span>
   </span>
   <svg class="post-row__arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>

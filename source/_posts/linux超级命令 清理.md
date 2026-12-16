@@ -7,7 +7,7 @@ permalink: "/archives/linuxchao-ji-ming-ling-qing-li"
 author: "Ethan Wilkins"
 categories: ["编程基础"]
 tags: ["Linux", "指令"]
-excerpt: "linux超级命令 清理 可以用下面这条命令，一次性完成更新索引、修复依赖、删除无效依赖和清理缓存，安全且不会误删重要包： sudo apt update && sudo apt --fix-broken install -y && sudo apt autoremove -y && sudo ap"
+excerpt: "一条 APT 命令组合更新索引、修复依赖、自动移除不再需要的包并清理过期缓存，附使用前检查与风险提醒。"
 cover: "/upload/th%3Fid=OHR.PerseidsOregon_ZH-CN9427980491_1920x1080.jpg"
 cover_file: "attachments/upload/th_id=OHR.PerseidsOregon_ZH-CN9427980491_1920x1080.jpg"
 halo_post: "491f6bc3-941c-420f-be36-60e5341aa8ae"
@@ -20,7 +20,9 @@ in_current_site: false
 
 # linux超级命令 清理
 
-可以用下面这条命令，一次性完成更新索引、修复依赖、删除无效依赖和清理缓存，安全且不会误删重要包：
+下面这条命令依次更新软件包索引、尝试修复依赖、移除不再被需要的自动安装包，并清理已失效的软件包缓存：
+
+**注意：**这不等于“绝对不会误删”。执行前可先用 `apt autoremove --dry-run` 查看将被移除的包，确认没有仍需使用的项目；升级或修复依赖前也应备份重要数据。
 
 ```bash
 sudo apt update && sudo apt --fix-broken install -y && sudo apt autoremove -y && sudo apt autoclean

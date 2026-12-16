@@ -7,7 +7,7 @@ permalink: "/archives/tong-yong-ai-agent-zhi-neng-ti-de-wan-zheng-kuang-jia"
 author: "Ethan Wilkins"
 categories: ["AI与新技术"]
 tags: ["Agent", "AI", "RAG"]
-excerpt: "通用 AI Agent（智能体） 的完整框架 一、整体结构总览（框架图） ┌────────────────────────────────────────────┐\n│                 用户接口层                 │\n│（输入指令 / 提供上下文 / 接收结果）"
+excerpt: "从用户接口、任务规划、推理决策、工具执行到反馈学习，概览通用 AI Agent 的分层结构与实施步骤。"
 cover: "/upload/th%3Fid=OHR.TicanFrog_ZH-CN8949758487_1920x1080.jpg"
 cover_file: "attachments/upload/th_id=OHR.TicanFrog_ZH-CN8949758487_1920x1080.jpg"
 halo_post: "c3bbd2ad-30c5-45c2-a07e-f5f5bedcc95c"

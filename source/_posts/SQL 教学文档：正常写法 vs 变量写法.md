@@ -7,7 +7,7 @@ permalink: "/archives/sql-%E6%95%99%E5%AD%A6%E6%96%87%E6%A1%A3%EF%BC%9A%E6%AD%A3
 author: "Ethan Wilkins"
 categories: ["编程基础"]
 tags: ["SQL", "MYSQL", "数学", "金融"]
-excerpt: "SQL 教学文档：正常写法 vs 变量写法 一、背景介绍 MACD 指标常用于金融量化分析，核心计算公式： EMA12 = 12 日指数移动平均 EMA26 = 26 日指数移动平均 DIF = EMA12 - EMA26 DEA = DIF 的 9 日 EMA MACD = 2 × (DIF -"
+excerpt: "以 MySQL 递归 CTE 与用户变量两种写法计算 EMA、DIF、DEA 和 MACD，并比较可读性、性能与可移植性；生产使用前需核对结果与方言限制。"
 cover: "https://image.baidu.com/search/down?url=https://tvax3.sinaimg.cn//large/0072Vf1pgy1foxli1p0fxj31hc0u0nmj.jpg"
 cover_file: null
 halo_post: "c47f6438-9d93-4c76-8297-a959294aebde"

@@ -7,7 +7,7 @@ permalink: "/archives/sql-%E5%B0%8F%E6%8A%84%E8%A1%A8%EF%BC%88%E5%B8%A6%E4%B8%AD
 author: "Ethan Wilkins"
 categories: ["编程基础"]
 tags: ["数据分析", "进阶", "MYSQL", "SQL"]
-excerpt: "SQL 小抄表（带中文说明 + 示例） 1. 基础命令 SELECT：选择要查询的列 SELECT name, salary FROM employees;\n WHERE：筛选符合条件的记录 SELECT * FROM employees WHERE age > 30;\n<"
+excerpt: "按基础查询、聚合、修改、过滤、连接、索引、函数、子查询和窗口函数分类的 SQL 速查表，每项附示例。"
 cover: "https://image.baidu.com/search/down?url=https://tvax3.sinaimg.cn//large/a15b4afegy1fmvk7tr7moj21hc0u04qp.jpg"
 cover_file: null
 halo_post: "23d7612e-77d2-474e-a267-6fe885c98eac"
@@ -37,7 +37,7 @@ in_current_site: false
 - **FROM**：指定数据表
 
   ```sql
-  SELECT * FROM employees FROM employees;
+  SELECT * FROM employees;
   ```
 
 - **AS (别名)**：给列或表取临时名字

@@ -7,7 +7,7 @@ permalink: "/archives/target-plus-guang-gao-tou-fang-zhu-yi-shi-xiang-biao"
 author: "Ethan Wilkins"
 categories: ["电商与推广"]
 tags: ["运营", "电商", "推广"]
-excerpt: "Target Plus 广告投放注意事项表 环节 注意事项 关键指标/检查点 平台规则 - 确保商品符合Target Plus品类要求 - 遵守广告与内容政策 - 禁用虚假或夸大宣传 合规率、商品审核通过率 广告素材 - 图片清晰、背景简洁，避免水印/拼图 - 标题准确，避免关键词堆砌 - 文案突出"
+excerpt: "以检查表形式梳理 Target Plus 广告投放的合规、素材、策略、数据监控与品牌体验要点。"
 cover: ""
 cover_file: null
 halo_post: "32a8ea74-7834-4a0b-8b67-b798559eb09e"

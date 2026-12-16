@@ -71,21 +71,21 @@
 <div class="prose"><h2 id="1-mcp-的基础定义与背景">1. MCP 的基础定义与背景</h2>
 <p><strong>什么是 Model Context Protocol（MCP）？谁开发的？背景如何？</strong></p>
 <ul>
-<li>MCP 是 <strong>Anthropic</strong> 于 2024 年 11 月 25 日推出的一项开放标准，用于规范大型语言模型（LLMs）与外部工具、数据源之间的双向通信 (<a href="https://en.wikipedia.org/wiki/Model_Context_Protocol?utm_source=chatgpt.com">维基百科</a>, <a href="https://www.anthropic.com/news/model-context-protocol?utm_source=chatgpt.com">Anthropic</a>)。</li>
-<li>它类似“AI世界里的 USB-C”，为模型提供标准接口，实现随时接入各种上下文 (<a href="https://modelcontextprotocol.io/?utm_source=chatgpt.com">modelcontextprotocol.io</a>, <a href="https://www.ibm.com/think/topics/model-context-protocol?utm_source=chatgpt.com">IBM</a>)。</li>
+<li>MCP 是 <strong>Anthropic</strong> 于 2024 年 11 月 25 日推出的一项开放标准，用于规范大型语言模型（LLMs）与外部工具、数据源之间的双向通信 (<a href="https://en.wikipedia.org/wiki/Model_Context_Protocol">维基百科</a>, <a href="https://www.anthropic.com/news/model-context-protocol">Anthropic</a>)。</li>
+<li>它类似“AI世界里的 USB-C”，为模型提供标准接口，实现随时接入各种上下文 (<a href="https://modelcontextprotocol.io/">modelcontextprotocol.io</a>, <a href="https://www.ibm.com/think/topics/model-context-protocol">IBM</a>)。</li>
 </ul>
 <hr/>
 <h2 id="2-mcp-的适用场景与当前应用现状">2. MCP 的适用场景与当前应用现状</h2>
 <p><strong>在哪些领域使用？有哪些现实案例？</strong></p>
 <ul>
-<li><strong>场景</strong>: AI 模型连接 GitHub、Slack、数据库、文档、网页、CRM 等系统的能力都可通过 MCP 实现 (<a href="https://en.wikipedia.org/wiki/Model_Context_Protocol?utm_source=chatgpt.com">维基百科</a>, <a href="https://www.anthropic.com/news/model-context-protocol?utm_source=chatgpt.com">Anthropic</a>)。</li>
+<li><strong>场景</strong>: AI 模型连接 GitHub、Slack、数据库、文档、网页、CRM 等系统的能力都可通过 MCP 实现 (<a href="https://en.wikipedia.org/wiki/Model_Context_Protocol">维基百科</a>, <a href="https://www.anthropic.com/news/model-context-protocol">Anthropic</a>)。</li>
 <li><strong>应用</strong>:
 <ul>
 <li>桌面助手如 Claude Desktop 支持本地 MCP 服务器</li>
 <li>企业如 Block、Apollo 在内部集成 MCP</li>
-<li>工具平台如 Replit、Sourcegraph、Wix 支持通过 MCP 获取代码上下文 (<a href="https://www.anthropic.com/news/model-context-protocol?utm_source=chatgpt.com">Anthropic</a>, <a href="https://www.theverge.com/2024/11/25/24305774/anthropic-model-context-protocol-data-sources?utm_source=chatgpt.com">The Verge</a>, <a href="https://en.wikipedia.org/wiki/Model_Context_Protocol?utm_source=chatgpt.com">维基百科</a>, <a href="https://fr.wikipedia.org/wiki/Model_Context_Protocol?utm_source=chatgpt.com">维基百科</a>)。</li>
-<li>AWS 的 SageMaker Agents 可以通过 MCP 调用机器学习模型 (<a href="https://aws.amazon.com/blogs/machine-learning/enhance-ai-agents-using-predictive-ml-models-with-amazon-sagemaker-ai-and-model-context-protocol-mcp/?utm_source=chatgpt.com">Amazon Web Services, Inc.</a>)。</li>
-<li>微软将 MCP 集成到 Copilot Studio 和 Azure 服务 (<a href="https://en.wikipedia.org/wiki/Model_Context_Protocol?utm_source=chatgpt.com">维基百科</a>, <a href="https://fr.wikipedia.org/wiki/Model_Context_Protocol?utm_source=chatgpt.com">维基百科</a>, <a href="https://www.reuters.com/business/microsoft-wants-ai-agents-work-together-remember-things-2025-05-19/?utm_source=chatgpt.com">Reuters</a>, <a href="https://www.theverge.com/decoder-podcast-with-nilay-patel/669409/microsoft-cto-kevin-scott-interview-ai-natural-language-search-openai?utm_source=chatgpt.com">The Verge</a>)。</li>
+<li>工具平台如 Replit、Sourcegraph、Wix 支持通过 MCP 获取代码上下文 (<a href="https://www.anthropic.com/news/model-context-protocol">Anthropic</a>, <a href="https://www.theverge.com/2024/11/25/24305774/anthropic-model-context-protocol-data-sources">The Verge</a>, <a href="https://en.wikipedia.org/wiki/Model_Context_Protocol">维基百科</a>, <a href="https://fr.wikipedia.org/wiki/Model_Context_Protocol">维基百科</a>)。</li>
+<li>AWS 的 SageMaker Agents 可以通过 MCP 调用机器学习模型 (<a href="https://aws.amazon.com/blogs/machine-learning/enhance-ai-agents-using-predictive-ml-models-with-amazon-sagemaker-ai-and-model-context-protocol-mcp/">Amazon Web Services, Inc.</a>)。</li>
+<li>微软将 MCP 集成到 Copilot Studio 和 Azure 服务 (<a href="https://en.wikipedia.org/wiki/Model_Context_Protocol">维基百科</a>, <a href="https://fr.wikipedia.org/wiki/Model_Context_Protocol">维基百科</a>, <a href="https://www.reuters.com/business/microsoft-wants-ai-agents-work-together-remember-things-2025-05-19/">Reuters</a>, <a href="https://www.theverge.com/decoder-podcast-with-nilay-patel/669409/microsoft-cto-kevin-scott-interview-ai-natural-language-search-openai">The Verge</a>)。</li>
 </ul>
 </li>
 </ul>
@@ -93,29 +93,29 @@
 <h2 id="3-使用-mcp-的动机与核心优势">3. 使用 MCP 的动机与核心优势</h2>
 <p><strong>为啥要用 MCP？比 REST/gRPC 有何不同？有什么独特功能？</strong></p>
 <ul>
-<li>MCP 提供一套通用协议，免去每个模型与工具间都写自定义集成的麻烦，减少“<strong>N × M 整合痛点</strong>” (<a href="https://cloud.google.com/discover/what-is-model-context-protocol?utm_source=chatgpt.com">Google Cloud</a>, <a href="https://de.wikipedia.org/wiki/Model_Context_Protocol?utm_source=chatgpt.com">维基百科</a>)。</li>
-<li>不只是获取数据，还能<strong>触发操作</strong>、多阶段工具调用，有更强的智能交互能力 (<a href="https://cloud.google.com/discover/what-is-model-context-protocol?utm_source=chatgpt.com">Google Cloud</a>, <a href="https://stytch.com/blog/model-context-protocol-introduction/?utm_source=chatgpt.com">stytch.com</a>)。</li>
-<li>支持 OAuth 等认证机制，接口调用更标准、安全 (<a href="https://stytch.com/blog/model-context-protocol-introduction/?utm_source=chatgpt.com">stytch.com</a>)。</li>
+<li>MCP 提供一套通用协议，免去每个模型与工具间都写自定义集成的麻烦，减少“<strong>N × M 整合痛点</strong>” (<a href="https://cloud.google.com/discover/what-is-model-context-protocol">Google Cloud</a>, <a href="https://de.wikipedia.org/wiki/Model_Context_Protocol">维基百科</a>)。</li>
+<li>不只是获取数据，还能<strong>触发操作</strong>、多阶段工具调用，有更强的智能交互能力 (<a href="https://cloud.google.com/discover/what-is-model-context-protocol">Google Cloud</a>, <a href="https://stytch.com/blog/model-context-protocol-introduction/">stytch.com</a>)。</li>
+<li>支持 OAuth 等认证机制，接口调用更标准、安全 (<a href="https://stytch.com/blog/model-context-protocol-introduction/">stytch.com</a>)。</li>
 </ul>
 <hr/>
 <h2 id="4-mcp-的潜在影响与价值体现">4. MCP 的潜在影响与价值体现</h2>
 <p><strong>系统性能、安全性、开发效率提升体现在哪里？</strong></p>
 <ul>
-<li><strong>提升效率</strong>: 非技术用户可通过自然语言完成复杂操作（如支付操作） (<a href="https://www.techradar.com/pro/what-is-model-context-protocol-and-why-does-it-matter-to-software-engineers?utm_source=chatgpt.com">TechRadar</a>, <a href="https://www.theverge.com/2024/11/25/24305774/anthropic-model-context-protocol-data-sources?utm_source=chatgpt.com">The Verge</a>)。</li>
-<li><strong>开发定位转变</strong>: 工程师从执行者变成监督系统安全与设计者 (<a href="https://www.techradar.com/pro/what-is-model-context-protocol-and-why-does-it-matter-to-software-engineers?utm_source=chatgpt.com">TechRadar</a>)。</li>
-<li><strong>行业应用加速</strong>: 多平台快速集成降低研发成本，缩短交付周期。AWS 和微软案例表明其在企业级应用中具备实用价值 (<a href="https://aws.amazon.com/blogs/machine-learning/enhance-ai-agents-using-predictive-ml-models-with-amazon-sagemaker-ai-and-model-context-protocol-mcp/?utm_source=chatgpt.com">Amazon Web Services, Inc.</a>, <a href="https://www.reuters.com/business/microsoft-wants-ai-agents-work-together-remember-things-2025-05-19/?utm_source=chatgpt.com">Reuters</a>, <a href="https://www.theverge.com/decoder-podcast-with-nilay-patel/669409/microsoft-cto-kevin-scott-interview-ai-natural-language-search-openai?utm_source=chatgpt.com">The Verge</a>)。</li>
+<li><strong>提升效率</strong>: 非技术用户可通过自然语言完成复杂操作（如支付操作） (<a href="https://www.techradar.com/pro/what-is-model-context-protocol-and-why-does-it-matter-to-software-engineers">TechRadar</a>, <a href="https://www.theverge.com/2024/11/25/24305774/anthropic-model-context-protocol-data-sources">The Verge</a>)。</li>
+<li><strong>开发定位转变</strong>: 工程师从执行者变成监督系统安全与设计者 (<a href="https://www.techradar.com/pro/what-is-model-context-protocol-and-why-does-it-matter-to-software-engineers">TechRadar</a>)。</li>
+<li><strong>行业应用加速</strong>: 多平台快速集成降低研发成本，缩短交付周期。AWS 和微软案例表明其在企业级应用中具备实用价值 (<a href="https://aws.amazon.com/blogs/machine-learning/enhance-ai-agents-using-predictive-ml-models-with-amazon-sagemaker-ai-and-model-context-protocol-mcp/">Amazon Web Services, Inc.</a>, <a href="https://www.reuters.com/business/microsoft-wants-ai-agents-work-together-remember-things-2025-05-19/">Reuters</a>, <a href="https://www.theverge.com/decoder-podcast-with-nilay-patel/669409/microsoft-cto-kevin-scott-interview-ai-natural-language-search-openai">The Verge</a>)。</li>
 </ul>
 <hr/>
 <h2 id="5-如何实践-mcp-包括起步和实施步骤">5. 如何实践 MCP，包括起步和实施步骤</h2>
 <p><strong>入门要准备哪些工具和知识？具体操作流程？</strong></p>
 <ul>
-<li><strong>前提知识</strong>: 了解 JSON-RPC、理解 client–server 通信方式（如 SSE 或 stdio）(<a href="https://cloud.google.com/discover/what-is-model-context-protocol?utm_source=chatgpt.com">Google Cloud</a>, <a href="https://opencv.org/blog/model-context-protocol/?utm_source=chatgpt.com">OpenCV</a>)。</li>
-<li><strong>工具与 SDK</strong>: 使用官方 SDK，如 Python、TypeScript、Java、C#（微软合作）(<a href="https://en.wikipedia.org/wiki/Model_Context_Protocol?utm_source=chatgpt.com">维基百科</a>, <a href="https://github.com/modelcontextprotocol?utm_source=chatgpt.com">GitHub</a>)。</li>
+<li><strong>前提知识</strong>: 了解 JSON-RPC、理解 client–server 通信方式（如 SSE 或 stdio）(<a href="https://cloud.google.com/discover/what-is-model-context-protocol">Google Cloud</a>, <a href="https://opencv.org/blog/model-context-protocol/">OpenCV</a>)。</li>
+<li><strong>工具与 SDK</strong>: 使用官方 SDK，如 Python、TypeScript、Java、C#（微软合作）(<a href="https://en.wikipedia.org/wiki/Model_Context_Protocol">维基百科</a>, <a href="https://github.com/modelcontextprotocol">GitHub</a>)。</li>
 <li><strong>实施步骤</strong>:
 <ol>
-<li>阅读 MCP 官方规范与文档 (<a href="https://modelcontextprotocol.io/?utm_source=chatgpt.com">modelcontextprotocol.io</a>, <a href="https://github.com/modelcontextprotocol?utm_source=chatgpt.com">GitHub</a>)</li>
-<li>部署或使用现有 MCP 服务器，例如连接 GitHub、数据库、Stripe 等 (<a href="https://www.anthropic.com/news/model-context-protocol?utm_source=chatgpt.com">Anthropic</a>, <a href="https://www.theverge.com/2024/11/25/24305774/anthropic-model-context-protocol-data-sources?utm_source=chatgpt.com">The Verge</a>)</li>
-<li>开发代理应用 —— 使用 MCP 客户端发现服务器能力，发起请求 (<a href="https://cloud.google.com/discover/what-is-model-context-protocol?utm_source=chatgpt.com">Google Cloud</a>, <a href="https://www.anthropic.com/news/model-context-protocol?utm_source=chatgpt.com">Anthropic</a>)</li>
+<li>阅读 MCP 官方规范与文档 (<a href="https://modelcontextprotocol.io/">modelcontextprotocol.io</a>, <a href="https://github.com/modelcontextprotocol">GitHub</a>)</li>
+<li>部署或使用现有 MCP 服务器，例如连接 GitHub、数据库、Stripe 等 (<a href="https://www.anthropic.com/news/model-context-protocol">Anthropic</a>, <a href="https://www.theverge.com/2024/11/25/24305774/anthropic-model-context-protocol-data-sources">The Verge</a>)</li>
+<li>开发代理应用 —— 使用 MCP 客户端发现服务器能力，发起请求 (<a href="https://cloud.google.com/discover/what-is-model-context-protocol">Google Cloud</a>, <a href="https://www.anthropic.com/news/model-context-protocol">Anthropic</a>)</li>
 <li>调试和监控通信流程，保障稳定性和安全性。</li>
 </ol>
 </li>
@@ -126,8 +126,8 @@
 <ul>
 <li><strong>资源</strong>:
 <ul>
-<li>官方网站与 GitHub 仓库（Documentation、Spec、SDK、Tutorials）(<a href="https://modelcontextprotocol.io/?utm_source=chatgpt.com">modelcontextprotocol.io</a>, <a href="https://github.com/modelcontextprotocol?utm_source=chatgpt.com">GitHub</a>)。</li>
-<li>像 IBM、Stytch、Montecarlodata、Opencv.org 的入门文章 (<a href="https://www.ibm.com/think/topics/model-context-protocol?utm_source=chatgpt.com">IBM</a>, <a href="https://stytch.com/blog/model-context-protocol-introduction/?utm_source=chatgpt.com">stytch.com</a>, <a href="https://www.montecarlodata.com/blog-model-context-protocol-mcp?utm_source=chatgpt.com">Monte Carlo Data</a>)。</li>
+<li>官方网站与 GitHub 仓库（Documentation、Spec、SDK、Tutorials）(<a href="https://modelcontextprotocol.io/">modelcontextprotocol.io</a>, <a href="https://github.com/modelcontextprotocol">GitHub</a>)。</li>
+<li>像 IBM、Stytch、Montecarlodata、Opencv.org 的入门文章 (<a href="https://www.ibm.com/think/topics/model-context-protocol">IBM</a>, <a href="https://stytch.com/blog/model-context-protocol-introduction/">stytch.com</a>, <a href="https://www.montecarlodata.com/blog-model-context-protocol-mcp">Monte Carlo Data</a>)。</li>
 </ul>
 </li>
 <li><strong>学习路径建议</strong>:
@@ -144,13 +144,13 @@
 <h2 id="7-使用-mcp-的风险与挑战如何管理">7. 使用 MCP 的风险与挑战如何管理？</h2>
 <p><strong>潜在技术限制、安全风险有哪些？如何规避？</strong></p>
 <ul>
-<li><strong>安全风险</strong>: MCP 可被滥用进行恶意操作，例如代码注入、凭证窃取等 (<a href="https://arxiv.org/abs/2504.03767?utm_source=chatgpt.com">arXiv</a>)。</li>
-<li><strong>研究挑战</strong>: 已有研究构造了 31 种攻击方法，包括工具注入、链式攻击等，展示责任分界模糊与工具描述误用风险 (<a href="https://arxiv.org/abs/2508.12538?utm_source=chatgpt.com">arXiv</a>)。</li>
+<li><strong>安全风险</strong>: MCP 可被滥用进行恶意操作，例如代码注入、凭证窃取等 (<a href="https://arxiv.org/abs/2504.03767">arXiv</a>)。</li>
+<li><strong>研究挑战</strong>: 已有研究构造了 31 种攻击方法，包括工具注入、链式攻击等，展示责任分界模糊与工具描述误用风险 (<a href="https://arxiv.org/abs/2508.12538">arXiv</a>)。</li>
 <li><strong>防护策略</strong>:
 <ul>
-<li>使用 <strong>MCPSafetyScanner</strong> 等安全审计工具审查 MCP 服务器 (<a href="https://arxiv.org/abs/2504.03767?utm_source=chatgpt.com">arXiv</a>)。</li>
-<li>引入如 <strong>MCP Guardian</strong> 框架，支持认证、速率限制、监控、WAF等功能 (<a href="https://arxiv.org/abs/2504.12757?utm_source=chatgpt.com">arXiv</a>)。</li>
-<li>参考企业级安全框架建议，实施访问控制和威胁建模 (<a href="https://arxiv.org/abs/2504.08623?utm_source=chatgpt.com">arXiv</a>)。</li>
+<li>使用 <strong>MCPSafetyScanner</strong> 等安全审计工具审查 MCP 服务器 (<a href="https://arxiv.org/abs/2504.03767">arXiv</a>)。</li>
+<li>引入如 <strong>MCP Guardian</strong> 框架，支持认证、速率限制、监控、WAF等功能 (<a href="https://arxiv.org/abs/2504.12757">arXiv</a>)。</li>
+<li>参考企业级安全框架建议，实施访问控制和威胁建模 (<a href="https://arxiv.org/abs/2504.08623">arXiv</a>)。</li>
 </ul>
 </li>
 </ul>
@@ -158,8 +158,8 @@
 <h2 id="8-未来演进与跨学科思考">8. 未来演进与跨学科思考</h2>
 <p><strong>技术趋势、经济和组织层面的视野如何拓展？</strong></p>
 <ul>
-<li><strong>技术趋势</strong>: MCP 或成为 AI 世界的“HTTP”，支撑分布式智能代理和“agentic web” (<a href="https://www.theverge.com/decoder-podcast-with-nilay-patel/669409/microsoft-cto-kevin-scott-interview-ai-natural-language-search-openai?utm_source=chatgpt.com">The Verge</a>, <a href="https://www.reuters.com/business/microsoft-wants-ai-agents-work-together-remember-things-2025-05-19/?utm_source=chatgpt.com">Reuters</a>)。</li>
-<li><strong>经济与商业</strong>: 内容提供者可以控制访问与商业模式，形成订阅、广告、转化收费等新的价值路径 (<a href="https://www.theverge.com/decoder-podcast-with-nilay-patel/669409/microsoft-cto-kevin-scott-interview-ai-natural-language-search-openai?utm_source=chatgpt.com">The Verge</a>)。</li>
+<li><strong>技术趋势</strong>: MCP 或成为 AI 世界的“HTTP”，支撑分布式智能代理和“agentic web” (<a href="https://www.theverge.com/decoder-podcast-with-nilay-patel/669409/microsoft-cto-kevin-scott-interview-ai-natural-language-search-openai">The Verge</a>, <a href="https://www.reuters.com/business/microsoft-wants-ai-agents-work-together-remember-things-2025-05-19/">Reuters</a>)。</li>
+<li><strong>经济与商业</strong>: 内容提供者可以控制访问与商业模式，形成订阅、广告、转化收费等新的价值路径 (<a href="https://www.theverge.com/decoder-podcast-with-nilay-patel/669409/microsoft-cto-kevin-scott-interview-ai-natural-language-search-openai">The Verge</a>)。</li>
 <li><strong>组织协作</strong>: 团队可更快速部署智能应用，跨职能协同更顺畅，开发效率显著提升。</li>
 <li><strong>心理与用户接受度</strong>: 用户将更多依赖自然语言交互，而系统必须透明、可信，以提高接受度与信任。标准化和安全机制是关键保障。</li>
 </ul>
