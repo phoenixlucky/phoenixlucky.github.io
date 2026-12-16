@@ -1,13 +1,14 @@
 ---
-title: "DrissionPage4.1入门"
+title: "DrissionPage 4.1 入门：浏览器模式与数据包模式"
 date: "2025-08-05 17:09:40"
+updated: "2026-12-16"
 published_at: "2025-08-05T09:09:40.337771859Z"
 slug: "drissionpage4.1入门"
 permalink: "/archives/drissionpage4.1%E5%85%A5%E9%97%A8"
 author: "Ethan Wilkins"
 categories: ["编程基础"]
 tags: ["爬虫"]
-excerpt: ""
+excerpt: "对照 DrissionPage 4.1.1.x 公开接口，说明安装、ChromiumPage/SessionPage/WebPage 选择、模式切换、元素定位与浏览器配置，并纠正旧教程的失效写法。"
 cover: ""
 cover_file: null
 halo_post: "eba23eb1-d0df-4bfc-910c-387fc13c22e4"
@@ -17,162 +18,135 @@ halo_raw_type: "markdown"
 restored_by: "base+patch"
 in_current_site: false
 ---
+## 一、它解决什么问题
 
-## 📌 **一、核心定位：当爬虫遇见自动化，合二为一**
+DrissionPage 是一个 Python 网页自动化工具，可以控制 Chromium 内核浏览器，也可以直接收发 HTTP 数据包。它把两种常见需求放在相近的接口下：
 
-**DrissionPage** 给我的第一印象是「务实」。它聪明地把 Python 中两个重量级库 `requests`（静态抓取） 和 `selenium`（浏览器操控） 的优点融合了。用一套几乎一致的 API 命令，就能搞定两种最常见的数据获取场景，避免了来回切换工具的麻烦。
+- **浏览器模式（d 模式）**：驱动 Chrome、Edge 等 Chromium 内核浏览器，适合需要执行 JavaScript、点击、输入或等待动态渲染的页面。
+- **数据包模式（s 模式）**：对 `requests` 和 `lxml` 的封装，不启动浏览器，适合接口请求、静态 HTML 和大批量抓取。
 
-**几个直击痛点的优势：**
+本文示例以 PyPI 的 **DrissionPage 4.1.1.x** 为准；已对照 4.1.1.1 和 4.1.1.4 的发行包核对导入名、构造参数与方法名。旧版教程里的 `DrissionPage()`、`set_driver_mode()`、`wp.headers` 等写法不属于 4.1.1 的公开接口。
 
-* **两套引擎，一个入口：** `SessionPage` (静态线程，类似Requests) 和 `WebPage` (浏览器驱动，类似Selenium) 随心切换，甚至能在一个实例 `DrissionPage()` 里智能自动切换。
-* **查找元素像翻书一样自然：** 它采用了类似 BeautifulSoup 的类 HTML DOM 遍历方式，定位元素语法比原生 Selenium 的 `find_element_by_xxx` 直观太多。
-* **低冗余、高统一：** 不管页面是静态HTML还是JS动态渲染，操作元素的命令是完全一致的（`ele()`, `eles()`, `.text`, `.click()`等）。
-
-## 🚀 **二、初窥门径：14行代码入门**
-
-### **1️⃣ 安装建议**
+## 二、安装与选择页面类
 
 ```bash
-pip install drissionpage
+python -m pip install DrissionPage
+# 需要升级时：
+python -m pip install --upgrade DrissionPage
 ```
 
-> **说句实在的：** 想用浏览器模式做爬取，强烈配合 `undetected_chromedriver`。它对付反爬基础检测更稳，安装指令是 `pip install undetected_chromedriver`.
+先按任务选择入口类，不要把所有功能都塞进同一个对象：
 
-### **2️⃣ 初始化（选你最顺手的方式）**
+| 需求 | 推荐入口 | 说明 |
+|---|---|---|
+| 只操作浏览器、不切换请求模式 | `ChromiumPage` | 浏览器对象与一个标签页封装在一起 |
+| 只发 HTTP 请求并解析页面 | `SessionPage` | 轻量，不启动浏览器 |
+| 需要在浏览器与数据包模式之间切换 | `WebPage` | 自身及生成的标签页支持 `change_mode()` |
+| 需要统一管理多个标签页 | `Chromium` | 用 `latest_tab`、`new_tab()` 等取得标签页对象 |
 
 ```python
-from drission import DrissionPage, WebPage, SessionPage
+from DrissionPage import SessionPage
 
-# 懒人全能版 (推荐，根据场景自动选模式)
-dp = DrissionPage()
-
-# 精准控制版
-wp = WebPage()    # 专门操作浏览器（模拟点击、填表单等）
-sp = SessionPage() # 纯HTTP请求，速度快如疾风
+page = SessionPage()
+page.get("https://example.com")
+print(page.title)
+page.close()
 ```
 
-## 🔧 **三、基础三板斧**
-
-### **1. 开门：访问页面**
-
 ```python
-dp.get('https://example.com')   # 自动模式根据URL识别最优方式
-# wp.get('...')  # 明确浏览器模式
-# sp.get('...')  # 明确静态模式
+from DrissionPage import ChromiumPage
+
+page = ChromiumPage()
+page.get("https://example.com")
+print(page.title)
+page.quit()          # 关闭浏览器；仅关闭当前页可用 close()
 ```
 
-> **个人选择逻辑：** 面对纯API、静态页、大并发，选 `SessionPage`；看到满天飞的JS渲染，需要模拟交互，果断 `WebPage`。
+`ChromiumPage()` 会按本机配置自动寻找浏览器；如果环境中有多个浏览器或安装在非默认位置，可用下一节的 `ChromiumOptions` 指定。
 
-### **2. 定位：精准揪出元素（核心优势）**
+## 三、用 WebPage 在两种模式间切换
+
+`WebPage` 的 `mode` 取值为 `'d'` 或 `'s'`，默认 `'d'`。`change_mode()` 省略参数时在当前模式间切换，也可以显式传 `'s'` 或 `'d'`；默认会携带 Cookie，并在切回可访问状态时打开当前 URL。
 
 ```python
-# 查找单个元素 - 语法糖拉满
-title = dp.ele('tag:h1@class="main-title"')   # CSS选择器思路：标签h1且class="main-title"
-login_btn = dp.ele('text:登录')               # 按可见文字精准定位
-search_box = dp.ele('@id="searchInput"')      # 简洁版ID定位 (@相当于id:)
+from DrissionPage import WebPage
 
-# 查找元素列表
-items = dp.eles('tag:li@class=product-item')  # 所有符合条件的li元素
+page = WebPage(mode="d")
+page.get("https://example.com")
+print(page.title)        # 浏览器中的标题
+
+page.change_mode("s")    # 切到数据包模式
+print(page.title)        # 会话中的标题
+
+page.change_mode("d")    # 再切回浏览器模式
+page.quit()
 ```
 
-**支持的定位方式够用且简洁：**
+应用场景：先在浏览器中完成需要 JavaScript 的登录，再切到 s 模式用同一会话请求后续页面。为降低对目标站点的干扰，应遵守其 `robots.txt`、服务条款和访问频率限制，不使用绕过访问控制或干扰他人系统的方式。
 
-* `tag:div` - HTML标签
-* `@id_name` 或 `id:id_name` - 元素ID
-* `class:class_name` - CSS类名
-* `text:部分或全文` - 文本匹配（超实用！）
-* `css:selector` - 完整CSS选择器
-* `xpath:xpath_expression` - XPath表达式
+## 四、初始化浏览器选项
 
-✅ **关键体验：** 这套语法不受底层是 `requests` 还是 `selenium` 的影响，**学习成本骤降**。
-
-### **3. 提取：拿到你想要的数据**
+浏览器启动参数由 `ChromiumOptions` 管理，常见设置都有独立方法；不需要使用已经标注“即将废弃”的 `set_paths()`。
 
 ```python
-print(title.text)          # 获取元素内文本："欢迎光临"
-print(title.html)          # 获取元素的完整HTML源码
-print(search_box.attr('name'))  # 获取特定属性值，如 'q'
-# .attrs 返回元素所有属性的字典
-```
-
-## 🖱️ **四、浏览器模式专属技能（自动化核心）**
-
-当你在 `WebPage`或 `DrissionPage`(浏览器模式下)，可以玩这些自动化操作：
-
-```python
-# 精准点击那个“登录”按钮
-login_btn.click()
-
-# 在搜索框填写关键词
-search_box.input('DrissionPage教程')  # 自动清理原内容并输入
-
-# 笃定地等待“验证成功”提示出现（超时10秒）
-dp.wait.ele_display('text:验证成功', timeout=10)
-```
-
-## 🧠 **五、翻出你的小本本：实用进阶技巧**
-
-### **1. 浏览器隐身术：参数设置**
-
-```python
-from drission import ChromiumOptions  # 专管浏览器配置
+from DrissionPage import ChromiumOptions, ChromiumPage
 
 co = ChromiumOptions()
-co.set_paths(browser_path='/path/to/chrome')  # 指定Chome执行路径
-co.headless()                                 # 开启无头模式，后台运行
-co.set_download_path('documents/')           # 文件默认保存位置（超省心）
-co.set_argument('--incognito')                # 无痕模式，减少干扰
+# 仅当自动寻找浏览器失败时需要，路径换成自己的浏览器可执行文件：
+co.set_browser_path(r"C:\Program Files\Google\Chrome\Application\chrome.exe")
+co.headless()                         # 无界面运行
+co.set_download_path(r"D:\downloads") # 默认下载目录
+co.incognito()                        # 无痕模式
 
-wp = WebPage(coordinator=co)  # 使用配置好的选项创建浏览器
+page = ChromiumPage(addr_or_opts=co)
+page.get("https://example.com")
+print(page.title)
+page.quit()
 ```
 
-> **避坑指南：** `set_download_path()` 提前设好路径，能规避下载对话框，实现后台静默下载。
+`headless()`、`incognito()` 均可传 `False` 关闭对应设置；更多选项见官方文档的“浏览器配置”章节。
 
-### **2. 信息复用：状态捕获**
+## 五、定位、提取与操作元素
+
+`ele()` 返回单个元素（默认取第一个匹配），`eles()` 返回匹配列表；找不到时默认会等待到超时。定位语法仍以浏览器当前的 DOM 为准：
 
 ```python
-current_cookies = wp.cookies  # 获取此行代码执行时浏览器的所有Cookies
-req_headers = wp.headers      # 获取当前请求头 (可用于SessionPage模拟)
+title = page.ele("tag:h1")
+search_box = page.ele("#searchInput")      # CSS：# 表示按 id 查找
+items = page.eles(".product-item")         # CSS：按 class 查找
+buttons = page.eles("tag:button")           # 按标签名
+login = page.ele("@value=登录")             # 按属性值查找
+
+print(title.text)                          # 可见文本
+print(title.attr("class"))                 # 指定属性
+print(title.attrs)                         # 全部属性组成的字典
+print(title.html)                          # 外部 HTML
 ```
 
-> **实用场景：** 在浏览器采摘细火慢炖获取完登录Cookies后，导入到 `SessionPage`利用cookie飞速访问后续接口与页面。
-
-### **3. 📊 场景匹配建议（我的决策树）**
-
-| **任务类型**             | **首选模式** | **为什么**               |
-| ------------------------------ | ------------------ | ------------------------------ |
-| **纯 API 接口调用**      | `SessionPage`    | 速度碾压，资源消耗低           |
-| **页面大量 JS 动态渲染** | `WebPage`        | 无头浏览器才能“看到”全部内容 |
-| **网页自动签到/操作**    | `WebPage`        | 需要模拟人工点击、输入、跳转   |
-| **大批量抓取固定HTML**   | `SessionPage`    | 速度至上，处理简单页面没压力   |
-
-**模式切换灵活自如：**
+浏览器模式下可以对元素执行交互：
 
 ```python
-# 同一个 `dp` 对象中 (DrissionPage)，能随时按需变身：
-dp.set_driver_mode('web')      # 启动或切换到浏览器驱动
-dp.set_driver_mode('session')  # 关闭浏览器，切换回轻量HTTP模式
+search_box.input("DrissionPage", clear=True)  # 先清空再输入
+login.click()
+page.wait.ele_displayed("tag:h2", timeout=10)  # 等待元素显示
 ```
 
-> **实际体会：** 处理登录后用Session提速、偶尔切回浏览器破解复杂验证码的场景优化利器。
+注意三点：
 
-## 📚 **六、腿部挂件：学习资源导航**
+1. `input()` 默认 `clear=False`，不会自动清空原内容；需要清空时显式传 `clear=True`。
+2. 等待方法名是 `ele_displayed()`（过去式），不是 `ele_display()`。
+3. `.text`、`.html`、`.attrs` 是属性；`input()`、`click()`、`attr()` 才是方法。不同版本的定位语法细节可能扩展，优先使用官方文档验证过的 CSS 或简单定位符。
 
-* **项目源头：**[GitHub - g1879/drissionpage](https://github.com/g1879/drissionpage) - 看源码，提Issue
-* **官方手册：**[中文文档站](https://g1879.gitee.io/drissionpage-docs/) - 最系统全面的语法讲解，必看！
-* **案例库（官方）：**[教程合集 (Gitee)](https://gitee.com/g1879/drissionpage-tutorial) - 提供真实场景脚本参考（如登录某站、批量下载）
+## 六、关于状态与下载
 
-## 📌 **七、精华速记卡（高频命令一览）**
+- Cookie 用 `page.cookies()` 读取，不是 `page.headers`；浏览器模式的请求头由浏览器维护，文章不需要也不建议伪造。
+- `WebPage.change_mode()` 默认 `copy_cookies=True`，可在模式切换时转交 Cookie；也可以显式使用 `cookies_to_session()`、`cookies_to_browser()`。
+- 下载目录优先通过 `ChromiumOptions.set_download_path()` 配置。下载涉及浏览器行为，具体等待和命名接口以所用版本的官方“下载”文档为准。
 
-| **操作目的** | **代码示例**                 | **备注**                           |
-| ------------------ | ---------------------------------- | ---------------------------------------- |
-| **访问网址** | `dp.get('https://target.com')`   | 自动模式智能选择                         |
-| **精准定位** | `el = dp.ele('text:提交')`       | `@id` / `class:` / `css:`均可      |
-| **提取文本** | `content = el.text`              | 获取可见文字                             |
-| **触发点击** | `el.click()`                     |                                          |
-| **模拟填报** | `el.input('姓名')`               | 适用于输入框                             |
-| **批量捕获** | `els = dp.eles('.item')`         | 返回符合条件的元素列表                   |
-| **保存文件** | `wp.download(file_url, '路径/')` | `WebPage`/`DrissionPage`浏览器模式   |
-| **引擎切换** | `dp.set_driver_mode('session')`  | `'web'`切至浏览器，`'session'`变静态 |
+## 七、学习资源
 
-对于厌倦了在 `requests` 速度与 `selenium` 全能间反复横跳的开发者，DrissionPage 就是那条「中庸之道」。它提供了一种清爽思路：统一接口，按需调用底层引擎，让爬虫与自动化脚本更加清晰可预期。从内部封装来看，它的设计逻辑真的很 Pythonic —— **Simple is better than complex**. 轻装上阵，效率就是你的通行证。
+- [GitHub 项目源码](https://github.com/g1879/drissionpage)：查看版本、Issue 与发行说明。
+- [DrissionPage 官方文档](https://drissionpage.cn/)：安装、导入、浏览器控制、SessionPage、下载与 API 参考。
+- [官方教程与社区入口](https://drissionpage.cn/tutorials/xingqiu)：视频、社群和进阶资料。
+
+旧版 Gitee 文档站与 Gitee 教程仓库已返回 404，请以上述当前官方入口为准。升级后若某项接口变化，以对应版本的发行说明和官方文档为准。

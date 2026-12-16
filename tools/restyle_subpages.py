@@ -676,7 +676,8 @@ def merge_recovered_site(site: dict) -> None:
     for recovered_order, item in enumerate(articles):
         title = item["title"]
         date = item["date"]
-        path_title = clean_path_title(title)
+        # 修订标题时可在数据中另存 route_title，保留已发布 URL；新文章无需设置。
+        path_title = clean_path_title(item.get("route_title") or title)
         key = f"/{date.replace('-', '/')}/{path_title}"
         if key in site["posts"]:
             raise RuntimeError(f"文章路由重复：{key}")

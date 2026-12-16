@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI CLI 工具概念介绍 - 鱼子酱</title>
+<title>AI CLI 工具指南：官方命令、SDK 区别与安全使用 - 鱼子酱</title>
 <meta name="theme-color" content="#131942">
-  <meta content="AI CLI 工具概念介绍 1. 什么是 AI CLI 工具 AI CLI 工具，就是一个 在命令行里使用 AI 功能的小程序。 它把 AI 模型的能力（比如对话、写代码、翻译、生成文本）封装成命令行命令，你只需要输入一行指令，就能得到结果。 可以理解为： 普通 CLI 工具：帮你管理文件、安装依赖" name="description"/>
+  <meta content="按官方注册表与文档核对 Codex CLI、Claude Code、Gemini CLI、llm、aichat 的安装与命令，区分 CLI 与 SDK，并给出 DeepSeek API 的正确调用方式。" name="description"/>
   <meta content="鱼子酱" name="application-name"/>
   <meta content="/img/favicon.svg?v=20261216-3" name="msapplication-TileImage"/>
   <meta content="yes" name="apple-mobile-web-app-capable"/>
   <meta content="鱼子酱" name="apple-mobile-web-app-title"/>
   <meta content="default" name="apple-mobile-web-app-status-bar-style"/>
   <meta content="blog" property="og:type"/>
-  <meta content="AI CLI 工具概念介绍" property="og:title"/>
+  <meta content="AI CLI 工具指南：官方命令、SDK 区别与安全使用" property="og:title"/>
   <meta content="https://phoenixlucky.github.io/2025/09/12/AI%20CLI%20%E5%B7%A5%E5%85%B7%E6%A6%82%E5%BF%B5%E4%BB%8B%E7%BB%8D/" property="og:url"/>
   <meta content="鱼子酱" property="og:site_name"/>
-  <meta content="AI CLI 工具概念介绍 1. 什么是 AI CLI 工具 AI CLI 工具，就是一个 在命令行里使用 AI 功能的小程序。 它把 AI 模型的能力（比如对话、写代码、翻译、生成文本）封装成命令行命令，你只需要输入一行指令，就能得到结果。 可以理解为： 普通 CLI 工具：帮你管理文件、安装依赖" property="og:description"/>
+  <meta content="按官方注册表与文档核对 Codex CLI、Claude Code、Gemini CLI、llm、aichat 的安装与命令，区分 CLI 与 SDK，并给出 DeepSeek API 的正确调用方式。" property="og:description"/>
   <meta content="zh_CN" property="og:locale"/>
   <meta content="https://phoenixlucky.github.io/img/og_image.webp" property="og:image"/>
   <meta content="2025-09-12T08:08:20.857762295Z" property="article:published_time"/>
-  <meta content="2025-09-12T08:08:32.365546019Z" property="article:modified_time"/>
+  <meta content="2026-12-16T06:00:00.000Z" property="article:modified_time"/>
   <meta content="Ethan Wilkins" property="article:author"/>
   <meta content="AI" property="article:tag"/>
   <meta content="RAG" property="article:tag"/>
@@ -29,7 +29,7 @@
   <link href="/manifest.json" rel="manifest"/>
   <link href="https://phoenixlucky.github.io/2025/09/12/AI%20CLI%20%E5%B7%A5%E5%85%B7%E6%A6%82%E5%BF%B5%E4%BB%8B%E7%BB%8D/" rel="canonical"/>
   <link href="/img/favicon.svg?v=20261216-3" rel="icon"/>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://phoenixlucky.github.io/2025/09/12/AI%20CLI%20%E5%B7%A5%E5%85%B7%E6%A6%82%E5%BF%B5%E4%BB%8B%E7%BB%8D/"}, "headline": "AI CLI 工具概念介绍", "image": ["https://phoenixlucky.github.io/img/og_image.webp"], "datePublished": "2025-09-12T08:08:20.857762295Z", "dateModified": "2025-09-12T08:08:32.365546019Z", "author": {"@type": "Person", "name": "Ethan Wilkins"}, "publisher": {"@type": "Organization", "name": "鱼子酱", "logo": {"@type": "ImageObject", "url": "https://phoenixlucky.github.io/img/logo.svg"}}, "description": "AI CLI 工具概念介绍 1. 什么是 AI CLI 工具 AI CLI 工具，就是一个 在命令行里使用 AI 功能的小程序。 它把 AI 模型的能力（比如对话、写代码、翻译、生成文本）封装成命令行命令，你只需要输入一行指令，就能得到结果。 可以理解为： 普通 CLI 工具：帮你管理文件、安装依赖"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://phoenixlucky.github.io/2025/09/12/AI%20CLI%20%E5%B7%A5%E5%85%B7%E6%A6%82%E5%BF%B5%E4%BB%8B%E7%BB%8D/"}, "headline": "AI CLI 工具指南：官方命令、SDK 区别与安全使用", "image": ["https://phoenixlucky.github.io/img/og_image.webp"], "datePublished": "2025-09-12T08:08:20.857762295Z", "dateModified": "2026-12-16T06:00:00.000Z", "author": {"@type": "Person", "name": "Ethan Wilkins"}, "publisher": {"@type": "Organization", "name": "鱼子酱", "logo": {"@type": "ImageObject", "url": "https://phoenixlucky.github.io/img/logo.svg"}}, "description": "按官方注册表与文档核对 Codex CLI、Claude Code、Gemini CLI、llm、aichat 的安装与命令，区分 CLI 与 SDK，并给出 DeepSeek API 的正确调用方式。"}</script>
 <link rel="preload" as="image" href="/img/night.webp" type="image/webp" fetchpriority="high">
 <link rel="stylesheet" href="/css/subpage.css?v=20261216-3">
 <script src="/js/subpage.js?v=20261216-3" defer></script>
@@ -50,9 +50,9 @@
  </div>
  <div class="wrap hero">
   <nav class="crumbs" aria-label="面包屑"><ol><li><a href="/">首页</a></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></li><li><a href="/categories/">分类</a></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></li><li><a href="/categories/AI%E4%B8%8E%E6%96%B0%E6%8A%80%E6%9C%AF/">AI与新技术</a></li></ol></nav>
-  <h1 class="hero__title">AI CLI 工具概念介绍</h1>
-  <p class="hero__lead">1. 什么是 AI CLI 工具 AI CLI 工具，就是一个 在命令行里使用 AI 功能的小程序。</p>
-  <ul class="hero__meta" aria-label="页面信息"><li><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><span><time datetime="2025-09-12">2025-09-12</time></span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>4 分钟读完</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg><span>约 983 字</span></li></ul>
+  <h1 class="hero__title">AI CLI 工具指南：官方命令、SDK 区别与安全使用</h1>
+  <p class="hero__lead">按官方注册表与文档核对 Codex CLI、Claude Code、Gemini CLI、llm、aichat 的安装与命令，区分 CLI 与 SDK，并给出 DeepSeek API 的正确调用方式。</p>
+  <ul class="hero__meta" aria-label="页面信息"><li><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><span><time datetime="2025-09-12">2025-09-12</time></span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>6 分钟读完</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg><span>约 1628 字</span></li></ul>
  </div>
 </header>
 <main id="main" class="wrap page-main">
@@ -66,186 +66,102 @@
  </div>
  <button class="copy-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7L12 5M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7L12 19"/></svg><span aria-live="polite">复制链接</span></button>
 </div><details class="toc-mobile">
- <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><span class="toc-mobile__label">目录</span><span class="toc-mobile__current">共 12 节</span><svg class="toc-mobile__chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></summary>
- <nav aria-label="文章目录（小屏）"><ol class="toc"><li class="depth-0"><a href="#1-什么是-ai-cli-工具" data-toc-target="1-什么是-ai-cli-工具">1. 什么是 AI CLI 工具</a></li><li class="depth-0"><a href="#2-能做什么" data-toc-target="2-能做什么">2. 能做什么</a></li><li class="depth-0"><a href="#3-常见形式" data-toc-target="3-常见形式">3. 常见形式</a></li><li class="depth-0"><a href="#4-应用场景" data-toc-target="4-应用场景">4. 应用场景</a></li><li class="depth-0"><a href="#5-优势" data-toc-target="5-优势">5. 优势</a></li><li class="depth-0"><a href="#常见-ai-cli-工具清单" data-toc-target="常见-ai-cli-工具清单">常见 AI CLI 工具清单</a></li><li class="depth-0"><a href="#示例讲解" data-toc-target="示例讲解">示例讲解</a></li><li class="depth-1"><a href="#1-openai-cli" data-toc-target="1-openai-cli">1. OpenAI CLI</a></li><li class="depth-1"><a href="#2-claude-cli" data-toc-target="2-claude-cli">2. Claude CLI</a></li><li class="depth-1"><a href="#3-deepseek-cli-兼容-openai-sdk" data-toc-target="3-deepseek-cli-兼容-openai-sdk">3. DeepSeek CLI（兼容 OpenAI SDK）</a></li><li class="depth-1"><a href="#4-llm" data-toc-target="4-llm">4. llm</a></li><li class="depth-0"><a href="#使用建议" data-toc-target="使用建议">使用建议</a></li></ol></nav>
+ <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><span class="toc-mobile__label">目录</span><span class="toc-mobile__current">共 8 节</span><svg class="toc-mobile__chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></summary>
+ <nav aria-label="文章目录（小屏）"><ol class="toc"><li class="depth-0"><a href="#一-什么是-ai-cli-工具" data-toc-target="一-什么是-ai-cli-工具">一、什么是 AI CLI 工具</a></li><li class="depth-0"><a href="#二-当前可核实的工具与命令" data-toc-target="二-当前可核实的工具与命令">二、当前可核实的工具与命令</a></li><li class="depth-1"><a href="#容易装错的包名" data-toc-target="容易装错的包名">容易装错的包名</a></li><li class="depth-0"><a href="#三-安装前后如何验证" data-toc-target="三-安装前后如何验证">三、安装前后如何验证</a></li><li class="depth-0"><a href="#四-用-python-sdk-调用-deepseek-这不是-cli" data-toc-target="四-用-python-sdk-调用-deepseek-这不是-cli">四、用 Python SDK 调用 DeepSeek（这不是 CLI）</a></li><li class="depth-0"><a href="#五-按场景选择" data-toc-target="五-按场景选择">五、按场景选择</a></li><li class="depth-0"><a href="#六-安全使用建议" data-toc-target="六-安全使用建议">六、安全使用建议</a></li><li class="depth-0"><a href="#七-官方资料" data-toc-target="七-官方资料">七、官方资料</a></li></ol></nav>
 </details>
-<div class="prose">
-<h2 id="1-什么是-ai-cli-工具">1. 什么是 AI CLI 工具</h2>
-<p>AI CLI 工具，就是一个 <strong>在命令行里使用 AI 功能的小程序</strong>。<br/>
-它把 AI 模型的能力（比如对话、写代码、翻译、生成文本）封装成命令行命令，你只需要输入一行指令，就能得到结果。</p>
-<p>可以理解为：</p>
-<ul>
-<li><strong>普通 CLI 工具</strong>：帮你管理文件、安装依赖、运行任务</li>
-<li><strong>AI CLI 工具</strong>：帮你调用 AI 模型，让 AI 在命令行里直接“动手做事”</li>
-</ul>
-<hr/>
-<h2 id="2-能做什么">2. 能做什么</h2>
-<p>AI CLI 工具常见功能：</p>
-<ul>
-<li><strong>对话问答</strong>：像 ChatGPT 一样，但在命令行里直接问</li>
-<li><strong>代码生成</strong>：输入一句话，输出完整代码文件</li>
-<li><strong>翻译/改写</strong>：处理本地文本文件，自动翻译或润色</li>
-<li><strong>数据处理</strong>：结合 AI 处理日志、SQL、CSV 数据</li>
-<li><strong>自动化工作流</strong>：把 AI 嵌入 shell 脚本，让命令行任务更智能</li>
-</ul>
-<hr/>
-<h2 id="3-常见形式">3. 常见形式</h2>
-<ul>
-<li>
-<p><strong>官方 SDK 自带 CLI</strong></p>
-<ul>
-<li>OpenAI 提供 <code>openai</code> 命令</li>
-<li>Anthropic 提供 <code>claude</code> CLI（实验性）</li>
-</ul>
-</li>
-<li>
-<p><strong>第三方封装工具</strong></p>
-<ul>
-<li><code>llm</code>（一个开源 Python AI CLI 工具）</li>
-<li><code>aichat</code>（支持多模型的命令行聊天工具）</li>
-</ul>
-</li>
-<li>
-<p><strong>自定义脚本</strong></p>
-<ul>
-<li>
-<p>用 Python/Node.js 写个脚本，调用 API → 在终端显示结果</p>
-</li>
-<li>
-<p>比如：</p>
-<figure class="code-block" data-lang="bash"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">Bash</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="Bash 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">python ai.py "帮我写一个快速排序"</span><br/></pre></td></tr></table></div></figure>
-</li>
-</ul>
-</li>
-</ul>
-<hr/>
-<h2 id="4-应用场景">4. 应用场景</h2>
-<ul>
-<li><strong>程序员日常</strong>
-<ul>
-<li>在命令行里直接让 AI 解释报错、写正则、生成脚本</li>
-</ul>
-</li>
-<li><strong>数据分析</strong>
-<ul>
-<li>输入一条命令，AI 自动把 CSV 转成可视化或 SQL 查询</li>
-</ul>
-</li>
-<li><strong>文档处理</strong>
-<ul>
-<li>批量翻译 Markdown/文档文件</li>
-</ul>
-</li>
-<li><strong>自动化</strong>
-<ul>
-<li>写 shell 脚本时，让 AI 动态生成部分命令</li>
-</ul>
-</li>
-</ul>
-<hr/>
-<h2 id="5-优势">5. 优势</h2>
-<ul>
-<li><strong>轻量</strong>：不用开浏览器，直接在终端就能用 AI</li>
-<li><strong>自动化</strong>：方便和其他 CLI 工具（如 grep、awk、jq）组合</li>
-<li><strong>高效</strong>：特别适合程序员、数据分析师、DevOps 等角色</li>
-</ul>
-<hr/>
-<p>📌 <strong>一句话总结</strong>：<br/>
-AI CLI 工具就是 <strong>把 AI 当作命令行里的“超级助手”</strong>，用一行命令就能完成智能化的问答、代码生成和数据处理。</p>
-<hr/>
-<h2 id="常见-ai-cli-工具清单">常见 AI CLI 工具清单</h2>
+<div class="prose"><h2 id="一-什么是-ai-cli-工具">一、什么是 AI CLI 工具</h2>
+<p>AI CLI 工具是在终端里提供人工智能能力的软件。按形态可以分成三类：</p>
+<ol>
+<li><strong>通用问答类</strong>：在终端输入提示词，结果输出到标准输出，适合批处理、管道和脚本集成，例如 <code>llm</code>、<code>aichat</code>。</li>
+<li><strong>编程智能体类</strong>：能读项目文件、修改代码、运行测试并请求命令权限，例如 OpenAI Codex CLI、Claude Code、Gemini CLI。它们不只是“生成一段代码”，使用时会接触本地文件和命令执行，应审查权限和改动。</li>
+<li><strong>SDK/API 客户端</strong>：在 Python、Node.js 等程序里调用模型 API，本身不是 CLI。例如官方 <code>openai</code> 库只是 SDK，不能把它当成终端 AI 工具。</li>
+</ol>
+<p>本文命令按 <strong>2026-12-16</strong> 的官方 npm 注册表、PyPI 说明与项目文档核对。AI 工具更新很快，安装前请以链接的官方文档为准；看到旧教程要求安装不存在的包，不要照抄。</p>
+<h2 id="二-当前可核实的工具与命令">二、当前可核实的工具与命令</h2>
 <p aria-hidden="true" class="table-hint">← 表格可左右滚动 →</p><div aria-label="数据表格，可横向滚动" class="table-scroll" role="group" tabindex="0"><table>
 <thead>
 <tr>
 <th>工具</th>
-<th>类型</th>
-<th>简介</th>
-<th>安装方式</th>
-<th>简单示例</th>
+<th>类型与提供方</th>
+<th>官方安装方式（示例）</th>
+<th>启动或非交互示例</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>OpenAI CLI</strong></td>
-<td>官方</td>
-<td>调用 OpenAI GPT 系列模型</td>
-<td><code>npm install -g openai</code> 或 <code>pip install openai</code></td>
-<td><code>bash openai api chat_completions.create -m gpt-4o-mini -m "帮我写个Python冒泡排序"</code></td>
+<td><strong>OpenAI Codex CLI</strong></td>
+<td>OpenAI 开源的本地编程智能体</td>
+<td><code>npm install -g @openai/codex</code>；也可用官方独立安装脚本/Homebrew</td>
+<td><code>codex</code>；脚本中用 <code>codex exec "检查这个仓库的测试失败原因"</code></td>
 </tr>
 <tr>
-<td><strong>Claude CLI</strong></td>
-<td>官方实验</td>
-<td>Anthropic Claude 模型命令行访问</td>
-<td><code>npm install -g @anthropic/claude</code></td>
-<td><code>claude chat "写一个JS快速排序函数"</code></td>
+<td><strong>Claude Code</strong></td>
+<td>Anthropic 的终端编程智能体</td>
+<td>官方推荐独立安装器：macOS/Linux <code>curl -fsSL https://claude.ai/install.sh | bash</code>；Windows PowerShell <code>irm https://claude.ai/install.ps1 | iex</code>；Windows 还可用 <code>winget install Anthropic.ClaudeCode</code>。官方已将 npm 安装标为弃用</td>
+<td><code>claude</code>；非交互 <code>claude -p "解释 src/main.py 的入口逻辑"</code></td>
 </tr>
 <tr>
-<td><strong>DeepSeek CLI</strong></td>
-<td>官方/兼容 OpenAI</td>
-<td>调用 DeepSeek 模型（兼容 OpenAI SDK）</td>
-<td><code>pip install openai</code>（设置 base_url 为 DeepSeek）</td>
-<td><code>python -m deepseek "生成一个Python数据分析脚本"</code></td>
+<td><strong>Gemini CLI</strong></td>
+<td>Google 开源终端 AI 工具</td>
+<td><code>npm install -g @google/gemini-cli</code>，或临时体验 <code>npx @google/gemini-cli</code></td>
+<td><code>gemini</code>；非交互 <code>gemini -p "解释这段报错"</code></td>
 </tr>
 <tr>
 <td><strong>llm</strong></td>
-<td>开源</td>
-<td>支持多模型，本地或 API 模型都可用</td>
-<td><code>pip install llm</code></td>
-<td><code>llm chat "帮我写一个Markdown模板"</code></td>
+<td>Simon Willison 的开源多模型 CLI 与 Python 库</td>
+<td><code>pipx install llm</code>、<code>uv tool install llm</code> 或虚拟环境内 <code>pip install llm</code></td>
+<td><code>llm -m &lt;模型ID&gt; "生成一个 Markdown 模板"</code>；模型插件/密钥按官方文档配置</td>
 </tr>
 <tr>
 <td><strong>aichat</strong></td>
-<td>开源</td>
-<td>多模型聊天 CLI 工具，支持 GPT、Claude、Bard 等</td>
-<td><code>pip install aichat</code></td>
-<td><code>aichat "生成Python爬虫示例"</code></td>
-</tr>
-<tr>
-<td><strong>GPT4All CLI</strong></td>
-<td>开源</td>
-<td>本地离线 LLM 使用</td>
-<td>下载模型 +<code>gpt4all</code></td>
-<td><code>gpt4all "写一个Node.js HTTP服务器示例"</code></td>
+<td>sigoden 的开源 Rust 多模型 CLI，支持 Shell 助手、REPL、RAG 等</td>
+<td><code>cargo install aichat</code>、<code>brew install aichat</code>、<code>scoop install aichat</code>，或从 GitHub Releases 下载二进制</td>
+<td><code>aichat "解释这个 shell 命令"</code>；也可用管道输入</td>
 </tr>
 </tbody>
 </table></div>
-<hr/>
-<h2 id="示例讲解">示例讲解</h2>
-<h3 id="1-openai-cli">1. OpenAI CLI</h3>
-<figure class="code-block" data-lang="bash"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">Bash</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="Bash 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/><span class="line">2</span><br/><span class="line">3</span><br/></pre></td><td class="code"><pre><span class="line">openai api chat_completions.create \</span><br/><span class="line">  -m gpt-4o-mini \</span><br/><span class="line">  -m "帮我写一个Python冒泡排序函数"</span><br/></pre></td></tr></table></div></figure>
+<h3 id="容易装错的包名">容易装错的包名</h3>
 <ul>
-<li><strong>作用</strong>：直接在命令行生成 Python 代码</li>
-<li><strong>优点</strong>：快速、官方支持、可组合 shell 脚本</li>
+<li><strong>Claude Code</strong>：npm 包是 <code>@anthropic-ai/claude-code</code>（提供 <code>claude</code> 命令），不是 <code>@anthropic/claude</code>（后者在 npm 返回 404）。官方目前推荐独立安装器，npm 方式仍列出但已标记弃用。</li>
+<li><strong>OpenAI</strong>：npm 的 <code>openai</code> 是官方 JavaScript/TypeScript <strong>SDK</strong>，没有可执行 CLI；要编程智能体应安装 <code>@openai/codex</code>。Python 的 <code>openai</code> 包也首先是 SDK。</li>
+<li><strong>aichat</strong>：它的官方项目是 Rust 写的 sigoden/aichat，安装方式是 Cargo/Homebrew/Scoop/发行版包管理器或预编译包。PyPI 上同名的 <code>aichat</code> 是另一个早期 Python 虚拟助手项目（0.0.5），<code>pip install aichat</code> 装到的不是本文这个工具。</li>
+<li><strong>DeepSeek</strong>：调用其模型不要求安装名为 <code>deepseek</code> 的 CLI；官方示例使用 OpenAI 兼容 SDK（见下一节）。不要在脚本里写 <code>python -m deepseek</code>，它不是官方用法。</li>
 </ul>
-<h3 id="2-claude-cli">2. Claude CLI</h3>
-<figure class="code-block" data-lang="bash"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">Bash</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="Bash 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">claude chat "写一个JS快速排序函数"</span><br/></pre></td></tr></table></div></figure>
+<h2 id="三-安装前后如何验证">三、安装前后如何验证</h2>
+<figure class="code-block" data-lang="bash"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">Bash</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="Bash 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/><span class="line">2</span><br/><span class="line">3</span><br/><span class="line">4</span><br/><span class="line">5</span><br/><span class="line">6</span><br/><span class="line">7</span><br/></pre></td><td class="code"><pre><span class="line">node --version          # npm 安装方式需要 Node.js；Claude Code 官方 README 标注 Node.js 18+</span><br/><span class="line">npm --version</span><br/><span class="line">codex --version</span><br/><span class="line">claude --version</span><br/><span class="line">gemini --version</span><br/><span class="line">llm --version</span><br/><span class="line">aichat --version</span><br/></pre></td></tr></table></div></figure>
+<p>只在已安装对应工具时执行相应版本命令。<code>command not found</code> 时先检查包是否安装成功、npm 全局 bin 目录是否在 <code>PATH</code>，不要盲目重复执行远程安装脚本。安装第三方 CLI 前应查看许可证、源码、维护状态和隐私政策。</p>
+<h2 id="四-用-python-sdk-调用-deepseek-这不是-cli">四、用 Python SDK 调用 DeepSeek（这不是 CLI）</h2>
+<p>DeepSeek API 兼容 OpenAI 的 Chat Completions 接口格式。官方文档当前给出的 OpenAI 格式 Base URL 是 <code>https://api.deepseek.com</code>，示例模型为 <code>deepseek-flash</code>（另有推理模型等，以官方模型与价格页为准）。</p>
+<figure class="code-block" data-lang="bash"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">Bash</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="Bash 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/><span class="line">2</span><br/><span class="line">3</span><br/><span class="line">4</span><br/><span class="line">5</span><br/></pre></td><td class="code"><pre><span class="line">python -m pip install openai</span><br/><span class="line"># Linux/macOS：在当前终端会话设置环境变量</span><br/><span class="line">export DEEPSEEK_API_KEY="你的密钥"</span><br/><span class="line"># Windows PowerShell：</span><br/><span class="line"># $env:DEEPSEEK_API_KEY="你的密钥"</span><br/></pre></td></tr></table></div></figure>
+<figure class="code-block" data-lang="python"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">Python</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="Python 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/><span class="line">2</span><br/><span class="line">3</span><br/><span class="line">4</span><br/><span class="line">5</span><br/><span class="line">6</span><br/><span class="line">7</span><br/><span class="line">8</span><br/><span class="line">9</span><br/><span class="line">10</span><br/><span class="line">11</span><br/><span class="line">12</span><br/><span class="line">13</span><br/><span class="line">14</span><br/><span class="line">15</span><br/><span class="line">16</span><br/><span class="line">17</span><br/></pre></td><td class="code"><pre><span class="line">import os</span><br/><span class="line">from openai import OpenAI</span><br/><span class="line"></span><br/><span class="line">client = OpenAI(</span><br/><span class="line">    api_key=os.environ["DEEPSEEK_API_KEY"],</span><br/><span class="line">    base_url="https://api.deepseek.com",</span><br/><span class="line">)</span><br/><span class="line"></span><br/><span class="line">response = client.chat.completions.create(</span><br/><span class="line">    model="deepseek-flash",</span><br/><span class="line">    messages=[</span><br/><span class="line">        {"role": "system", "content": "你是一个严谨的编程助手。"},</span><br/><span class="line">        {"role": "user", "content": "用 Python 写一个快速排序函数，并说明复杂度。"},</span><br/><span class="line">    ],</span><br/><span class="line">    stream=False,</span><br/><span class="line">)</span><br/><span class="line">print(response.choices[0].message.content)</span><br/></pre></td></tr></table></div></figure>
+<p>密钥应放在环境变量或密钥管理器里，不要提交到 Git、写进入口脚本或发到聊天记录。上面是 API 调用示例，不会自动获得其他 CLI 的文件读写或命令执行能力；这些需要自行实现工具调用与权限控制。</p>
+<h2 id="五-按场景选择">五、按场景选择</h2>
 <ul>
-<li><strong>作用</strong>：用 Claude 模型生成代码</li>
-<li><strong>注意</strong>：目前 CLI 功能是实验性，需要设置 API Key</li>
+<li><strong>想在终端快速提问、管道处理文本、把结果接入脚本</strong>：先看 <code>llm</code> 或 <code>aichat</code>。它们本身不是完整的编码代理。</li>
+<li><strong>想在代码仓库中让 AI 阅读、修改、运行测试</strong>：比较 Codex CLI、Claude Code、Gemini CLI。先在小仓库或干净分支试用，确认工具要求的登录/API 计费、命令沙箱和文件权限。</li>
+<li><strong>想在 Python 程序里接 DeepSeek 或其他模型</strong>：用对应厂商 SDK 或 OpenAI 兼容客户端；这是库调用，不是安装一个“CLI”。</li>
+<li><strong>需要离线本地模型</strong>：CLI 能否离线取决于模型是否在本地运行；云端 API 类工具即使界面在终端也需要联网。应另选本地推理运行时并评估硬件。</li>
 </ul>
-<h3 id="3-deepseek-cli-兼容-openai-sdk">3. DeepSeek CLI（兼容 OpenAI SDK）</h3>
-<figure class="code-block" data-lang="python"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">Python</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="Python 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/><span class="line">2</span><br/><span class="line">3</span><br/><span class="line">4</span><br/><span class="line">5</span><br/><span class="line">6</span><br/><span class="line">7</span><br/><span class="line">8</span><br/><span class="line">9</span><br/><span class="line">10</span><br/><span class="line">11</span><br/><span class="line">12</span><br/></pre></td><td class="code"><pre><span class="line">from openai import OpenAI</span><br/><span class="line"></span><br/><span class="line">client = OpenAI(</span><br/><span class="line">    api_key="你的DeepSeekKey",</span><br/><span class="line">    base_url="https://api.deepseek.com/v1"</span><br/><span class="line">)</span><br/><span class="line"></span><br/><span class="line">resp = client.chat.completions.create(</span><br/><span class="line">    model="deepseek-chat",</span><br/><span class="line">    messages=[{"role":"user","content":"写一个Python爬虫"}]</span><br/><span class="line">)</span><br/><span class="line">print(resp.choices[0].message.content)</span><br/></pre></td></tr></table></div></figure>
-<ul>
-<li><strong>作用</strong>：在 Python 里直接调用 DeepSeek 模型</li>
-<li><strong>优点</strong>：可以用 Claude Code 或 Python 脚本生成自动化工具</li>
-</ul>
-<h3 id="4-llm">4. llm</h3>
-<figure class="code-block" data-lang="bash"><div class="code-block__bar"><span aria-hidden="true" class="code-block__dots"><i></i><i></i><i></i></span><span class="code-block__lang">Bash</span><button aria-label="复制代码" aria-live="polite" class="code-copy" title="复制代码" type="button">复制</button></div><div aria-label="Bash 代码，可横向滚动" class="code-block__scroll" role="group" tabindex="0"><table><tr><td class="gutter"><pre><span class="line">1</span><br/></pre></td><td class="code"><pre><span class="line">llm chat "生成一个Markdown模板"</span><br/></pre></td></tr></table></div></figure>
-<ul>
-<li><strong>作用</strong>：支持本地或远程模型，适合自动化脚本</li>
-<li><strong>优点</strong>：开源、可替换模型</li>
-</ul>
-<hr/>
-<h2 id="使用建议">使用建议</h2>
+<h2 id="六-安全使用建议">六、安全使用建议</h2>
 <ol>
-<li><strong>快速测试 / 生成代码</strong> → OpenAI CLI / Claude CLI</li>
-<li><strong>本地离线或多模型实验</strong> → llm / GPT4All</li>
-<li><strong>项目自动化 + Python 集成</strong> → DeepSeek API 封装</li>
+<li><strong>最小权限</strong>：编程智能体可以读项目、改代码、运行命令，不要用管理员/root 身份跑未知任务，不要让它读取 SSH 私钥、浏览器配置、生产密钥等无关文件。</li>
+<li><strong>先审 diff 再提交</strong>：把生成代码当外部贡献者提交的补丁，执行测试、依赖审计和代码审查；重要系统操作先人工确认。</li>
+<li><strong>保护数据</strong>：粘贴日志、代码或文档前确认不会把客户数据、密钥、隐私发送给不允许的服务商；遵守组织的数据合规要求。</li>
+<li><strong>警惕间接提示注入</strong>：模型读取的网页、Issue、文档可能包含恶意指令。不要让高权限智能体同时处理不可信输入与敏感凭据。</li>
+<li><strong>固定版本与关注更新</strong>：CLI 参数会变化，团队脚本应锁定版本并在更新后重跑测试。</li>
 </ol>
-</div>
+<h2 id="七-官方资料">七、官方资料</h2>
+<ul>
+<li><a href="https://github.com/openai/codex">OpenAI Codex CLI 源码</a></li>
+<li><a href="https://github.com/anthropics/claude-code">Claude Code 源码与安装说明</a> 和 <a href="https://code.claude.com/docs/en/cli-reference">CLI 参考</a></li>
+<li><a href="https://github.com/google-gemini/gemini-cli">Google Gemini CLI 源码</a></li>
+<li><a href="https://llm.datasette.io/en/stable/">llm 官方文档</a></li>
+<li><a href="https://github.com/sigoden/aichat">aichat 源码与安装说明</a></li>
+<li><a href="https://api-docs.deepseek.com/">DeepSeek API 官方文档</a></li>
+</ul></div>
 <footer class="post__footer">
  <div class="post__taxonomy"><span class="post__taxonomy-label"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.6 13.4 12 22 2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg>标签</span><a class="tag-chip" href="/tags/AI/"><span aria-hidden="true">#</span>AI</a><a class="tag-chip" href="/tags/RAG/"><span aria-hidden="true">#</span>RAG</a><a class="tag-chip" href="/tags/%E5%85%A5%E9%97%A8/"><span aria-hidden="true">#</span>入门</a></div>
- <div class="post__fineprint"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>作者 Ethan Wilkins</span><span><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>最后更新 <time datetime="2025-09-12">2025-09-12</time></span></div>
+ <div class="post__fineprint"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>作者 Ethan Wilkins</span><span><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>最后更新 <time datetime="2026-12-16">2026-12-16</time></span></div>
 </footer>
 </div>
    <nav class="post-nav" aria-label="相邻文章"><a class="post-nav__item is-prev" href="/2025/09/17/%E8%87%AA%E6%88%91%E4%BB%B7%E5%80%BC%E6%84%9F%E7%9A%84%E5%BB%BA%E7%AB%8B/" rel="prev"><span class="post-nav__label is-prev"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>上一篇</span><span class="post-nav__title">自我价值感的建立</span><span class="post-nav__date">2025-09-17</span></a><a class="post-nav__item is-next" href="/2025/09/12/%E6%9C%89%E4%BA%9B%E5%9D%91%EF%BC%8C%E7%BB%88%E7%A9%B6%E8%A6%81%E8%87%AA%E5%B7%B1%E8%B8%A9/" rel="next"><span class="post-nav__label">下一篇<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span><span class="post-nav__title">有些坑，终究要自己踩</span><span class="post-nav__date">2025-09-12</span></a></nav>
@@ -265,8 +181,8 @@ AI CLI 工具就是 <strong>把 AI 当作命令行里的“超级助手”</stro
   </article>
   <aside class="post-rail" aria-label="文章目录">
  <div class="toc-card">
-  <div class="toc-card__head"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><span>目录</span><span class="toc-card__count">12 节</span></div>
-  <nav aria-label="文章目录"><ol class="toc"><li class="depth-0"><a href="#1-什么是-ai-cli-工具" data-toc-target="1-什么是-ai-cli-工具">1. 什么是 AI CLI 工具</a></li><li class="depth-0"><a href="#2-能做什么" data-toc-target="2-能做什么">2. 能做什么</a></li><li class="depth-0"><a href="#3-常见形式" data-toc-target="3-常见形式">3. 常见形式</a></li><li class="depth-0"><a href="#4-应用场景" data-toc-target="4-应用场景">4. 应用场景</a></li><li class="depth-0"><a href="#5-优势" data-toc-target="5-优势">5. 优势</a></li><li class="depth-0"><a href="#常见-ai-cli-工具清单" data-toc-target="常见-ai-cli-工具清单">常见 AI CLI 工具清单</a></li><li class="depth-0"><a href="#示例讲解" data-toc-target="示例讲解">示例讲解</a></li><li class="depth-1"><a href="#1-openai-cli" data-toc-target="1-openai-cli">1. OpenAI CLI</a></li><li class="depth-1"><a href="#2-claude-cli" data-toc-target="2-claude-cli">2. Claude CLI</a></li><li class="depth-1"><a href="#3-deepseek-cli-兼容-openai-sdk" data-toc-target="3-deepseek-cli-兼容-openai-sdk">3. DeepSeek CLI（兼容 OpenAI SDK）</a></li><li class="depth-1"><a href="#4-llm" data-toc-target="4-llm">4. llm</a></li><li class="depth-0"><a href="#使用建议" data-toc-target="使用建议">使用建议</a></li></ol></nav>
+  <div class="toc-card__head"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><span>目录</span><span class="toc-card__count">8 节</span></div>
+  <nav aria-label="文章目录"><ol class="toc"><li class="depth-0"><a href="#一-什么是-ai-cli-工具" data-toc-target="一-什么是-ai-cli-工具">一、什么是 AI CLI 工具</a></li><li class="depth-0"><a href="#二-当前可核实的工具与命令" data-toc-target="二-当前可核实的工具与命令">二、当前可核实的工具与命令</a></li><li class="depth-1"><a href="#容易装错的包名" data-toc-target="容易装错的包名">容易装错的包名</a></li><li class="depth-0"><a href="#三-安装前后如何验证" data-toc-target="三-安装前后如何验证">三、安装前后如何验证</a></li><li class="depth-0"><a href="#四-用-python-sdk-调用-deepseek-这不是-cli" data-toc-target="四-用-python-sdk-调用-deepseek-这不是-cli">四、用 Python SDK 调用 DeepSeek（这不是 CLI）</a></li><li class="depth-0"><a href="#五-按场景选择" data-toc-target="五-按场景选择">五、按场景选择</a></li><li class="depth-0"><a href="#六-安全使用建议" data-toc-target="六-安全使用建议">六、安全使用建议</a></li><li class="depth-0"><a href="#七-官方资料" data-toc-target="七-官方资料">七、官方资料</a></li></ol></nav>
  </div>
 </aside>
  </div>

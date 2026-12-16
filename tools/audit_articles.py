@@ -223,9 +223,13 @@ def audit(limit: int = 80) -> tuple[dict, list[dict]]:
             add(warn, "summary-format", title, ", ".join(bad_summary))
         summaries.append({"title": title, "length": len(summary), "text": summary})
         plain = prose.get_text(" ", strip=True)
-        # 密码只记录存在与位置，不写入报告值。
-        if re.search(r"(?:^|\s)-p(?:[A-Za-z0-9_!@#$%^&*.]{3,}|密码|YourPassword)", plain) or re.search(r"-p(?:123456|密码|YourPassword)", plain):
-            add(warn, "hardcoded-password-example", title, "命令行 -p 参数含示例口令，位置在本页代码块")
+        # 只审计代码块中真正可执行的示例；正文解释“不要使用 -p密码”不算风险。
+        code_only = "\n".join(
+            "\n".join(x.get_text() for x in fig.select("td.code pre span.line"))
+            for fig in prose.select("figure.code-block")
+        )
+        if re.search(r"(?:^|\s)-p(?:[A-Za-z0-9_!@#$%^&*.]{3,}|密码|YourPassword)", code_only) or re.search(r"-p(?:123456|密码|YourPassword)", code_only):
+            add(warn, "hardcoded-password-example", title, "代码块中的命令行 -p 参数含示例口令")
         if re.search(r"/root/|/home/[A-Za-z0-9_.-]+/|[A-Za-z]:\\\\Users\\\\", plain):
             add(warn, "personal-absolute-path", title, "正文或代码含本机绝对路径")
         # 元数据与本地资源计数

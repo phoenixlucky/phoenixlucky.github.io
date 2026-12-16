@@ -1,6 +1,7 @@
 ---
-title: "萨姆大数法则（Law of Large Numbers, LLN）"
+title: "大数定律（Law of Large Numbers, LLN）"
 date: "2025-09-06 11:35:11"
+updated: "2026-12-16"
 published_at: "2025-09-06T03:35:11.146276482Z"
 slug: "萨姆大数法则（law-of-large-numbers,-lln）"
 permalink: "/archives/%E8%90%A8%E5%A7%86%E5%A4%A7%E6%95%B0%E6%B3%95%E5%88%99%EF%BC%88law-of-large-numbers%2C-lln%EF%BC%89"
