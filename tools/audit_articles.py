@@ -27,7 +27,18 @@ def audit(limit: int = 80) -> tuple[dict, list[dict]]:
     def add(bucket: list[dict], kind: str, title: str, detail: str) -> None:
         bucket.append({"kind": kind, "title": title, "detail": detail})
 
-    pages = sorted(ROOT.glob("2025/**/index.html"))
+    # 以生成器导出的阅读目录为准，历史文章和定时新增文章一视同仁。
+    catalog_text = (ROOT / "js/reading-catalog.js").read_text(encoding="utf-8")
+    match = re.fullmatch(r"window\.readingCatalog = (.*);\s*", catalog_text, flags=re.S)
+    if not match:
+        add(hard, "reading-catalog", "js/reading-catalog.js", "无法解析阅读目录")
+        catalog: list[dict] = []
+    else:
+        catalog = json.loads(match.group(1))
+    pages = sorted(
+        ROOT / unquote(urlsplit(entry["link"]).path).strip("/") / "index.html"
+        for entry in catalog
+    )
     stats = Counter()
     external: dict[str, set[str]] = defaultdict(set)
     summaries: list[dict] = []
@@ -248,9 +259,14 @@ def audit(limit: int = 80) -> tuple[dict, list[dict]]:
     ]
     stats["generated-pages-total"] = len(generated)
     stats["subpages-index-html"] = len(generated) - int((ROOT / "index.html") in generated)
-    if stats["articles"] != 65:
-        add(hard, "pipeline-count", "articles", str(stats["articles"]))
-    if stats["home-post-cards"] != 65 or stats["content-json-posts"] != 65 or stats["search-index-entries"] != 70:
+    expected_articles = len(catalog)
+    if stats["articles"] != expected_articles:
+        add(hard, "pipeline-count", "articles", f"{stats['articles']} != {expected_articles}")
+    if (
+        stats["home-post-cards"] != expected_articles
+        or stats["content-json-posts"] != expected_articles
+        or stats["search-index-entries"] != expected_articles + 5
+    ):
         add(hard, "pipeline-count", "home/content/search", f"{stats['home-post-cards']}/{stats['content-json-posts']}/{stats['search-index-entries']}")
     report = {
         "stats": dict(stats),

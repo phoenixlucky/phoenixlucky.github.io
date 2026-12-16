@@ -29,6 +29,18 @@ BASELINE = "678a706"
 ASSET_VERSION = "20261216-3"
 POST_RE = re.compile(r"^2025/\d{2}/\d{2}/.+/index\.html$")
 RECOVERED_FILE = "tools/recovered_articles.json"
+DAILY_FILE = "tools/daily_articles.json"
+DAILY_CATEGORIES = {
+    "AI与新技术",
+    "编程基础",
+    "思考与写作",
+    "金融与经济",
+    "Web开发",
+    "数据分析与可视化",
+    "电商与推广",
+    "古文与洞见",
+    "学习与资料",
+}
 SITE_ORIGIN = "https://phoenixlucky.github.io"
 ARCHIVE_PAGE_SIZE = 10
 
@@ -661,8 +673,89 @@ def tag_entry(site: dict, name: str) -> dict:
     return entry
 
 
+def load_daily_articles() -> list[dict]:
+    """读取定时文章队列；历史恢复数据仍保持独立，避免把新稿混入备份来源。"""
+    path = ROOT / DAILY_FILE
+    if not path.exists():
+        return []
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(payload, list):
+        raise RuntimeError(f"{DAILY_FILE} 顶层必须是 JSON 数组")
+
+    daily: list[dict] = []
+    seen_titles: set[str] = set()
+    for index, item in enumerate(payload, 1):
+        where = f"{DAILY_FILE} 第 {index} 项"
+        if not isinstance(item, dict):
+            raise RuntimeError(f"{where} 必须是对象")
+        title = str(item.get("title") or "").strip()
+        if not title:
+            raise RuntimeError(f"{where} 缺少标题")
+        title_key = norm_title(title)
+        if title_key in seen_titles:
+            raise RuntimeError(f"{where} 标题重复：{title}")
+        seen_titles.add(title_key)
+        date = str(item.get("date") or "")
+        updated = str(item.get("updated") or date)
+        for field, value in (("date", date), ("updated", updated)):
+            if not re.fullmatch(r"2026-\d{2}-\d{2}", value):
+                raise RuntimeError(f"{where} 的 {field} 应为 2026 年的 YYYY-MM-DD")
+            try:
+                from datetime import date as _date
+
+                _date.fromisoformat(value)
+            except ValueError as exc:
+                raise RuntimeError(f"{where} 的 {field} 不是有效日期：{value}") from exc
+        if updated < date:
+            raise RuntimeError(f"{where} 的 updated 早于 date")
+        categories = item.get("categories")
+        if (
+            not isinstance(categories, list)
+            or len(categories) != 1
+            or any(not isinstance(name, str) or name not in DAILY_CATEGORIES for name in categories)
+        ):
+            raise RuntimeError(f"{where} 的 categories 必须只含一个现有主分类：{sorted(DAILY_CATEGORIES)}")
+        tags = item.get("tags")
+        if not isinstance(tags, list) or not 1 <= len(tags) <= 5:
+            raise RuntimeError(f"{where} 的 tags 应为 1–5 个标签")
+        for tag in tags:
+            if not isinstance(tag, str) or not tag.strip() or re.search(r"[/\\?#%\s]", tag):
+                raise RuntimeError(f"{where} 含无效标签：{tag!r}")
+        if len(set(tags)) != len(tags):
+            raise RuntimeError(f"{where} 的标签重复")
+        for field in ("excerpt", "summary"):
+            value = item.get(field)
+            if not isinstance(value, str) or not value.strip():
+                raise RuntimeError(f"{where} 缺少 {field}")
+        raw_html = item.get("html")
+        if not isinstance(raw_html, str) or not raw_html.strip():
+            raise RuntimeError(f"{where} 缺少 html")
+        content = BeautifulSoup(raw_html, "lxml")
+        if content.find(["script", "style", "iframe", "object", "embed", "form"]):
+            raise RuntimeError(f"{where} 含不允许的嵌入标签")
+        for tag in content.find_all(True):
+            for attr, value in tag.attrs.items():
+                if attr.lower().startswith("on"):
+                    raise RuntimeError(f"{where} 含事件处理属性 {attr}")
+                if attr.lower() in {"href", "src"} and isinstance(value, str) and value.strip().lower().startswith("javascript:"):
+                    raise RuntimeError(f"{where} 含 javascript: 链接")
+        sources = item.get("sources")
+        if not isinstance(sources, list) or len(sources) < 2:
+            raise RuntimeError(f"{where} 应记录至少 2 条已核实的 sources")
+        for source in sources:
+            if not isinstance(source, dict) or not all(
+                isinstance(source.get(field), str) and source.get(field, "").strip()
+                for field in ("title", "publisher", "url", "published", "accessed")
+            ):
+                raise RuntimeError(f"{where} 的 sources 条目缺少必要字段")
+            if not source["url"].startswith(("https://", "http://")):
+                raise RuntimeError(f"{where} 含无效来源 URL：{source['url']}")
+        daily.append({**item, "title": title, "date": date, "updated": updated})
+    return daily
+
+
 def merge_recovered_site(site: dict) -> None:
-    """把 tools/recovered_articles.json 的 53 篇文章并入旧站数据。"""
+    """把历史恢复文章与定时新增文章并入旧站数据，保持已有文章输出不变。"""
     payload = json.loads((ROOT / RECOVERED_FILE).read_text(encoding="utf-8"))
     articles = payload["articles"]
     old_titles = {norm_title(post["title"]) for post in site["posts"].values()}
@@ -670,6 +763,13 @@ def merge_recovered_site(site: dict) -> None:
         raise RuntimeError(f"恢复文章应为 53 篇，实际 {len(articles)}")
     if any(norm_title(item["title"]) in old_titles for item in articles):
         raise RuntimeError("恢复文章与旧站文章标题重复")
+    daily = load_daily_articles()
+    if any(norm_title(item["title"]) in old_titles for item in daily):
+        raise RuntimeError("定时新增文章与旧站文章标题重复")
+    recovered_titles = {norm_title(item["title"]) for item in articles}
+    if any(norm_title(item["title"]) in recovered_titles for item in daily):
+        raise RuntimeError("定时新增文章与恢复文章标题重复")
+    articles = articles + daily
 
     old_rank = {key: index for index, key in enumerate(site["home_order"])}
 

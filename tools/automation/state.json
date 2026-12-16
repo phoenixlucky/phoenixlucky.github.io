@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "timezone": "Asia/Shanghai",
+  "note": "已通过本地校验并进入发布提交的定时文章；仅追加，不删除历史。线上核验结果以自动化会话和本地 .cache/daily-hot/ 日志为准。",
+  "articles": []
+}
