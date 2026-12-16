@@ -24,7 +24,7 @@ from bs4 import BeautifulSoup, NavigableString, Tag
 
 ROOT = Path(__file__).resolve().parent.parent
 BASELINE = "678a706"
-ASSET_VERSION = "20261216-1"
+ASSET_VERSION = "20261216-3"
 POST_RE = re.compile(r"^2025/\d{2}/\d{2}/.+/index\.html$")
 RECOVERED_FILE = "tools/recovered_articles.json"
 SITE_ORIGIN = "https://phoenixlucky.github.io"
@@ -1028,6 +1028,33 @@ def recovered_head_soup(post: dict) -> BeautifulSoup:
     return BeautifulSoup(source, "lxml")
 
 
+def render_related(site: dict, post: dict, index: int) -> str:
+    tags = {tag["name"] for tag in post["tags"]}
+    categories = {category["name"] for category in post["categories"]}
+    matches = []
+    for position, key in enumerate(site["home_order"]):
+        if abs(position - index) <= 1:
+            continue
+        other = site["posts"][key]
+        shared_tags = [t["name"] for t in other["tags"] if t["name"] in tags]
+        shared_categories = [c["name"] for c in other["categories"] if c["name"] in categories]
+        if shared_tags or shared_categories:
+            topic = shared_tags[0] if shared_tags else shared_categories[-1]
+            matches.append((len(shared_tags), len(shared_categories), key, topic))
+    if not matches:
+        return ""
+    matches.sort(key=lambda item: item[:2], reverse=True)
+    cards = []
+    for _, _, key, topic in matches[:3]:
+        other = site["posts"][key]
+        cards.append(f"""<a href="{esc(other['link'])}">
+ <span class="thumb tint-{other['tint']}" aria-hidden="true">{other['cover_svg']}</span>
+ <span><strong>{esc(other['title'])}</strong><small>{esc(topic)} · {other['reading']} 分钟</small></span>
+ {icon('chevron-right')}
+</a>""")
+    return f'<nav class="related" aria-label="相关阅读"><h2>相关阅读</h2>{"".join(cards)}</nav>'
+
+
 def render_post(site: dict, post: dict) -> str:
     old = recovered_head_soup(post) if post.get("recovered") else old_soup(post["rel"])
     crumbs: list[tuple[str, str | None]] = [("首页", "/"), ("分类", "/categories/")]
@@ -1050,7 +1077,15 @@ def render_post(site: dict, post: dict) -> str:
  {taxonomy}
  <div class="post__fineprint"><span>{icon('pen')}作者 {esc(post['author'])}</span><span>{icon('clock')}最后更新 <time datetime="{post['updated']}">{post['updated']}</time></span></div>
 </footer>"""
-    paper = f'<div class="post__paper">{mobile}\n<div class="prose">{post["prose_html"]}</div>\n{footer}\n</div>'
+    tools = """<div class="reader-tools" hidden>
+ <div role="group" aria-label="正文字号">
+  <button data-size="small" aria-label="小号字">小</button>
+  <button data-size="normal" aria-label="默认字号">中</button>
+  <button data-size="large" aria-label="大号字">大</button>
+ </div>
+ <button class="copy-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7L12 5M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7L12 19"/></svg><span aria-live="polite">复制链接</span></button>
+</div>"""
+    paper = f'<div class="post__paper">{tools}{mobile}\n<div class="prose">{post["prose_html"]}</div>\n{footer}\n</div>'
 
     order = site["home_order"]
     index = order.index(post["key"])
@@ -1073,6 +1108,7 @@ def render_post(site: dict, post: dict) -> str:
   <article class="post">
    {paper}
    {post_nav}
+   {render_related(site, post, index)}
   </article>
   {rail}
  </div>
@@ -1457,6 +1493,8 @@ def render_home(site: dict) -> str:
     soup = BeautifulSoup(template, "lxml")
     section = soup.select_one("main > section")
     assert section is not None
+    soup.main["id"] = "main"
+    soup.body["data-search-index"] = "/content.json"
     for child in list(section.children):
         if (
             isinstance(child, Tag)
@@ -1550,6 +1588,20 @@ def main() -> None:
     merge_recovered_site(site)
     build_archives(site)
 
+    catalog = [
+        {field: site["posts"][key][field] for field in ("link", "title", "published")}
+        for key in site["home_order"]
+    ]
+    (ROOT / "js/reading-catalog.js").write_text(
+        "window.readingCatalog = " + json.dumps(catalog, ensure_ascii=False) + ";\n",
+        encoding="utf-8", newline="\n",
+    )
+    reading_assets = f"""<script>try{{if(localStorage.getItem('night.theme')==='dark')document.documentElement.dataset.theme='dark'}}catch{{}}</script>
+<link rel="stylesheet" href="/css/reading.css?v={ASSET_VERSION}">
+<script defer src="/js/reading-catalog.js?v={ASSET_VERSION}"></script>
+<script defer src="/js/reading.js?v={ASSET_VERSION}"></script>
+</head>"""
+
     outputs: dict[str, str] = {}
     counts: Counter[str] = Counter()
     for key, post in site["posts"].items():
@@ -1598,6 +1650,7 @@ def main() -> None:
     for rel, text in list(outputs.items()):
         outputs[rel] = (
             text.replace("/img/og_image.png", "/img/og_image.webp")
+            .replace("</head>", reading_assets, 1)
             .replace("/img/head.jpg", "/img/head.webp")
             .replace("/img/favicon.svg", f"/img/favicon.svg?v={ASSET_VERSION}")
         )
@@ -1609,6 +1662,7 @@ def main() -> None:
 
     homepage = (
         render_home(site)
+        .replace("</head>", reading_assets, 1)
         .replace("/img/og_image.png", "/img/og_image.webp")
         .replace("/img/head.jpg", "/img/head.webp")
         .replace("/img/favicon.svg", f"/img/favicon.svg?v={ASSET_VERSION}")

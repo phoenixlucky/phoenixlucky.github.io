@@ -13,7 +13,7 @@
 #main { }       /* id选择器 */
 div p { }" name="description"/>
   <meta content="鱼子酱" name="application-name"/>
-  <meta content="/img/favicon.svg?v=20261216-1" name="msapplication-TileImage"/>
+  <meta content="/img/favicon.svg?v=20261216-3" name="msapplication-TileImage"/>
   <meta content="yes" name="apple-mobile-web-app-capable"/>
   <meta content="鱼子酱" name="apple-mobile-web-app-title"/>
   <meta content="default" name="apple-mobile-web-app-status-bar-style"/>
@@ -40,13 +40,17 @@ div p { }" property="og:description"/>
   <meta content="https://phoenixlucky.github.io/img/og_image.webp" property="twitter:image:src"/>
   <link href="/manifest.json" rel="manifest"/>
   <link href="https://phoenixlucky.github.io/2025/08/28/CSS%20%E9%80%9F%E6%9F%A5%E8%A1%A8%20%28Cheat%20Sheet%29/" rel="canonical"/>
-  <link href="/img/favicon.svg?v=20261216-1" rel="icon"/>
+  <link href="/img/favicon.svg?v=20261216-3" rel="icon"/>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://phoenixlucky.github.io/2025/08/28/CSS%20%E9%80%9F%E6%9F%A5%E8%A1%A8%20%28Cheat%20Sheet%29/"}, "headline": "CSS 速查表 (Cheat Sheet)", "image": ["https://phoenixlucky.github.io/img/og_image.webp"], "datePublished": "2025-08-28T07:16:41.712302880Z", "dateModified": "2025-08-28T07:16:41.591445782Z", "author": {"@type": "Person", "name": "Ethan Wilkins"}, "publisher": {"@type": "Organization", "name": "鱼子酱", "logo": {"@type": "ImageObject", "url": "https://phoenixlucky.github.io/img/logo.svg"}}, "description": "CSS 速查表 (Cheat Sheet) 1. 基本语法 选择器 {\n  属性: 值;\n}\n 2. 选择器 p { }           /* 标签选择器 */\n.title { }      /* 类选择器 */\n#main { }       /* id选择器 */\ndiv p { }"}</script>
 <link rel="preload" as="image" href="/img/night.webp" type="image/webp" fetchpriority="high">
-<link rel="stylesheet" href="/css/subpage.css?v=20261216-1">
-<script src="/js/subpage.js?v=20261216-1" defer></script>
+<link rel="stylesheet" href="/css/subpage.css?v=20261216-3">
+<script src="/js/subpage.js?v=20261216-3" defer></script>
+<script>try{if(localStorage.getItem('night.theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
+<link rel="stylesheet" href="/css/reading.css?v=20261216-3">
+<script defer src="/js/reading-catalog.js?v=20261216-3"></script>
+<script defer src="/js/reading.js?v=20261216-3"></script>
 </head>
-<body class="page page--post" data-search-index="/search-index.json?v=20261216-1">
+<body class="page page--post" data-search-index="/search-index.json?v=20261216-3">
 <a class="skip-link" href="#main">跳到正文</a>
 <div class="reading-progress" aria-hidden="true"><span></span></div>
 <header class="masthead masthead--post">
@@ -66,7 +70,14 @@ div p { }" property="og:description"/>
 <main id="main" class="wrap page-main">
  <div class="post-layout">
   <article class="post">
-   <div class="post__paper"><details class="toc-mobile">
+   <div class="post__paper"><div class="reader-tools" hidden>
+ <div role="group" aria-label="正文字号">
+  <button data-size="small" aria-label="小号字">小</button>
+  <button data-size="normal" aria-label="默认字号">中</button>
+  <button data-size="large" aria-label="大号字">大</button>
+ </div>
+ <button class="copy-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7L12 5M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7L12 19"/></svg><span aria-live="polite">复制链接</span></button>
+</div><details class="toc-mobile">
  <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><span class="toc-mobile__label">目录</span><span class="toc-mobile__current">共 12 节</span><svg class="toc-mobile__chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></summary>
  <nav aria-label="文章目录（小屏）"><ol class="toc"><li class="depth-0"><a href="#1-基本语法" data-toc-target="1-基本语法">1. 基本语法</a></li><li class="depth-0"><a href="#2-选择器" data-toc-target="2-选择器">2. 选择器</a></li><li class="depth-0"><a href="#3-文本" data-toc-target="3-文本">3. 文本</a></li><li class="depth-0"><a href="#4-背景与颜色" data-toc-target="4-背景与颜色">4. 背景与颜色</a></li><li class="depth-0"><a href="#5-盒模型" data-toc-target="5-盒模型">5. 盒模型</a></li><li class="depth-0"><a href="#6-布局" data-toc-target="6-布局">6. 布局</a></li><li class="depth-0"><a href="#7-定位" data-toc-target="7-定位">7. 定位</a></li><li class="depth-0"><a href="#8-flex-常用属性" data-toc-target="8-flex-常用属性">8. Flex 常用属性</a></li><li class="depth-0"><a href="#9-grid-常用属性" data-toc-target="9-grid-常用属性">9. Grid 常用属性</a></li><li class="depth-0"><a href="#10-过渡-动画" data-toc-target="10-过渡-动画">10. 过渡 &amp; 动画</a></li><li class="depth-0"><a href="#11-常用效果" data-toc-target="11-常用效果">11. 常用效果</a></li><li class="depth-0"><a href="#12-响应式" data-toc-target="12-响应式">12. 响应式</a></li></ol></nav>
 </details>
@@ -112,6 +123,19 @@ div p { }" property="og:description"/>
 </footer>
 </div>
    <nav class="post-nav" aria-label="相邻文章"><a class="post-nav__item is-prev" href="/2025/08/28/AI%20%E7%9A%84%E5%BA%95%E5%B1%82%E7%AE%97%E6%B3%95%E6%A8%A1%E5%9E%8B%E6%9E%B6%E6%9E%84/" rel="prev"><span class="post-nav__label is-prev"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>上一篇</span><span class="post-nav__title">AI 的底层算法模型架构</span><span class="post-nav__date">2025-08-28</span></a><a class="post-nav__item is-next" href="/2025/08/28/%E6%8F%90%E5%8D%87%E9%80%BB%E8%BE%91%E6%80%9D%E8%80%83%E8%83%BD%E5%8A%9B/" rel="next"><span class="post-nav__label">下一篇<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span><span class="post-nav__title">提升逻辑思考能力</span><span class="post-nav__date">2025-08-28</span></a></nav>
+   <nav class="related" aria-label="相关阅读"><h2>相关阅读</h2><a href="/2025/12/19/%E7%BD%91%E9%A1%B5%E5%85%83%E7%B4%A0%E5%AE%9A%E4%BD%8D%E6%8A%80%E5%B7%A7/">
+ <span class="thumb tint-teal" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5M8 12a4 4 0 1 0 8 0 4 4 0 1 0-8 0"/></svg></span>
+ <span><strong>网页元素定位技巧</strong><small>Web · 2 分钟</small></span>
+ <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+</a><a href="/2025/08/08/%E5%B8%86%E8%BD%AF%E5%BC%B9%E7%AA%97%E5%8A%9F%E8%83%BD/">
+ <span class="thumb tint-teal" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM3 9h18M7 6.5h.1M11 13l1 5 4-3z"/></svg></span>
+ <span><strong>帆软弹窗功能</strong><small>Web · 2 分钟</small></span>
+ <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+</a><a href="/2025/04/28/CSS%E5%8D%A1%E7%89%87%E6%A0%B7%E5%BC%8F%E5%8F%8A%E4%BA%A4%E4%BA%92%E6%95%88%E6%9E%9C/">
+ <span class="thumb tint-purple" aria-hidden="true"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M7 7 2 12l5 5M17 7l5 5-5 5M14 4l-4 16"></path></svg></span>
+ <span><strong>CSS 卡片样式及交互效果</strong><small>动画 · 4 分钟</small></span>
+ <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+</a></nav>
   </article>
   <aside class="post-rail" aria-label="文章目录">
  <div class="toc-card">

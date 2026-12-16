@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#131942">
   <meta content="preprocessing 是 Scikit-learn 库中的一个 数据预处理模块，提供了许多数据转换工具，主要用于标准化、归一化、编码和特征工程等任务。数据预处理对于机器学习来说非常重要，因为原始数据可能存在不同的尺度、不均衡的分布或类别特征，需要进行转换以提高模型的效果。 1. 主要功能 (1" name="description"/>
   <meta content="鱼子酱" name="application-name"/>
-  <meta content="/img/favicon.svg?v=20261216-1" name="msapplication-TileImage"/>
+  <meta content="/img/favicon.svg?v=20261216-3" name="msapplication-TileImage"/>
   <meta content="yes" name="apple-mobile-web-app-capable"/>
   <meta content="鱼子酱" name="apple-mobile-web-app-title"/>
   <meta content="default" name="apple-mobile-web-app-status-bar-style"/>
@@ -26,13 +26,17 @@
   <meta content="https://phoenixlucky.github.io/img/og_image.webp" property="twitter:image:src"/>
   <link href="/manifest.json" rel="manifest"/>
   <link href="https://phoenixlucky.github.io/2025/08/09/%E6%95%B0%E6%8D%AE%E9%A2%84%E5%A4%84%E7%90%86/" rel="canonical"/>
-  <link href="/img/favicon.svg?v=20261216-1" rel="icon"/>
+  <link href="/img/favicon.svg?v=20261216-3" rel="icon"/>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://phoenixlucky.github.io/2025/08/09/%E6%95%B0%E6%8D%AE%E9%A2%84%E5%A4%84%E7%90%86/"}, "headline": "数据预处理", "image": ["https://phoenixlucky.github.io/img/og_image.webp"], "datePublished": "2025-08-09T06:08:40.336369783Z", "dateModified": "2025-08-09T08:05:59.651005125Z", "author": {"@type": "Person", "name": "Ethan Wilkins"}, "publisher": {"@type": "Organization", "name": "鱼子酱", "logo": {"@type": "ImageObject", "url": "https://phoenixlucky.github.io/img/logo.svg"}}, "description": "preprocessing 是 Scikit-learn 库中的一个 数据预处理模块，提供了许多数据转换工具，主要用于标准化、归一化、编码和特征工程等任务。数据预处理对于机器学习来说非常重要，因为原始数据可能存在不同的尺度、不均衡的分布或类别特征，需要进行转换以提高模型的效果。 1. 主要功能 (1"}</script>
 <link rel="preload" as="image" href="/img/night.webp" type="image/webp" fetchpriority="high">
-<link rel="stylesheet" href="/css/subpage.css?v=20261216-1">
-<script src="/js/subpage.js?v=20261216-1" defer></script>
+<link rel="stylesheet" href="/css/subpage.css?v=20261216-3">
+<script src="/js/subpage.js?v=20261216-3" defer></script>
+<script>try{if(localStorage.getItem('night.theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
+<link rel="stylesheet" href="/css/reading.css?v=20261216-3">
+<script defer src="/js/reading-catalog.js?v=20261216-3"></script>
+<script defer src="/js/reading.js?v=20261216-3"></script>
 </head>
-<body class="page page--post" data-search-index="/search-index.json?v=20261216-1">
+<body class="page page--post" data-search-index="/search-index.json?v=20261216-3">
 <a class="skip-link" href="#main">跳到正文</a>
 <div class="reading-progress" aria-hidden="true"><span></span></div>
 <header class="masthead masthead--post">
@@ -52,7 +56,14 @@
 <main id="main" class="wrap page-main">
  <div class="post-layout">
   <article class="post">
-   <div class="post__paper"><details class="toc-mobile">
+   <div class="post__paper"><div class="reader-tools" hidden>
+ <div role="group" aria-label="正文字号">
+  <button data-size="small" aria-label="小号字">小</button>
+  <button data-size="normal" aria-label="默认字号">中</button>
+  <button data-size="large" aria-label="大号字">大</button>
+ </div>
+ <button class="copy-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7L12 5M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7L12 19"/></svg><span aria-live="polite">复制链接</span></button>
+</div><details class="toc-mobile">
  <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><span class="toc-mobile__label">目录</span><span class="toc-mobile__current">共 15 节</span><svg class="toc-mobile__chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></summary>
  <nav aria-label="文章目录（小屏）"><ol class="toc"><li class="depth-0"><a href="#1-主要功能" data-toc-target="1-主要功能">1. 主要功能</a></li><li class="depth-1"><a href="#1-数据标准化-standardization" data-toc-target="1-数据标准化-standardization">(1) 数据标准化（Standardization）</a></li><li class="depth-2"><a href="#示例" data-toc-target="示例">示例</a></li><li class="depth-1"><a href="#2-数据归一化-normalization" data-toc-target="2-数据归一化-normalization">(2) 数据归一化（Normalization）</a></li><li class="depth-2"><a href="#示例-5" data-toc-target="示例-5">示例</a></li><li class="depth-1"><a href="#3-归一化处理-normalization-for-samples" data-toc-target="3-归一化处理-normalization-for-samples">(3) 归一化处理（Normalization for Samples）</a></li><li class="depth-2"><a href="#示例-7" data-toc-target="示例-7">示例</a></li><li class="depth-1"><a href="#4-独热编码-one-hot-encoding" data-toc-target="4-独热编码-one-hot-encoding">(4) 独热编码（One-Hot Encoding）</a></li><li class="depth-2"><a href="#示例-9" data-toc-target="示例-9">示例</a></li><li class="depth-1"><a href="#5-标签编码-label-encoding" data-toc-target="5-标签编码-label-encoding">(5) 标签编码（Label Encoding）</a></li><li class="depth-2"><a href="#示例-11" data-toc-target="示例-11">示例</a></li><li class="depth-1"><a href="#6-生成多项式特征" data-toc-target="6-生成多项式特征">(6) 生成多项式特征</a></li><li class="depth-2"><a href="#示例-13" data-toc-target="示例-13">示例</a></li><li class="depth-0"><a href="#2-预处理的选用建议" data-toc-target="2-预处理的选用建议">2. 预处理的选用建议</a></li><li class="depth-0"><a href="#3-总结" data-toc-target="3-总结">3. 总结</a></li></ol></nav>
 </details>
@@ -205,6 +216,19 @@
 </footer>
 </div>
    <nav class="post-nav" aria-label="相邻文章"><a class="post-nav__item is-prev" href="/2025/08/09/%E5%BF%AB%E9%80%9F%E6%8F%90%E5%8D%87%E7%94%B5%E5%95%86%E7%BD%91%E7%AB%99%E7%9A%84%E6%B5%81%E9%87%8F%E5%92%8C%E8%8E%B7%E5%AE%A2/" rel="prev"><span class="post-nav__label is-prev"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>上一篇</span><span class="post-nav__title">快速提升电商网站的流量和获客</span><span class="post-nav__date">2025-08-09</span></a><a class="post-nav__item is-next" href="/2025/08/08/%E9%81%BF%E5%85%8D%20AI%20%E9%94%99%E8%AF%AF%E5%9B%BA%E5%8C%96%E7%9A%84%E6%8F%90%E9%97%AE%E6%8A%80%E5%B7%A7/" rel="next"><span class="post-nav__label">下一篇<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span><span class="post-nav__title">避免 AI 错误固化的提问技巧</span><span class="post-nav__date">2025-08-08</span></a></nav>
+   <nav class="related" aria-label="相关阅读"><h2>相关阅读</h2><a href="/2025/09/08/%E6%8F%92%E5%85%A5%E4%B8%8E%E6%9B%B4%E6%96%B0%E7%9A%84%E6%B5%8B%E8%AF%95%E6%96%B9%E6%B3%95/">
+ <span class="thumb tint-teal" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6l2 2 4-5m3 3h9M3 16l2 2 4-5m3 3h9M12 11h6m-6 10h6"/></svg></span>
+ <span><strong>插入与更新的测试方法</strong><small>数据分析 · 2 分钟</small></span>
+ <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+</a><a href="/2025/09/04/%E5%BD%92%E4%B8%80%E5%8C%96%EF%BC%88Normalization%EF%BC%89%20%E6%95%B0%E6%8D%AE%E6%A0%87%E5%87%86%E5%8C%96%E7%BC%A9%E6%94%BE%E5%B8%B8%E8%A7%81%E6%96%B9%E6%B3%95/">
+ <span class="thumb tint-teal" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z"/></svg></span>
+ <span><strong>归一化（Normalization） 数据标准化缩放常见方法</strong><small>数据分析 · 2 分钟</small></span>
+ <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+</a><a href="/2025/09/03/%E5%9C%A8%E5%B8%82%E5%9C%BA%E6%83%85%E7%BB%AA%E5%92%8C%E5%AE%9A%E4%BB%B7%E4%B8%AD%E5%AF%BB%E6%89%BE%E6%9C%BA%E4%BC%9A/">
+ <span class="thumb tint-blue" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18l6-7 4 4 8-10M14 5h7v7"/></svg></span>
+ <span><strong>在市场情绪和定价中寻找机会</strong><small>数据分析 · 2 分钟</small></span>
+ <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+</a></nav>
   </article>
   <aside class="post-rail" aria-label="文章目录">
  <div class="toc-card">

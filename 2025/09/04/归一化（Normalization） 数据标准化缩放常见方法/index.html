@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#131942">
   <meta content="1. Min-Max 归一化（常见） 公式： x′=x−min⁡(x)max⁡(x)−min⁡(x)x' = \frac{x - \min(x)}{\max(x) - \min(x)} 范围：把数据映射到 [0,1] 或其他区间。 优点：直观，保留原始分布比例。 缺点：受极端值影响很大。 2. Z-" name="description"/>
   <meta content="鱼子酱" name="application-name"/>
-  <meta content="/img/favicon.svg?v=20261216-1" name="msapplication-TileImage"/>
+  <meta content="/img/favicon.svg?v=20261216-3" name="msapplication-TileImage"/>
   <meta content="yes" name="apple-mobile-web-app-capable"/>
   <meta content="鱼子酱" name="apple-mobile-web-app-title"/>
   <meta content="default" name="apple-mobile-web-app-status-bar-style"/>
@@ -29,13 +29,17 @@
   <meta content="https://phoenixlucky.github.io/img/og_image.webp" property="twitter:image:src"/>
   <link href="/manifest.json" rel="manifest"/>
   <link href="https://phoenixlucky.github.io/2025/09/04/%E5%BD%92%E4%B8%80%E5%8C%96%EF%BC%88Normalization%EF%BC%89%20%E6%95%B0%E6%8D%AE%E6%A0%87%E5%87%86%E5%8C%96%E7%BC%A9%E6%94%BE%E5%B8%B8%E8%A7%81%E6%96%B9%E6%B3%95/" rel="canonical"/>
-  <link href="/img/favicon.svg?v=20261216-1" rel="icon"/>
+  <link href="/img/favicon.svg?v=20261216-3" rel="icon"/>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://phoenixlucky.github.io/2025/09/04/%E5%BD%92%E4%B8%80%E5%8C%96%EF%BC%88Normalization%EF%BC%89%20%E6%95%B0%E6%8D%AE%E6%A0%87%E5%87%86%E5%8C%96%E7%BC%A9%E6%94%BE%E5%B8%B8%E8%A7%81%E6%96%B9%E6%B3%95/"}, "headline": "归一化（Normalization） 数据标准化缩放常见方法", "image": ["https://phoenixlucky.github.io/img/og_image.webp"], "datePublished": "2025-09-04T07:55:21.417249541Z", "dateModified": "2025-09-04T07:56:22.801308251Z", "author": {"@type": "Person", "name": "Ethan Wilkins"}, "publisher": {"@type": "Organization", "name": "鱼子酱", "logo": {"@type": "ImageObject", "url": "https://phoenixlucky.github.io/img/logo.svg"}}, "description": "1. Min-Max 归一化（常见） 公式： x′=x−min⁡(x)max⁡(x)−min⁡(x)x' = \\frac{x - \\min(x)}{\\max(x) - \\min(x)} 范围：把数据映射到 [0,1] 或其他区间。 优点：直观，保留原始分布比例。 缺点：受极端值影响很大。 2. Z-"}</script>
 <link rel="preload" as="image" href="/img/night.webp" type="image/webp" fetchpriority="high">
-<link rel="stylesheet" href="/css/subpage.css?v=20261216-1">
-<script src="/js/subpage.js?v=20261216-1" defer></script>
+<link rel="stylesheet" href="/css/subpage.css?v=20261216-3">
+<script src="/js/subpage.js?v=20261216-3" defer></script>
+<script>try{if(localStorage.getItem('night.theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
+<link rel="stylesheet" href="/css/reading.css?v=20261216-3">
+<script defer src="/js/reading-catalog.js?v=20261216-3"></script>
+<script defer src="/js/reading.js?v=20261216-3"></script>
 </head>
-<body class="page page--post" data-search-index="/search-index.json?v=20261216-1">
+<body class="page page--post" data-search-index="/search-index.json?v=20261216-3">
 <a class="skip-link" href="#main">跳到正文</a>
 <div class="reading-progress" aria-hidden="true"><span></span></div>
 <header class="masthead masthead--post">
@@ -55,7 +59,14 @@
 <main id="main" class="wrap page-main">
  <div class="post-layout">
   <article class="post">
-   <div class="post__paper"><details class="toc-mobile">
+   <div class="post__paper"><div class="reader-tools" hidden>
+ <div role="group" aria-label="正文字号">
+  <button data-size="small" aria-label="小号字">小</button>
+  <button data-size="normal" aria-label="默认字号">中</button>
+  <button data-size="large" aria-label="大号字">大</button>
+ </div>
+ <button class="copy-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7L12 5M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7L12 19"/></svg><span aria-live="polite">复制链接</span></button>
+</div><details class="toc-mobile">
  <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><span class="toc-mobile__label">目录</span><span class="toc-mobile__current">共 9 节</span><svg class="toc-mobile__chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></summary>
  <nav aria-label="文章目录（小屏）"><ol class="toc"><li class="depth-0"><a href="#1-min-max-归一化-常见" data-toc-target="1-min-max-归一化-常见">1. Min-Max 归一化（常见）</a></li><li class="depth-0"><a href="#2-z-score-标准化-零均值单位方差" data-toc-target="2-z-score-标准化-零均值单位方差">2. Z-Score 标准化（零均值单位方差）</a></li><li class="depth-0"><a href="#3-小数定标归一化-decimal-scaling" data-toc-target="3-小数定标归一化-decimal-scaling">3. 小数定标归一化（Decimal Scaling）</a></li><li class="depth-0"><a href="#4-log-对数缩放" data-toc-target="4-log-对数缩放">4. Log/对数缩放</a></li><li class="depth-0"><a href="#5-分位数归一化-quantile-normalization" data-toc-target="5-分位数归一化-quantile-normalization">5. 分位数归一化（Quantile Normalization）</a></li><li class="depth-0"><a href="#6-max-abs-缩放" data-toc-target="6-max-abs-缩放">6. Max-Abs 缩放</a></li><li class="depth-0"><a href="#7-robust-scaling-基于中位数和-iqr" data-toc-target="7-robust-scaling-基于中位数和-iqr">7. Robust Scaling（基于中位数和 IQR）</a></li><li class="depth-0"><a href="#8-单位向量归一化-l2-norm" data-toc-target="8-单位向量归一化-l2-norm">8. 单位向量归一化（L2 Norm）</a></li><li class="depth-1"><a href="#sql-里能直接做的" data-toc-target="sql-里能直接做的">SQL 里能直接做的</a></li></ol></nav>
 </details>
@@ -151,6 +162,19 @@
 </footer>
 </div>
    <nav class="post-nav" aria-label="相邻文章"><a class="post-nav__item is-prev" href="/2025/09/05/SQL%20%E6%95%99%E5%AD%A6%E6%96%87%E6%A1%A3%EF%BC%9A%E6%AD%A3%E5%B8%B8%E5%86%99%E6%B3%95%20vs%20%E5%8F%98%E9%87%8F%E5%86%99%E6%B3%95/" rel="prev"><span class="post-nav__label is-prev"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>上一篇</span><span class="post-nav__title">SQL 教学文档：正常写法 vs 变量写法 </span><span class="post-nav__date">2025-09-05</span></a><a class="post-nav__item is-next" href="/2025/09/03/%E5%9C%A8%E5%B8%82%E5%9C%BA%E6%83%85%E7%BB%AA%E5%92%8C%E5%AE%9A%E4%BB%B7%E4%B8%AD%E5%AF%BB%E6%89%BE%E6%9C%BA%E4%BC%9A/" rel="next"><span class="post-nav__label">下一篇<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span><span class="post-nav__title">在市场情绪和定价中寻找机会</span><span class="post-nav__date">2025-09-03</span></a></nav>
+   <nav class="related" aria-label="相关阅读"><h2>相关阅读</h2><a href="/2025/08/29/SQL%20%E5%B0%8F%E6%8A%84%E8%A1%A8%EF%BC%88%E5%B8%A6%E4%B8%AD%E6%96%87%E8%AF%B4%E6%98%8E%20%2B%20%E7%A4%BA%E4%BE%8B%EF%BC%89/">
+ <span class="thumb tint-teal" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0"/></svg></span>
+ <span><strong>SQL 小抄表（带中文说明 + 示例）</strong><small>数据分析 · 4 分钟</small></span>
+ <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+</a><a href="/2025/10/17/%E8%87%AA%E5%8A%A8%E5%A4%87%E4%BB%BD%E6%95%B0%E6%8D%AE%E5%BA%93%E4%B8%89%E7%A7%8D%E5%B8%B8%E8%A7%81%E6%96%B9%E6%A1%88/">
+ <span class="thumb tint-teal" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0"/></svg></span>
+ <span><strong>自动备份数据库三种常见方案</strong><small>SQL · 2 分钟</small></span>
+ <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+</a><a href="/2025/09/08/%E6%8F%92%E5%85%A5%E4%B8%8E%E6%9B%B4%E6%96%B0%E7%9A%84%E6%B5%8B%E8%AF%95%E6%96%B9%E6%B3%95/">
+ <span class="thumb tint-teal" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6l2 2 4-5m3 3h9M3 16l2 2 4-5m3 3h9M12 11h6m-6 10h6"/></svg></span>
+ <span><strong>插入与更新的测试方法</strong><small>SQL · 2 分钟</small></span>
+ <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+</a></nav>
   </article>
   <aside class="post-rail" aria-label="文章目录">
  <div class="toc-card">

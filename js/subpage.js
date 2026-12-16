@@ -349,47 +349,82 @@
 
   /* ───────────── 代码复制 ───────────── */
 
+  const legacyCopy = (text, trigger) => {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.top = '0';
+    area.style.left = '-9999px';
+    area.style.opacity = '0';
+    document.body.append(area);
+    area.focus();
+    area.select();
+    area.setSelectionRange(0, area.value.length);
+    let copied = false;
+    try {
+      copied = document.execCommand('copy');
+    } catch (error) {
+      copied = false;
+    }
+    area.remove();
+    trigger.focus({ preventScroll: true });
+    return copied;
+  };
+
+  const copyText = async (text, trigger) => {
+    let copied = false;
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(text);
+        copied = true;
+      } catch (error) {
+        copied = false;
+      }
+    }
+    return copied || legacyCopy(text, trigger);
+  };
+
+  const reader = $('.reader-tools');
+  if (reader) {
+    const sizes = $$('[data-size]', reader);
+    const prose = $('.post__paper > .prose');
+    const preference = 'night.reader.size';
+    const setSize = size => {
+      prose.dataset.size = size;
+      sizes.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.size === size)));
+    };
+    let saved;
+    try { saved = localStorage.getItem(preference); } catch { /* 存储不可用 */ }
+    setSize(sizes.some(button => button.dataset.size === saved) ? saved : 'normal');
+    sizes.forEach(button => button.addEventListener('click', () => {
+      setSize(button.dataset.size);
+      try { localStorage.setItem(preference, button.dataset.size); } catch { /* 仅本页生效 */ }
+      window.dispatchEvent(new Event('resize'));
+    }));
+
+    const link = $('.copy-link', reader);
+    const label = $('span', link);
+    let timer;
+    link.addEventListener('click', async () => {
+      const copied = await copyText(location.origin + location.pathname, link);
+      clearTimeout(timer);
+      label.textContent = copied ? '已复制' : '复制失败';
+      timer = setTimeout(() => { label.textContent = '复制链接'; }, 2200);
+    });
+    reader.hidden = false;
+  }
+
   $$('.code-block').forEach(block => {
     const button = $('.code-copy', block);
     if (!button) return;
     let resetTimer = 0;
 
-    const legacyCopy = text => {
-      const area = document.createElement('textarea');
-      area.value = text;
-      area.setAttribute('readonly', '');
-      area.style.position = 'fixed';
-      area.style.top = '0';
-      area.style.left = '-9999px';
-      area.style.opacity = '0';
-      document.body.append(area);
-      area.focus();
-      area.select();
-      area.setSelectionRange(0, area.value.length);
-      let copied = false;
-      try {
-        copied = document.execCommand('copy');
-      } catch (error) {
-        copied = false;
-      }
-      area.remove();
-      return copied;
-    };
-
     button.addEventListener('click', async () => {
       const text = $$('.line', $('td.code', block))
         .map(line => line.textContent)
         .join('\n');
-      let copied = false;
-      if (navigator.clipboard && window.isSecureContext) {
-        try {
-          await navigator.clipboard.writeText(text);
-          copied = true;
-        } catch (error) {
-          copied = false;
-        }
-      }
-      if (!copied) copied = legacyCopy(text);
+      const copied = await copyText(text, button);
 
       window.clearTimeout(resetTimer);
       button.classList.remove('is-copied', 'is-failed');

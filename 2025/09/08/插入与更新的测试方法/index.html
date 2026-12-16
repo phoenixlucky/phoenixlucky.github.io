@@ -9,7 +9,7 @@
 VALUES (123, '张三');
  如果 id=123 已存在（违反主键/唯一索引），这一行会" name="description"/>
   <meta content="鱼子酱" name="application-name"/>
-  <meta content="/img/favicon.svg?v=20261216-1" name="msapplication-TileImage"/>
+  <meta content="/img/favicon.svg?v=20261216-3" name="msapplication-TileImage"/>
   <meta content="yes" name="apple-mobile-web-app-capable"/>
   <meta content="鱼子酱" name="apple-mobile-web-app-title"/>
   <meta content="default" name="apple-mobile-web-app-status-bar-style"/>
@@ -32,13 +32,17 @@ VALUES (123, '张三');
   <meta content="https://phoenixlucky.github.io/img/og_image.webp" property="twitter:image:src"/>
   <link href="/manifest.json" rel="manifest"/>
   <link href="https://phoenixlucky.github.io/2025/09/08/%E6%8F%92%E5%85%A5%E4%B8%8E%E6%9B%B4%E6%96%B0%E7%9A%84%E6%B5%8B%E8%AF%95%E6%96%B9%E6%B3%95/" rel="canonical"/>
-  <link href="/img/favicon.svg?v=20261216-1" rel="icon"/>
+  <link href="/img/favicon.svg?v=20261216-3" rel="icon"/>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://phoenixlucky.github.io/2025/09/08/%E6%8F%92%E5%85%A5%E4%B8%8E%E6%9B%B4%E6%96%B0%E7%9A%84%E6%B5%8B%E8%AF%95%E6%96%B9%E6%B3%95/"}, "headline": "插入与更新的测试方法", "image": ["https://phoenixlucky.github.io/img/og_image.webp"], "datePublished": "2025-09-08T15:23:51.351124137Z", "dateModified": "2025-09-08T15:24:31.186506657Z", "author": {"@type": "Person", "name": "Ethan Wilkins"}, "publisher": {"@type": "Organization", "name": "鱼子酱", "logo": {"@type": "ImageObject", "url": "https://phoenixlucky.github.io/img/logo.svg"}}, "description": "插入与更新的测试方法 1. 插入（INSERT）相关测试 （1）INSERT IGNORE INSERT IGNORE INTO hd_user_reviews_1tn (id, incharge)\nVALUES (123, '张三');\n 如果 id=123 已存在（违反主键/唯一索引），这一行会"}</script>
 <link rel="preload" as="image" href="/img/night.webp" type="image/webp" fetchpriority="high">
-<link rel="stylesheet" href="/css/subpage.css?v=20261216-1">
-<script src="/js/subpage.js?v=20261216-1" defer></script>
+<link rel="stylesheet" href="/css/subpage.css?v=20261216-3">
+<script src="/js/subpage.js?v=20261216-3" defer></script>
+<script>try{if(localStorage.getItem('night.theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
+<link rel="stylesheet" href="/css/reading.css?v=20261216-3">
+<script defer src="/js/reading-catalog.js?v=20261216-3"></script>
+<script defer src="/js/reading.js?v=20261216-3"></script>
 </head>
-<body class="page page--post" data-search-index="/search-index.json?v=20261216-1">
+<body class="page page--post" data-search-index="/search-index.json?v=20261216-3">
 <a class="skip-link" href="#main">跳到正文</a>
 <div class="reading-progress" aria-hidden="true"><span></span></div>
 <header class="masthead masthead--post">
@@ -58,7 +62,14 @@ VALUES (123, '张三');
 <main id="main" class="wrap page-main">
  <div class="post-layout">
   <article class="post">
-   <div class="post__paper"><details class="toc-mobile">
+   <div class="post__paper"><div class="reader-tools" hidden>
+ <div role="group" aria-label="正文字号">
+  <button data-size="small" aria-label="小号字">小</button>
+  <button data-size="normal" aria-label="默认字号">中</button>
+  <button data-size="large" aria-label="大号字">大</button>
+ </div>
+ <button class="copy-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7L12 5M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7L12 19"/></svg><span aria-live="polite">复制链接</span></button>
+</div><details class="toc-mobile">
  <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><span class="toc-mobile__label">目录</span><span class="toc-mobile__current">共 10 节</span><svg class="toc-mobile__chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></summary>
  <nav aria-label="文章目录（小屏）"><ol class="toc"><li class="depth-1"><a href="#1-插入-insert-相关测试" data-toc-target="1-插入-insert-相关测试">1. 插入（INSERT）相关测试</a></li><li class="depth-2"><a href="#1-insert-ignore" data-toc-target="1-insert-ignore">（1）INSERT IGNORE</a></li><li class="depth-2"><a href="#2-insert-on-duplicate-key-update" data-toc-target="2-insert-on-duplicate-key-update">（2）INSERT ... ON DUPLICATE KEY UPDATE</a></li><li class="depth-2"><a href="#3-测试数据有效性" data-toc-target="3-测试数据有效性">（3）测试数据有效性</a></li><li class="depth-1"><a href="#2-更新-update-相关测试" data-toc-target="2-更新-update-相关测试">2. 更新（UPDATE）相关测试</a></li><li class="depth-2"><a href="#1-update-ignore" data-toc-target="1-update-ignore">（1）UPDATE IGNORE</a></li><li class="depth-2"><a href="#2-更新前-select-预检查" data-toc-target="2-更新前-select-预检查">（2）更新前 SELECT 预检查</a></li><li class="depth-2"><a href="#3-更新测试用例-分批或事务" data-toc-target="3-更新测试用例-分批或事务">（3）更新测试用例：分批或事务</a></li><li class="depth-1"><a href="#3-插入-更新混合测试-常用套路" data-toc-target="3-插入-更新混合测试-常用套路">3. 插入 + 更新混合测试（常用套路）</a></li><li class="depth-0"><a href="#最终总结-插入-更新测试流程" data-toc-target="最终总结-插入-更新测试流程">✅ 最终总结（插入/更新测试流程）</a></li></ol></nav>
 </details>
@@ -120,6 +131,19 @@ VALUES (123, '张三');
 </footer>
 </div>
    <nav class="post-nav" aria-label="相邻文章"><a class="post-nav__item is-prev" href="/2025/09/11/%E6%97%B6%E9%97%B4%E6%8A%95%E5%85%A5%E5%86%B3%E7%AD%96%E6%A1%86%E6%9E%B6/" rel="prev"><span class="post-nav__label is-prev"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>上一篇</span><span class="post-nav__title">时间投入决策框架</span><span class="post-nav__date">2025-09-11</span></a><a class="post-nav__item is-next" href="/2025/09/08/%E9%BB%84%E9%87%91%E5%9C%A8%E9%A9%AC%E5%85%8B%E6%80%9D%E6%80%9D%E6%83%B3%E4%B8%AD%E7%9A%84%E2%80%9C%E4%B8%89%E9%98%B6%E6%AE%B5%E6%BC%94%E5%8F%98%E5%9B%BE%E2%80%9D/" rel="next"><span class="post-nav__label">下一篇<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span><span class="post-nav__title">黄金在马克思思想中的“三阶段演变图”</span><span class="post-nav__date">2025-09-08</span></a></nav>
+   <nav class="related" aria-label="相关阅读"><h2>相关阅读</h2><a href="/2025/08/29/SQL%20%E5%B0%8F%E6%8A%84%E8%A1%A8%EF%BC%88%E5%B8%A6%E4%B8%AD%E6%96%87%E8%AF%B4%E6%98%8E%20%2B%20%E7%A4%BA%E4%BE%8B%EF%BC%89/">
+ <span class="thumb tint-teal" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0"/></svg></span>
+ <span><strong>SQL 小抄表（带中文说明 + 示例）</strong><small>数据分析 · 4 分钟</small></span>
+ <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+</a><a href="/2025/10/17/%E8%87%AA%E5%8A%A8%E5%A4%87%E4%BB%BD%E6%95%B0%E6%8D%AE%E5%BA%93%E4%B8%89%E7%A7%8D%E5%B8%B8%E8%A7%81%E6%96%B9%E6%A1%88/">
+ <span class="thumb tint-teal" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0"/></svg></span>
+ <span><strong>自动备份数据库三种常见方案</strong><small>SQL · 2 分钟</small></span>
+ <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+</a><a href="/2025/09/05/SQL%20%E6%95%99%E5%AD%A6%E6%96%87%E6%A1%A3%EF%BC%9A%E6%AD%A3%E5%B8%B8%E5%86%99%E6%B3%95%20vs%20%E5%8F%98%E9%87%8F%E5%86%99%E6%B3%95/">
+ <span class="thumb tint-teal" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0"/></svg></span>
+ <span><strong>SQL 教学文档：正常写法 vs 变量写法 </strong><small>SQL · 3 分钟</small></span>
+ <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+</a></nav>
   </article>
   <aside class="post-rail" aria-label="文章目录">
  <div class="toc-card">

@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#131942">
   <meta content="linux的shell 命令和bash 特性 1. /bin/sh 定义：系统默认的 shell，一般是 dash（Ubuntu）或 bash 的兼容模式。 特点： 启动快，占用资源少。 只支持 最基本的 shell 命令，很多 bash 特性（如 source、[[ ]] 测试、数组等）不支持。" name="description"/>
   <meta content="鱼子酱" name="application-name"/>
-  <meta content="/img/favicon.svg?v=20261216-1" name="msapplication-TileImage"/>
+  <meta content="/img/favicon.svg?v=20261216-3" name="msapplication-TileImage"/>
   <meta content="yes" name="apple-mobile-web-app-capable"/>
   <meta content="鱼子酱" name="apple-mobile-web-app-title"/>
   <meta content="default" name="apple-mobile-web-app-status-bar-style"/>
@@ -27,13 +27,17 @@
   <meta content="https://phoenixlucky.github.io/img/og_image.webp" property="twitter:image:src"/>
   <link href="/manifest.json" rel="manifest"/>
   <link href="https://phoenixlucky.github.io/2025/09/17/linux%E7%9A%84shell%20%E5%91%BD%E4%BB%A4%E5%92%8Cbash%20%E7%89%B9%E6%80%A7/" rel="canonical"/>
-  <link href="/img/favicon.svg?v=20261216-1" rel="icon"/>
+  <link href="/img/favicon.svg?v=20261216-3" rel="icon"/>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://phoenixlucky.github.io/2025/09/17/linux%E7%9A%84shell%20%E5%91%BD%E4%BB%A4%E5%92%8Cbash%20%E7%89%B9%E6%80%A7/"}, "headline": "linux的shell 命令和bash 特性", "image": ["https://phoenixlucky.github.io/img/og_image.webp"], "datePublished": "2025-09-17T05:50:11.581831969Z", "dateModified": "2025-09-17T05:50:11.090759084Z", "author": {"@type": "Person", "name": "Ethan Wilkins"}, "publisher": {"@type": "Organization", "name": "鱼子酱", "logo": {"@type": "ImageObject", "url": "https://phoenixlucky.github.io/img/logo.svg"}}, "description": "linux的shell 命令和bash 特性 1. /bin/sh 定义：系统默认的 shell，一般是 dash（Ubuntu）或 bash 的兼容模式。 特点： 启动快，占用资源少。 只支持 最基本的 shell 命令，很多 bash 特性（如 source、[[ ]] 测试、数组等）不支持。"}</script>
 <link rel="preload" as="image" href="/img/night.webp" type="image/webp" fetchpriority="high">
-<link rel="stylesheet" href="/css/subpage.css?v=20261216-1">
-<script src="/js/subpage.js?v=20261216-1" defer></script>
+<link rel="stylesheet" href="/css/subpage.css?v=20261216-3">
+<script src="/js/subpage.js?v=20261216-3" defer></script>
+<script>try{if(localStorage.getItem('night.theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
+<link rel="stylesheet" href="/css/reading.css?v=20261216-3">
+<script defer src="/js/reading-catalog.js?v=20261216-3"></script>
+<script defer src="/js/reading.js?v=20261216-3"></script>
 </head>
-<body class="page page--post" data-search-index="/search-index.json?v=20261216-1">
+<body class="page page--post" data-search-index="/search-index.json?v=20261216-3">
 <a class="skip-link" href="#main">跳到正文</a>
 <div class="reading-progress" aria-hidden="true"><span></span></div>
 <header class="masthead masthead--post">
@@ -53,7 +57,14 @@
 <main id="main" class="wrap page-main">
  <div class="post-layout">
   <article class="post">
-   <div class="post__paper"><details class="toc-mobile">
+   <div class="post__paper"><div class="reader-tools" hidden>
+ <div role="group" aria-label="正文字号">
+  <button data-size="small" aria-label="小号字">小</button>
+  <button data-size="normal" aria-label="默认字号">中</button>
+  <button data-size="large" aria-label="大号字">大</button>
+ </div>
+ <button class="copy-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7L12 5M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7L12 19"/></svg><span aria-live="polite">复制链接</span></button>
+</div><details class="toc-mobile">
  <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><span class="toc-mobile__label">目录</span><span class="toc-mobile__current">共 3 节</span><svg class="toc-mobile__chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></summary>
  <nav aria-label="文章目录（小屏）"><ol class="toc"><li class="depth-0"><a href="#1-bin-sh" data-toc-target="1-bin-sh">1. /bin/sh</a></li><li class="depth-0"><a href="#2-bash-i-c" data-toc-target="2-bash-i-c">2. bash -i -c</a></li><li class="depth-0"><a href="#3-区别总结表" data-toc-target="3-区别总结表">3. 区别总结表</a></li></ol></nav>
 </details>
@@ -136,6 +147,19 @@
 </footer>
 </div>
    <nav class="post-nav" aria-label="相邻文章"><a class="post-nav__item is-prev" href="/2025/09/18/%E5%8F%A4%E6%96%87%E5%B0%8F%E8%BE%91%EF%BC%9A%E7%9B%9B%E5%90%8D%E4%B8%8E%E8%99%9A%E5%90%8D%E4%B9%8B%E6%88%92/" rel="prev"><span class="post-nav__label is-prev"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>上一篇</span><span class="post-nav__title">古文小辑：盛名与虚名之戒</span><span class="post-nav__date">2025-09-18</span></a><a class="post-nav__item is-next" href="/2025/09/17/%E8%87%AA%E6%88%91%E4%BB%B7%E5%80%BC%E6%84%9F%E7%9A%84%E5%BB%BA%E7%AB%8B/" rel="next"><span class="post-nav__label">下一篇<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span><span class="post-nav__title">自我价值感的建立</span><span class="post-nav__date">2025-09-17</span></a></nav>
+   <nav class="related" aria-label="相关阅读"><h2>相关阅读</h2><a href="/2025/09/25/linux%E8%B6%85%E7%BA%A7%E5%91%BD%E4%BB%A4%20%E6%B8%85%E7%90%86/">
+ <span class="thumb tint-teal" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM7 9l3 3-3 3m6 0h4"/></svg></span>
+ <span><strong>linux超级命令 清理</strong><small>Linux · 1 分钟</small></span>
+ <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+</a><a href="/2025/11/21/AI%E6%8F%90%E7%A4%BA%E8%AF%8D%E6%94%B6%E9%9B%86/">
+ <span class="thumb tint-purple" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h14q2 0 2 2v10q0 2-2 2h-9l-6 4v-4q-2 0-2-2V7q0-3 3-3ZM7 9h10M7 13h6"/></svg></span>
+ <span><strong>AI提示词收集</strong><small>指令 · 1 分钟</small></span>
+ <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+</a><a href="/2025/09/25/Cherry%20Studio%20API%20%E8%B0%83%E7%94%A8%E6%8C%87%E5%8D%97%EF%BC%88%E6%9C%AC%E5%9C%B0%E9%83%A8%E7%BD%B2%E7%89%88%EF%BC%89/">
+ <span class="thumb tint-purple" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 3v5m6-5v5M4 8h12v3a6 6 0 0 1-12 0zM10 17v1q0 3 3 3h4q4 0 4-4v-3"/></svg></span>
+ <span><strong>Cherry Studio API 调用指南（本地部署版）</strong><small>指令 · 4 分钟</small></span>
+ <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+</a></nav>
   </article>
   <aside class="post-rail" aria-label="文章目录">
  <div class="toc-card">

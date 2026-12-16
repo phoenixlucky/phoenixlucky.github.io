@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#131942">
   <meta content="DeepSeek 的 DSA 机制 一、什么是 DSA（DeepSeek Sparse Attention）机制 通俗版 DSA 是 DeepSeek 在其模型 V3.2-Exp 中引入的一种稀疏注意力机制。它目的在于减少处理长文本时的计算量和内存消耗，同时尽量保持原模型的性能。也就是说，不再对所有" name="description"/>
   <meta content="鱼子酱" name="application-name"/>
-  <meta content="/img/favicon.svg?v=20261216-1" name="msapplication-TileImage"/>
+  <meta content="/img/favicon.svg?v=20261216-3" name="msapplication-TileImage"/>
   <meta content="yes" name="apple-mobile-web-app-capable"/>
   <meta content="鱼子酱" name="apple-mobile-web-app-title"/>
   <meta content="default" name="apple-mobile-web-app-status-bar-style"/>
@@ -27,13 +27,17 @@
   <meta content="https://phoenixlucky.github.io/img/og_image.webp" property="twitter:image:src"/>
   <link href="/manifest.json" rel="manifest"/>
   <link href="https://phoenixlucky.github.io/2025/09/30/DeepSeek%20%E7%9A%84%20DSA%20%E6%9C%BA%E5%88%B6/" rel="canonical"/>
-  <link href="/img/favicon.svg?v=20261216-1" rel="icon"/>
+  <link href="/img/favicon.svg?v=20261216-3" rel="icon"/>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://phoenixlucky.github.io/2025/09/30/DeepSeek%20%E7%9A%84%20DSA%20%E6%9C%BA%E5%88%B6/"}, "headline": "DeepSeek 的 DSA 机制", "image": ["https://phoenixlucky.github.io/img/og_image.webp"], "datePublished": "2025-09-30T04:00:08.139086815Z", "dateModified": "2025-09-30T04:00:07.904148149Z", "author": {"@type": "Person", "name": "Ethan Wilkins"}, "publisher": {"@type": "Organization", "name": "鱼子酱", "logo": {"@type": "ImageObject", "url": "https://phoenixlucky.github.io/img/logo.svg"}}, "description": "DeepSeek 的 DSA 机制 一、什么是 DSA（DeepSeek Sparse Attention）机制 通俗版 DSA 是 DeepSeek 在其模型 V3.2-Exp 中引入的一种稀疏注意力机制。它目的在于减少处理长文本时的计算量和内存消耗，同时尽量保持原模型的性能。也就是说，不再对所有"}</script>
 <link rel="preload" as="image" href="/img/night.webp" type="image/webp" fetchpriority="high">
-<link rel="stylesheet" href="/css/subpage.css?v=20261216-1">
-<script src="/js/subpage.js?v=20261216-1" defer></script>
+<link rel="stylesheet" href="/css/subpage.css?v=20261216-3">
+<script src="/js/subpage.js?v=20261216-3" defer></script>
+<script>try{if(localStorage.getItem('night.theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
+<link rel="stylesheet" href="/css/reading.css?v=20261216-3">
+<script defer src="/js/reading-catalog.js?v=20261216-3"></script>
+<script defer src="/js/reading.js?v=20261216-3"></script>
 </head>
-<body class="page page--post" data-search-index="/search-index.json?v=20261216-1">
+<body class="page page--post" data-search-index="/search-index.json?v=20261216-3">
 <a class="skip-link" href="#main">跳到正文</a>
 <div class="reading-progress" aria-hidden="true"><span></span></div>
 <header class="masthead masthead--post">
@@ -53,7 +57,14 @@
 <main id="main" class="wrap page-main">
  <div class="post-layout">
   <article class="post">
-   <div class="post__paper"><details class="toc-mobile">
+   <div class="post__paper"><div class="reader-tools" hidden>
+ <div role="group" aria-label="正文字号">
+  <button data-size="small" aria-label="小号字">小</button>
+  <button data-size="normal" aria-label="默认字号">中</button>
+  <button data-size="large" aria-label="大号字">大</button>
+ </div>
+ <button class="copy-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7L12 5M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7L12 19"/></svg><span aria-live="polite">复制链接</span></button>
+</div><details class="toc-mobile">
  <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><span class="toc-mobile__label">目录</span><span class="toc-mobile__current">共 5 节</span><svg class="toc-mobile__chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></summary>
  <nav aria-label="文章目录（小屏）"><ol class="toc"><li class="depth-0"><a href="#一-什么是-dsa-deepseek-sparse-attention-机制" data-toc-target="一-什么是-dsa-deepseek-sparse-attention-机制">一、什么是 DSA（DeepSeek Sparse Attention）机制</a></li><li class="depth-0"><a href="#二-关键特性与公开的实现细节" data-toc-target="二-关键特性与公开的实现细节">二、关键特性与公开的实现细节</a></li><li class="depth-0"><a href="#三-我的评价与疑点" data-toc-target="三-我的评价与疑点">三、我的评价与疑点</a></li><li class="depth-1"><a href="#优势" data-toc-target="优势">优势</a></li><li class="depth-1"><a href="#风险或疑点" data-toc-target="风险或疑点">风险或疑点</a></li></ol></nav>
 </details>
@@ -126,6 +137,19 @@ DSA 是 DeepSeek 在其模型 V3.2-Exp 中引入的一种稀疏注意力机制�
 </footer>
 </div>
    <nav class="post-nav" aria-label="相邻文章"><a class="post-nav__item is-prev" href="/2025/10/09/%E8%B5%84%E6%9C%AC%E5%AE%B6%E5%92%8C%E6%8A%95%E8%B5%84%E5%AE%B6/" rel="prev"><span class="post-nav__label is-prev"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>上一篇</span><span class="post-nav__title">资本家和投资家</span><span class="post-nav__date">2025-10-09</span></a><a class="post-nav__item is-next" href="/2025/09/30/%E9%80%9A%E7%94%A8%20AI%20Agent%EF%BC%88%E6%99%BA%E8%83%BD%E4%BD%93%EF%BC%89%20%E7%9A%84%E5%AE%8C%E6%95%B4%E6%A1%86%E6%9E%B6/" rel="next"><span class="post-nav__label">下一篇<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span><span class="post-nav__title">通用 AI Agent（智能体） 的完整框架</span><span class="post-nav__date">2025-09-30</span></a></nav>
+   <nav class="related" aria-label="相关阅读"><h2>相关阅读</h2><a href="/2025/09/25/Cherry%20Studio%20API%20%E8%B0%83%E7%94%A8%E6%8C%87%E5%8D%97%EF%BC%88%E6%9C%AC%E5%9C%B0%E9%83%A8%E7%BD%B2%E7%89%88%EF%BC%89/">
+ <span class="thumb tint-purple" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 3v5m6-5v5M4 8h12v3a6 6 0 0 1-12 0zM10 17v1q0 3 3 3h4q4 0 4-4v-3"/></svg></span>
+ <span><strong>Cherry Studio API 调用指南（本地部署版）</strong><small>AI · 4 分钟</small></span>
+ <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+</a><a href="/2025/09/12/AI%20CLI%20%E5%B7%A5%E5%85%B7%E6%A6%82%E5%BF%B5%E4%BB%8B%E7%BB%8D/">
+ <span class="thumb tint-purple" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM7 9l3 3-3 3m6 0h4"/></svg></span>
+ <span><strong>AI CLI 工具概念介绍</strong><small>AI · 4 分钟</small></span>
+ <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+</a><a href="/2025/08/28/AI%20%E7%9A%84%E5%BA%95%E5%B1%82%E7%AE%97%E6%B3%95%E6%A8%A1%E5%9E%8B%E6%9E%B6%E6%9E%84/">
+ <span class="thumb tint-purple" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3"/></svg></span>
+ <span><strong>AI 的底层算法模型架构</strong><small>AI · 2 分钟</small></span>
+ <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+</a></nav>
   </article>
   <aside class="post-rail" aria-label="文章目录">
  <div class="toc-card">
