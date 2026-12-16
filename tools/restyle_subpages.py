@@ -24,7 +24,7 @@ from bs4 import BeautifulSoup, NavigableString, Tag
 
 ROOT = Path(__file__).resolve().parent.parent
 BASELINE = "678a706"
-ASSET_VERSION = "20261215-14"
+ASSET_VERSION = "20261216-1"
 POST_RE = re.compile(r"^2025/\d{2}/\d{2}/.+/index\.html$")
 RECOVERED_FILE = "tools/recovered_articles.json"
 SITE_ORIGIN = "https://phoenixlucky.github.io"
@@ -103,6 +103,31 @@ ICONS: dict[str, str] = {
     "code": '<path d="M7 7 2 12l5 5M17 7l5 5-5 5M14 4l-4 16"/>',
     "chart": '<path d="M4 3v17h17M8 16v-4m5 4V6m5 10V9"/>',
     "palette": '<path d="M12 3a9 9 0 1 0 0 18h1.4a2.4 2.4 0 0 0 0-4.8h-.9a2 2 0 0 1 0-4h3.8A5.7 5.7 0 0 0 12 3Z"/><circle cx="7.6" cy="11.2" r=".95" fill="currentColor" stroke="none"/><circle cx="10" cy="7.6" r=".95" fill="currentColor" stroke="none"/><circle cx="14.2" cy="7.2" r=".95" fill="currentColor" stroke="none"/>',
+    "browser": '<path d="M3 4h18v16H3zM3 9h18M7 6.5h.1M11 13l1 5 4-3z"/>',
+    "terminal": '<path d="M3 4h18v16H3zM7 9l3 3-3 3m6 0h4"/>',
+    "database": '<path d="M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0"/>',
+    "focus": '<path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5M8 12a4 4 0 1 0 8 0 4 4 0 1 0-8 0"/>',
+    "tree": '<path d="M9 3h6v5H9zM12 8v5m-7 3v-3h14v3M2 16h6v5H2zm14 0h6v5h-6z"/>',
+    "chat": '<path d="M5 4h14q2 0 2 2v10q0 2-2 2h-9l-6 4v-4q-2 0-2-2V7q0-3 3-3ZM7 9h10M7 13h6"/>',
+    "chip": '<path d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3"/>',
+    "bot": '<path d="M5 7h14q2 0 2 2v9q0 2-2 2H5q-2 0-2-2V9q0-2 2-2ZM12 7V3m-2 0h4M8 11v2m8-2v2m-6 3h4"/>',
+    "plug": '<path d="M7 3v5m6-5v5M4 8h12v3a6 6 0 0 1-12 0zM10 17v1q0 3 3 3h4q4 0 4-4v-3"/>',
+    "trend": '<path d="M3 18l6-7 4 4 8-10M14 5h7v7"/>',
+    "bank": '<path d="M2 9l10-6 10 6zM6 12v6m6-6v6m6-6v6M3 21h18"/>',
+    "coins": '<path d="M3 8a7 3 0 1 0 14 0 7 3 0 1 0-14 0v5q0 3 7 3M17 8v2M12 16a5 5 0 1 0 10 0 5 5 0 1 0-10 0"/>',
+    "cart": '<path d="M2 4h3l3 12h11l3-9H6M9 20h.2m8.8 0h.2"/>',
+    "users": '<path d="M5 8a4 4 0 1 0 8 0 4 4 0 1 0-8 0M2 20q0-6 7-6t7 6M17 5q6 3 0 6m1 4q4 1 4 5"/>',
+    "target": '<path d="M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M8 12a4 4 0 1 0 8 0 4 4 0 1 0-8 0M12 12l9-9"/>',
+    "filter": '<path d="M2 4h20l-8 10v5l-4 2v-7z"/>',
+    "curve": '<path d="M3 3v17h18M6 16c6 0 5-11 14-11"/>',
+    "sliders": '<path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z"/>',
+    "check": '<path d="M3 6l2 2 4-5m3 3h9M3 16l2 2 4-5m3 3h9M12 11h6m-6 10h6"/>',
+    "scroll": '<path d="M6 3h13q3 0 3 5h-5M6 3q-3 0-3 3v12q0 3 3 3h12q3 0 3-5H9q0 5-3 5M17 16V6q0-3 2-3M7 8h6m-6 4h4"/>',
+    "bulb": '<path d="M9 17c0-4-4-4-4-8a7 7 0 1 1 14 0c0 4-4 4-4 8zM10 21h4"/>',
+    "compass": '<path d="M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M16 8l-2 6-6 2 2-6z"/>',
+    "image": '<path d="M3 4h18v16H3zM3 17l5-5 4 4 5-6 4 5M8 8h.2"/>',
+    "sigma": '<path d="M19 7V4H5l8 8-8 8h14v-3"/>',
+    "exchange": '<path d="M3 8h18l-5-5M21 16H3l5 5"/>',
     "moon": '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/>',
     "refresh": '<path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/>',
     "external": '<path d="M5 19 19 5M6 5h13v13"/>',
@@ -443,14 +468,14 @@ def prepare_content(content: Tag, soup: BeautifulSoup, dedup_title: str) -> tupl
 
 
 RECOVERED_CATEGORY_STYLE = {
-    "AI与新技术": ("purple", "layers"),
+    "AI与新技术": ("purple", "chip"),
     "编程基础": ("teal", "code"),
     "思考与写作": ("purple", "pen"),
-    "金融与经济": ("blue", "chart"),
-    "Web开发": ("teal", "code"),
+    "金融与经济": ("blue", "bank"),
+    "Web开发": ("teal", "browser"),
     "数据分析与可视化": ("blue", "chart"),
-    "电商与推广": ("orange", "grid"),
-    "古文与洞见": ("pink", "book"),
+    "电商与推广": ("orange", "cart"),
+    "古文与洞见": ("pink", "scroll"),
     "学习与资料": ("orange", "book"),
     "设计与美学": ("pink", "palette"),
 }
@@ -637,7 +662,7 @@ def merge_recovered_site(site: dict) -> None:
             "toc": toc,
             "summary": summary,
             "tint": tint,
-            "cover_svg": icon(glyph),
+            "cover_svg": icon(item.get("icon", glyph)),
             "home_title": title,
             "order": recovered_order,
             "recovered": True,

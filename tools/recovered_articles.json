@@ -3,6 +3,7 @@
   "articles": [
     {
       "title": "DrissionPage4.1入门",
+      "icon": "browser",
       "slug": "drissionpage4.1入门",
       "date": "2025-08-05",
       "updated": "2025-08-05",
@@ -23,6 +24,7 @@
     },
     {
       "title": "python字典传参",
+      "icon": "code",
       "slug": "字典传参",
       "date": "2025-08-06",
       "updated": "2025-09-03",
@@ -43,6 +45,7 @@
     },
     {
       "title": "帆软弹窗功能",
+      "icon": "browser",
       "slug": "帆软弹窗功能",
       "date": "2025-08-08",
       "updated": "2025-08-08",
@@ -65,6 +68,7 @@
     },
     {
       "title": "避免 AI 错误固化的提问技巧",
+      "icon": "chat",
       "slug": "避免-ai-错误固化的提问技巧",
       "date": "2025-08-08",
       "updated": "2025-08-08",
@@ -86,6 +90,7 @@
     },
     {
       "title": "数据预处理",
+      "icon": "filter",
       "slug": "数据预处理",
       "date": "2025-08-09",
       "updated": "2025-08-09",
@@ -106,6 +111,7 @@
     },
     {
       "title": "快速提升电商网站的流量和获客",
+      "icon": "cart",
       "slug": "快速提升电商网站的流量和获客",
       "date": "2025-08-09",
       "updated": "2025-08-09",
@@ -127,6 +133,7 @@
     },
     {
       "title": "系统性提升知乎账号粉丝数量",
+      "icon": "users",
       "slug": "系统性提升知乎账号粉丝数量",
       "date": "2025-08-09",
       "updated": "2025-08-09",
@@ -148,6 +155,7 @@
     },
     {
       "title": "经济与管理垂直领域书籍",
+      "icon": "book",
       "slug": "经济与管理垂直领域书籍",
       "date": "2025-08-10",
       "updated": "2025-08-10",
@@ -169,6 +177,7 @@
     },
     {
       "title": "数据分析师的“兵法课”：从尉缭子看跨领域整合的三大方法",
+      "icon": "compass",
       "slug": "数据分析师的“兵法课”：从尉缭子看跨领域整合的三大方法",
       "date": "2025-08-15",
       "updated": "2025-08-24",
@@ -191,6 +200,7 @@
     },
     {
       "title": "交易中的自我觉察：六步辨别纠错与死扛",
+      "icon": "target",
       "slug": "交易中的自我觉察：六步辨别纠错与死扛",
       "date": "2025-08-20",
       "updated": "2025-08-24",
@@ -213,6 +223,7 @@
     },
     {
       "title": "Target Plus 广告投放注意事项表",
+      "icon": "check",
       "slug": "target-plus-guang-gao-tou-fang-zhu-yi-shi-xiang-biao",
       "date": "2025-08-20",
       "updated": "2025-08-20",
@@ -235,6 +246,7 @@
     },
     {
       "title": "Target Plus广告推广操作指南",
+      "icon": "target",
       "slug": "target-plusguang-gao-tui-guang-cao-zuo-zhi-nan",
       "date": "2025-08-20",
       "updated": "2025-08-20",
@@ -258,6 +270,7 @@
     },
     {
       "title": "什么是MCP（Model Context Protocol）",
+      "icon": "plug",
       "slug": "什么是mcp（model-context-protocol）",
       "date": "2025-08-22",
       "updated": "2025-08-27",
@@ -279,6 +292,7 @@
     },
     {
       "title": "基金卖出规则清单",
+      "icon": "check",
       "slug": "基金卖出规则清单",
       "date": "2025-08-25",
       "updated": "2025-08-25",
@@ -300,6 +314,7 @@
     },
     {
       "title": "商品的“价值”和“交换”的关系",
+      "icon": "exchange",
       "slug": "商品的“价值”和“交换”的关系",
       "date": "2025-08-25",
       "updated": "2025-08-27",
@@ -322,6 +337,7 @@
     },
     {
       "title": "价值是社会关系的体现",
+      "icon": "users",
       "slug": "价值是社会关系的体现",
       "date": "2025-08-25",
       "updated": "2025-08-25",
@@ -344,6 +360,7 @@
     },
     {
       "title": "经济学书籍入门",
+      "icon": "book",
       "slug": "经济学书籍入门",
       "date": "2025-08-25",
       "updated": "2025-08-27",
@@ -365,6 +382,7 @@
     },
     {
       "title": "暴利行业",
+      "icon": "coins",
       "slug": "暴利行业",
       "date": "2025-08-26",
       "updated": "2025-08-26",
@@ -387,6 +405,7 @@
     },
     {
       "title": "回归拟合方法列表",
+      "icon": "curve",
       "slug": "回归拟合方法列表",
       "date": "2025-08-27",
       "updated": "2025-08-27",
@@ -409,6 +428,7 @@
     },
     {
       "title": "数理统计和数据分析核心数学家",
+      "icon": "sigma",
       "slug": "数理统计和数据分析核心数学家",
       "date": "2025-08-27",
       "updated": "2025-08-27",
@@ -431,6 +451,7 @@
     },
     {
       "title": "提升逻辑思考能力",
+      "icon": "bulb",
       "slug": "提升逻辑思考能力",
       "date": "2025-08-28",
       "updated": "2025-08-28",
@@ -453,6 +474,7 @@
     },
     {
       "title": "CSS 速查表 (Cheat Sheet)",
+      "icon": "palette",
       "slug": "css-速查表-(cheat-sheet)",
       "date": "2025-08-28",
       "updated": "2025-08-28",
@@ -475,6 +497,7 @@
     },
     {
       "title": "AI 的底层算法模型架构",
+      "icon": "chip",
       "slug": "ai-的底层算法模型架构",
       "date": "2025-08-28",
       "updated": "2025-08-28",
@@ -496,6 +519,7 @@
     },
     {
       "title": "SQL 小抄表（带中文说明 + 示例）",
+      "icon": "database",
       "slug": "sql-小抄表（带中文说明-+-示例）",
       "date": "2025-08-29",
       "updated": "2025-08-29",
@@ -519,6 +543,7 @@
     },
     {
       "title": "nanobanana提示词整理",
+      "icon": "image",
       "slug": "nanobananati-shi-ci-zheng-li",
       "date": "2025-08-31",
       "updated": "2025-10-11",
@@ -540,6 +565,7 @@
     },
     {
       "title": "XPath 高级用法与常见问题",
+      "icon": "tree",
       "slug": "xpath-高级用法与常见问题",
       "date": "2025-09-01",
       "updated": "2025-09-03",
@@ -562,6 +588,7 @@
     },
     {
       "title": "一个人的核心能力是什么",
+      "icon": "compass",
       "slug": "一个人的核心能力是什么",
       "date": "2025-09-02",
       "updated": "2025-09-07",
@@ -583,6 +610,7 @@
     },
     {
       "title": "在市场情绪和定价中寻找机会",
+      "icon": "trend",
       "slug": "在市场情绪和定价中寻找机会",
       "date": "2025-09-03",
       "updated": "2025-09-04",
@@ -606,6 +634,7 @@
     },
     {
       "title": "归一化（Normalization） 数据标准化缩放常见方法",
+      "icon": "sliders",
       "slug": "归一化（normalization）-数据标准化缩放常见方法",
       "date": "2025-09-04",
       "updated": "2025-09-04",
@@ -629,6 +658,7 @@
     },
     {
       "title": "SQL 教学文档：正常写法 vs 变量写法 ",
+      "icon": "database",
       "slug": "sql-教学文档：正常写法-vs-变量写法 ",
       "date": "2025-09-05",
       "updated": "2025-09-06",
@@ -652,6 +682,7 @@
     },
     {
       "title": "萨姆大数法则（Law of Large Numbers, LLN）",
+      "icon": "sigma",
       "slug": "萨姆大数法则（law-of-large-numbers,-lln）",
       "date": "2025-09-06",
       "updated": "2025-09-11",
@@ -675,6 +706,7 @@
     },
     {
       "title": "自我控制的认知偏差",
+      "icon": "focus",
       "slug": "自我控制的认知偏差",
       "date": "2025-09-07",
       "updated": "2025-09-11",
@@ -697,6 +729,7 @@
     },
     {
       "title": "黄金在马克思思想中的“三阶段演变图”",
+      "icon": "coins",
       "slug": "黄金在马克思思想中的“三阶段演变图”",
       "date": "2025-09-08",
       "updated": "2025-09-08",
@@ -719,6 +752,7 @@
     },
     {
       "title": "插入与更新的测试方法",
+      "icon": "check",
       "slug": "插入与更新的测试方法",
       "date": "2025-09-08",
       "updated": "2025-09-08",
@@ -741,6 +775,7 @@
     },
     {
       "title": "时间投入决策框架",
+      "icon": "clock",
       "slug": "时间投入决策框架",
       "date": "2025-09-11",
       "updated": "2025-09-11",
@@ -763,6 +798,7 @@
     },
     {
       "title": "《乔布斯传》的「极简主义」",
+      "icon": "pen",
       "slug": "qiao-bu-si-chuan-de-ji-jian-zhu-yi",
       "date": "2025-09-11",
       "updated": "2025-09-11",
@@ -784,6 +820,7 @@
     },
     {
       "title": "有些坑，终究要自己踩",
+      "icon": "compass",
       "slug": "you-xie-keng-zhong-jiu-yao-zi-ji-cai",
       "date": "2025-09-12",
       "updated": "2025-09-12",
@@ -806,6 +843,7 @@
     },
     {
       "title": "AI CLI 工具概念介绍",
+      "icon": "terminal",
       "slug": "ai-cli-gong-ju-gai-nian-jie-shao",
       "date": "2025-09-12",
       "updated": "2025-09-12",
@@ -828,6 +866,7 @@
     },
     {
       "title": "自我价值感的建立",
+      "icon": "bulb",
       "slug": "zi-wo-jie-zhi-gan-de-jian-li",
       "date": "2025-09-17",
       "updated": "2025-09-17",
@@ -850,6 +889,7 @@
     },
     {
       "title": "linux的shell 命令和bash 特性",
+      "icon": "terminal",
       "slug": "linuxde-shell-ming-ling-he-bash-te-xing",
       "date": "2025-09-17",
       "updated": "2025-09-17",
@@ -871,6 +911,7 @@
     },
     {
       "title": "古文小辑：盛名与虚名之戒",
+      "icon": "scroll",
       "slug": "gu-wen-xiao-ji-sheng-ming-yu-xu-ming-zhi-jie",
       "date": "2025-09-18",
       "updated": "2025-09-18",
@@ -893,6 +934,7 @@
     },
     {
       "title": "为什么说人类思考是拆解+循环，但又不仅仅是？",
+      "icon": "refresh",
       "slug": "wei-shi-me-shuo-ren-lei-si-kao-shi-chai-jie-xun-huan-dan-you-bu-jin-jin-shi",
       "date": "2025-09-18",
       "updated": "2025-09-18",
@@ -914,6 +956,7 @@
     },
     {
       "title": "《尉缭子》四条交易法则",
+      "icon": "trend",
       "slug": "wei-liao-zi-si-tiao-jiao-yi-fa-ze",
       "date": "2025-09-25",
       "updated": "2025-09-25",
@@ -938,6 +981,7 @@
     },
     {
       "title": "linux超级命令 清理",
+      "icon": "terminal",
       "slug": "linuxchao-ji-ming-ling-qing-li",
       "date": "2025-09-25",
       "updated": "2025-09-25",
@@ -959,6 +1003,7 @@
     },
     {
       "title": "Cherry Studio API 调用指南（本地部署版）",
+      "icon": "plug",
       "slug": "cherry-studio-api-diao-yong-zhi-nan-ben-di-bu-shu-ban",
       "date": "2025-09-25",
       "updated": "2025-09-25",
@@ -982,6 +1027,7 @@
     },
     {
       "title": "古文小辑：概念与名词",
+      "icon": "scroll",
       "slug": "gu-wen-xiao-ji-gai-nian-yu-ming-ci",
       "date": "2025-09-28",
       "updated": "2025-09-28",
@@ -1004,6 +1050,7 @@
     },
     {
       "title": "通用 AI Agent（智能体） 的完整框架",
+      "icon": "bot",
       "slug": "tong-yong-ai-agent-zhi-neng-ti-de-wan-zheng-kuang-jia",
       "date": "2025-09-30",
       "updated": "2025-09-30",
@@ -1026,6 +1073,7 @@
     },
     {
       "title": "DeepSeek 的 DSA 机制",
+      "icon": "chip",
       "slug": "deepseek-de-dsa-ji-zhi",
       "date": "2025-09-30",
       "updated": "2025-09-30",
@@ -1047,6 +1095,7 @@
     },
     {
       "title": "资本家和投资家",
+      "icon": "bank",
       "slug": "zi-ben-jia-he-tou-zi-jia",
       "date": "2025-10-09",
       "updated": "2025-10-09",
@@ -1070,6 +1119,7 @@
     },
     {
       "title": "如何成为一名优秀的投资家",
+      "icon": "trend",
       "slug": "ru-he-cheng-wei-yi-ming-you-xiu-de-tou-zi-jia",
       "date": "2025-10-09",
       "updated": "2025-10-09",
@@ -1093,6 +1143,7 @@
     },
     {
       "title": "自动备份数据库三种常见方案",
+      "icon": "database",
       "slug": "zi-dong-bei-fen-shu-ju-ku-san-zhong-chang-jian-fang-an",
       "date": "2025-10-17",
       "updated": "2025-10-17",
@@ -1115,6 +1166,7 @@
     },
     {
       "title": "AI提示词收集",
+      "icon": "chat",
       "slug": "aiti-shi-ci-shou-ji",
       "date": "2025-11-21",
       "updated": "2025-11-21",
@@ -1137,6 +1189,7 @@
     },
     {
       "title": "网页元素定位技巧",
+      "icon": "focus",
       "slug": "wang-ye-yuan-su-ding-wei-ji-qiao",
       "date": "2025-12-19",
       "updated": "2025-12-19",
