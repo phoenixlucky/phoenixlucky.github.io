@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Go 团队新规：AI 可以帮忙，但作者要能解释每一行 - 鱼子酱</title>
+<meta name="theme-color" content="#131942">
+  <meta content="Go 团队披露，近三个月项目变更数同比翻倍以上，新贡献者成功率降至三成，并明确作者须自审、能解释每一行。本文梳理规则、原因、争议与可执行做法。" name="description"/>
+  <meta content="鱼子酱" name="application-name"/>
+  <meta content="/img/favicon.svg?v=20261216-3" name="msapplication-TileImage"/>
+  <meta content="yes" name="apple-mobile-web-app-capable"/>
+  <meta content="鱼子酱" name="apple-mobile-web-app-title"/>
+  <meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+  <meta content="blog" property="og:type"/>
+  <meta content="Go 团队新规：AI 可以帮忙，但作者要能解释每一行" property="og:title"/>
+  <meta content="https://phoenixlucky.github.io/2026/12/16/Go%20%E5%9B%A2%E9%98%9F%E6%96%B0%E8%A7%84%EF%BC%9AAI%20%E5%8F%AF%E4%BB%A5%E5%B8%AE%E5%BF%99%EF%BC%8C%E4%BD%86%E4%BD%9C%E8%80%85%E8%A6%81%E8%83%BD%E8%A7%A3%E9%87%8A%E6%AF%8F%E4%B8%80%E8%A1%8C/" property="og:url"/>
+  <meta content="鱼子酱" property="og:site_name"/>
+  <meta content="Go 团队披露，近三个月项目变更数同比翻倍以上，新贡献者成功率降至三成，并明确作者须自审、能解释每一行。本文梳理规则、原因、争议与可执行做法。" property="og:description"/>
+  <meta content="zh_CN" property="og:locale"/>
+  <meta content="https://phoenixlucky.github.io/img/og_image.webp" property="og:image"/>
+  <meta content="2026-12-16T22:30:37+08:00" property="article:published_time"/>
+  <meta content="2026-12-16T22:30:37+08:00" property="article:modified_time"/>
+  <meta content="Ethan Wilkins" property="article:author"/>
+  <meta content="AI" property="article:tag"/>
+  <meta content="思考" property="article:tag"/>
+  <meta content="Go" property="article:tag"/>
+  <meta content="summary" name="twitter:card"/>
+  <meta content="https://phoenixlucky.github.io/img/og_image.webp" property="twitter:image:src"/>
+  <link href="/manifest.json" rel="manifest"/>
+  <link href="https://phoenixlucky.github.io/2026/12/16/Go%20%E5%9B%A2%E9%98%9F%E6%96%B0%E8%A7%84%EF%BC%9AAI%20%E5%8F%AF%E4%BB%A5%E5%B8%AE%E5%BF%99%EF%BC%8C%E4%BD%86%E4%BD%9C%E8%80%85%E8%A6%81%E8%83%BD%E8%A7%A3%E9%87%8A%E6%AF%8F%E4%B8%80%E8%A1%8C/" rel="canonical"/>
+  <link href="/img/favicon.svg?v=20261216-3" rel="icon"/>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://phoenixlucky.github.io/2026/12/16/Go%20%E5%9B%A2%E9%98%9F%E6%96%B0%E8%A7%84%EF%BC%9AAI%20%E5%8F%AF%E4%BB%A5%E5%B8%AE%E5%BF%99%EF%BC%8C%E4%BD%86%E4%BD%9C%E8%80%85%E8%A6%81%E8%83%BD%E8%A7%A3%E9%87%8A%E6%AF%8F%E4%B8%80%E8%A1%8C/"}, "headline": "Go 团队新规：AI 可以帮忙，但作者要能解释每一行", "image": ["https://phoenixlucky.github.io/img/og_image.webp"], "datePublished": "2026-12-16T22:30:37+08:00", "dateModified": "2026-12-16T22:30:37+08:00", "author": {"@type": "Person", "name": "Ethan Wilkins"}, "publisher": {"@type": "Organization", "name": "鱼子酱", "logo": {"@type": "ImageObject", "url": "https://phoenixlucky.github.io/img/logo.svg"}}, "description": "Go 团队披露，近三个月项目变更数同比翻倍以上，新贡献者成功率降至三成，并明确作者须自审、能解释每一行。本文梳理规则、原因、争议与可执行做法。"}</script>
+<link rel="preload" as="image" href="/img/night.webp" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="/css/subpage.css?v=20261216-3">
+<script src="/js/subpage.js?v=20261216-3" defer></script>
+<script>try{if(localStorage.getItem('night.theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
+<link rel="stylesheet" href="/css/reading.css?v=20261216-3">
+<script defer src="/js/reading-catalog.js?v=20261216-3"></script>
+<script defer src="/js/reading.js?v=20261216-3"></script>
+</head>
+<body class="page page--post" data-search-index="/search-index.json?v=20261216-3">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="reading-progress" aria-hidden="true"><span></span></div>
+<header class="masthead masthead--post">
+ <div class="wrap bar">
+  <a class="brand" href="/"><svg aria-hidden="true" style="stroke:none" viewbox="0 0 32 32"><path d="M3 6h4v2h3v3h12V8h3V6h4v9h2v10h-3v3H4v-3H1V15h2Z" fill="#fff"></path><path d="M3 6h4v2h3v3h5v4H3Z" fill="#ffac69"></path><path d="M29 6h-4v2h-3v3h-4v4h11Z" fill="#77749c"></path><path d="M8 17h3v4H8zm13 0h3v4h-3zm-7 4h4v2h-4z" fill="#292644"></path><path d="M4 22h5v2H4zm19 0h5v2h-5z" fill="#ff98ad"></path></svg>鱼子酱</a>
+  <nav id="nav" class="nav" aria-label="主导航"><a href="/">首页</a><a href="/archives/">归档</a><a href="/categories/">分类</a><a href="/tags/">标签</a><a href="/about/">关于</a></nav>
+  <button class="search" type="button" aria-label="搜索文章" aria-haspopup="dialog" aria-controls="search-dialog" data-search-open><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd>/</kbd></button>
+  <button class="menu" type="button" aria-label="导航菜单" aria-controls="nav" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+ </div>
+ <div class="wrap hero">
+  <nav class="crumbs" aria-label="面包屑"><ol><li><a href="/">首页</a></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></li><li><a href="/categories/">分类</a></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></li><li><a href="/categories/AI%E4%B8%8E%E6%96%B0%E6%8A%80%E6%9C%AF/">AI与新技术</a></li></ol></nav>
+  <h1 class="hero__title">Go 团队新规：AI 可以帮忙，但作者要能解释每一行</h1>
+  <p class="hero__lead">当 AI 把写代码的成本压低，审查和判断反而更稀缺。Go 团队的新贡献期望，把责任重新放回人身上；这篇文章拆解它解决什么、没解决什么。</p>
+  <ul class="hero__meta" aria-label="页面信息"><li><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><span><time datetime="2026-12-16">2026-12-16</time></span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>9 分钟读完</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg><span>约 2528 字</span></li></ul>
+ </div>
+</header>
+<main id="main" class="wrap page-main">
+ <div class="post-layout">
+  <article class="post">
+   <div class="post__paper"><div class="reader-tools" hidden>
+ <div role="group" aria-label="正文字号">
+  <button data-size="small" aria-label="小号字">小</button>
+  <button data-size="normal" aria-label="默认字号">中</button>
+  <button data-size="large" aria-label="大号字">大</button>
+ </div>
+ <button class="copy-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7L12 5M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7L12 19"/></svg><span aria-live="polite">复制链接</span></button>
+</div><details class="toc-mobile">
+ <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><span class="toc-mobile__label">目录</span><span class="toc-mobile__current">共 7 节</span><svg class="toc-mobile__chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></summary>
+ <nav aria-label="文章目录（小屏）"><ol class="toc"><li class="depth-0"><a href="#一-这不是一项-ai-代码质量对照-但压力是真的" data-toc-target="一-这不是一项-ai-代码质量对照-但压力是真的">一、这不是一项 AI 代码质量对照，但压力是真的</a></li><li class="depth-0"><a href="#二-生成成本降了-验证成本没有" data-toc-target="二-生成成本降了-验证成本没有">二、生成成本降了，验证成本没有</a></li><li class="depth-0"><a href="#三-六条要求-落点是-有人负责" data-toc-target="三-六条要求-落点是-有人负责">三、六条要求，落点是“有人负责”</a></li><li class="depth-0"><a href="#四-不是-go-一家-开源治理正从-准不准用-转向-谁负责" data-toc-target="四-不是-go-一家-开源治理正从-准不准用-转向-谁负责">四、不是 Go 一家：开源治理正从“准不准用”转向“谁负责”</a></li><li class="depth-0"><a href="#五-规则还没有回答的三个问题" data-toc-target="五-规则还没有回答的三个问题">五、规则还没有回答的三个问题</a></li><li class="depth-0"><a href="#六-给贡献者与维护者的行动清单" data-toc-target="六-给贡献者与维护者的行动清单">六、给贡献者与维护者的行动清单</a></li><li class="depth-0"><a href="#参考来源" data-toc-target="参考来源">参考来源</a></li></ol></nav>
+</details>
+<div class="prose"><p>12 月 14 日，Go 团队在官方博客发布<a href="https://go.dev/blog/llm-era">《Go Contributions in the LLM Era》</a>，给“AI 时代怎样给 Go 提交代码”写下了第一版公开回答。它没有宣布禁止大模型，而是要求贡献者先自审、理解自己的改动，并能解释改动的每一行；AI 工具不能列为共同作者。</p>
+<p>文章很快在 Hacker News 引起讨论：截至 12 月 16 日 22 时 21 分（北京时间），它在首页排第 26 位，页面显示 472 分、169 条评论。热度来自一个具体冲突：当生成一份看起来像样的补丁越来越便宜，开源维护者怎样避免把时间花在没有人为结果负责的审查上？</p>
+<h2 id="一-这不是一项-ai-代码质量对照-但压力是真的">一、这不是一项 AI 代码质量对照，但压力是真的</h2>
+<p>Go 团队给了三组数字：过去三个月，提交到项目的 CL（Change List，可理解为 Go 的 Pull Request）总量，较去年同期增长一倍以上，而且增速仍在加快；“非正式”贡献增长两倍，但成功落地的比例跌到仅三成。官方脚注把“非正式”定义为从 GitHub 提交的 PR，或来自此前六个月没有成功落地记录的贡献者。</p>
+<p>这三组数字很有冲击力，也要读准。它们描述的是 Go 项目的贡献流量，不是一项区分“AI 写”与“人写”的对照实验；原文没有把数据拆成 AI 与非 AI 两组，更不能把三成的落地率直接当作 AI 代码的通过率。“非正式贡献”既包括经 GitHub 提交的 PR，也包括此前半年没有成功落地记录的贡献者的提交，是一个混合口径，可能与经验、提交渠道和内容都有关。但方向仍然清楚：入口变宽了，能通过筛选的比例没有跟着变高，而每一条被拒绝的补丁都要占用阅读、分诊和回复的时间。</p>
+<p>官方文章没有把责任推给某一个模型。它承认，具备推理能力和成熟代理框架的 LLM 已经可以协助分析、调试和生成相当水平的代码；问题在于，开源项目正承受贡献者数量与维护者容量之间越来越不平衡的压力。</p>
+<h2 id="二-生成成本降了-验证成本没有">二、生成成本降了，验证成本没有</h2>
+<p>过去，写出一个能运行的补丁，往往比审查它更费劲。实现与审查因此大致能自行调节节奏，缺陷报告多数也来自真实运行中遇到的问题。现在，一段看似合理的代码、一段流畅的 issue 描述或一份完整的复现步骤，可以在很短时间内由模型产出。提交成本降低了，审查者仍要逐行读变化、确认假设、理解影响范围、运行测试，还要判断这段设计是否会破坏项目的长期结构。</p>
+<p>这就是成本转移：AI 帮提交者省下的时间，可能变成维护者的额外工作。如果提交者没有先读一遍，维护者就同时在替作者做质检、补背景和猜意图。Go 团队把这种不对等称为对开源合作默契的破坏：作者没有花时间审阅并愿意为自己的提交担保，却要求别人投入稀缺的注意力，这不专业。</p>
+<p>需要强调，原文并没有说“AI 写的代码一定差”。它区分了不同软件的容错空间：对于可以靠黑盒测试验收的原型、游戏或网页，偶尔有 bug 也许可以接受；但操作系统、编译器、数据库、基础库，以及安全、银行、医疗、工业控制等场景，错误可能波及很广，简洁、可读、可维护和人的判断都不能省。对 Go 这样的基础设施项目，人类审查是工程要求，不只是情绪。</p>
+<h2 id="三-六条要求-落点是-有人负责">三、六条要求，落点是“有人负责”</h2>
+<p>Go 团队提出的具体期望可以概括为六条：提交代码、提交信息、文档、缺陷报告前先自己审阅；代码和文档要符合 Go 项目的规范；作者要能解释改动的每一行，或详细讨论被评论的问题；AI 工具不得列为共同作者，因为只有人类能承担问责并<a href="https://go.dev/doc/contribute#cla">签署 CLA</a>；缺陷报告和修复要说明为什么重要、影响多大；CL 描述顶部要有一段简洁摘要，最好手写。</p>
+<p>最后一条被作者当作“保险丝”：如果一个人连自己改动的一段连贯说明都写不出来，很可能还没有真正理解它。文中还给了缓冲空间——粗糙的改动不是不能发，但应明确标成“WIP”或“未审核的 LLM 草稿”，或者把提交改成求助问题。维护者可以不经审查直接关闭不符合期望的贡献，反复违反者可能被封禁；同时，Go 团队也在评估给项目加 <code>AGENTS.md</code>、让新贡献者提交合规自证等做法。</p>
+<p>从公开文字看，这套规则的着力点不是识别 AI 文本，而是把责任放在提交者身上。AI 可以写初稿、找测试、查资料，甚至帮忙解释；但点下提交按钮的人，要能在评审对话里为自己的改动作答。</p>
+<h2 id="四-不是-go-一家-开源治理正从-准不准用-转向-谁负责">四、不是 Go 一家：开源治理正从“准不准用”转向“谁负责”</h2>
+<p>Go 的文章点名了 Flutter、LLVM 和 Bytecode Alliance 的类似政策。我另外打开了 <a href="https://llvm.org/docs/AIToolPolicy.html">LLVM 的 AI 工具使用政策</a>：它要求人类始终在环，贡献者必须阅读、审查全部 AI 生成内容并对结果负全责；AI 使用要在合适位置披露；PR 描述必须由人写；还禁止用 AI 自动完成标成“good first issue”的新人练习，并把让维护者替提交者读未经检查输出的行为称为“抽取性贡献”。</p>
+<p>对比可见，各项目的尺度不同：Go 更强调自审、理解和问责，LLVM 还把披露、社区沟通和新人培养写得更细。共同点是，规则不再只问“能不能用 AI”，而是问“谁对结果负责、这项贡献值不值得占用审查时间”。Go 团队也坦承，这是他们目前对 LLM 挑战的回答，随着能力变化，很可能还需要再调整。</p>
+<h2 id="五-规则还没有回答的三个问题">五、规则还没有回答的三个问题</h2>
+<p>第一，怎样证明“我理解了”？如果作者把评审问题再交给模型，模型也能生成听起来合理的解释。维护者或许能从追问细节、要求复现问题、检查测试和讨论设计意图中观察理解程度，但没有低成本、完全可靠的判定器。第二，规则可能让资源更少的新人更吃亏。会用 AI 辅助学习本来是好事，如果因为无法证明独立掌握就被挡在门外，项目也可能失去下一代维护者。第三，这些数据还无法说明政策是否奏效：总 CL 数、非正式贡献的落地率、审查等待时间、新人留存和缺陷率，需要配合才能看出变化。</p>
+<p>因此，把新规理解成“AI 禁令”或“开源已经向 AI 投降”都太快。更准确的说法是：项目正在把审查稀缺性写进流程，把“能生成”与“能承担责任”分开。它未必是最终答案，但它指出了一个不能被忽视的区别——模型能扩大产出，不能自动替人接受工程和职业上的后果。</p>
+<h2 id="六-给贡献者与维护者的行动清单">六、给贡献者与维护者的行动清单</h2>
+<p>以下是基于公开原文的延伸建议，不是 Go 官方清单。对准备提交贡献的人：</p>
+<ul>
+<li>先找现有 issue，确认问题真实存在、仍未被修复，并说清楚影响范围；不要用一整段 AI 生成的方案代替问题本身。</li>
+<li>把改动做小；提交前逐块走一遍 diff，确认每一行的作用、失败时的行为和测试覆盖什么。解释不了的部分，先删掉、拆开或弄懂。</li>
+<li>自己跑测试，再在 CL 顶部用几句话手写：为什么改、怎么验证、还有什么风险。使用了 AI 辅助就如实说明，不把 AI 列为作者。</li>
+<li>不确定时，把工作标成 WIP、未审核草稿或求助问题；不要把评审者当作替你完成“第一次阅读”的人。</li>
+</ul>
+<p>对维护者：把预期写在贡献入口和 <code>AGENTS.md</code> 里；先把“有真实影响、值得看”的问题筛选出来，再分配审查时间；将新人求助与待评审代码分开；用小型、可对话的任务观察理解，而不是迷信 AI 检测分数；同时记录审查等待时间和新人留存，定期回看规则是否真正把有价值的人挡在门外。</p>
+<p>AI 把“写出一段代码”的边际成本压得很低，但把判断、署名和长期维护的责任一起变得显眼。Go 的这版规则是否有效，不取决于它能否识别 AI，而取决于它能否让“我理解并愿意负责”重新成为参与开源的基本门槛。</p>
+<blockquote><p>编辑说明：本文由本站自动化编辑流程根据公开资料整理，事实、来源方说法与本站分析已作区分；数据来自 Go 团队原文，未作独立统计复核；文中建议为本站延伸分析，不构成投资、法律或医疗建议。</p></blockquote>
+<h2 id="参考来源">参考来源</h2>
+<ul>
+<li><a href="https://go.dev/blog/llm-era">The Go Team, “Go Contributions in the LLM Era”, go.dev, 2026-12-14</a></li>
+<li><a href="https://go.dev/doc/contribute">The Go Team, “Contribution Guide”, go.dev（持续更新的文档）</a></li>
+<li><a href="https://llvm.org/docs/AIToolPolicy.html">LLVM Project, “LLVM AI Tool Use Policy”, llvm.org（页面标注 2026-12-16 更新）</a></li>
+<li><a href="https://news.ycombinator.com/item?id=50905666">Hacker News, “Go Contributions in the LLM Era” discussion, 2026-12-15</a></li>
+</ul></div>
+<footer class="post__footer">
+ <div class="post__taxonomy"><span class="post__taxonomy-label"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.6 13.4 12 22 2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg>标签</span><a class="tag-chip" href="/tags/AI/"><span aria-hidden="true">#</span>AI</a><a class="tag-chip" href="/tags/%E6%80%9D%E8%80%83/"><span aria-hidden="true">#</span>思考</a><a class="tag-chip" href="/tags/Go/"><span aria-hidden="true">#</span>Go</a></div>
+ <div class="post__fineprint"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>作者 Ethan Wilkins</span><span><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>最后更新 <time datetime="2026-12-16">2026-12-16</time></span></div>
+</footer>
+</div>
+   <nav class="post-nav" aria-label="相邻文章"><a class="post-nav__item is-next is-single" href="/2025/12/19/%E7%BD%91%E9%A1%B5%E5%85%83%E7%B4%A0%E5%AE%9A%E4%BD%8D%E6%8A%80%E5%B7%A7/" rel="next"><span class="post-nav__label">下一篇<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span><span class="post-nav__title">网页元素定位技巧</span><span class="post-nav__date">2025-12-19</span></a></nav>
+   <nav class="related" aria-label="相关阅读"><h2>相关阅读</h2><a href="/2025/11/21/AI%E6%8F%90%E7%A4%BA%E8%AF%8D%E6%94%B6%E9%9B%86/">
+ <span class="thumb tint-purple" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h14q2 0 2 2v10q0 2-2 2h-9l-6 4v-4q-2 0-2-2V7q0-3 3-3ZM7 9h10M7 13h6"/></svg></span>
+ <span><strong>AI提示词收集：批评与自我批评，让初稿更好</strong><small>AI · 5 分钟</small></span>
+ <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+</a><a href="/2025/09/30/DeepSeek%20%E7%9A%84%20DSA%20%E6%9C%BA%E5%88%B6/">
+ <span class="thumb tint-purple" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3"/></svg></span>
+ <span><strong>DeepSeek 的 DSA 机制</strong><small>AI · 4 分钟</small></span>
+ <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+</a><a href="/2025/09/30/%E9%80%9A%E7%94%A8%20AI%20Agent%EF%BC%88%E6%99%BA%E8%83%BD%E4%BD%93%EF%BC%89%20%E7%9A%84%E5%AE%8C%E6%95%B4%E6%A1%86%E6%9E%B6/">
+ <span class="thumb tint-purple" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 7h14q2 0 2 2v9q0 2-2 2H5q-2 0-2-2V9q0-2 2-2ZM12 7V3m-2 0h4M8 11v2m8-2v2m-6 3h4"/></svg></span>
+ <span><strong>通用 AI Agent（智能体） 的完整框架</strong><small>AI · 4 分钟</small></span>
+ <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+</a></nav>
+  </article>
+  <aside class="post-rail" aria-label="文章目录">
+ <div class="toc-card">
+  <div class="toc-card__head"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><span>目录</span><span class="toc-card__count">7 节</span></div>
+  <nav aria-label="文章目录"><ol class="toc"><li class="depth-0"><a href="#一-这不是一项-ai-代码质量对照-但压力是真的" data-toc-target="一-这不是一项-ai-代码质量对照-但压力是真的">一、这不是一项 AI 代码质量对照，但压力是真的</a></li><li class="depth-0"><a href="#二-生成成本降了-验证成本没有" data-toc-target="二-生成成本降了-验证成本没有">二、生成成本降了，验证成本没有</a></li><li class="depth-0"><a href="#三-六条要求-落点是-有人负责" data-toc-target="三-六条要求-落点是-有人负责">三、六条要求，落点是“有人负责”</a></li><li class="depth-0"><a href="#四-不是-go-一家-开源治理正从-准不准用-转向-谁负责" data-toc-target="四-不是-go-一家-开源治理正从-准不准用-转向-谁负责">四、不是 Go 一家：开源治理正从“准不准用”转向“谁负责”</a></li><li class="depth-0"><a href="#五-规则还没有回答的三个问题" data-toc-target="五-规则还没有回答的三个问题">五、规则还没有回答的三个问题</a></li><li class="depth-0"><a href="#六-给贡献者与维护者的行动清单" data-toc-target="六-给贡献者与维护者的行动清单">六、给贡献者与维护者的行动清单</a></li><li class="depth-0"><a href="#参考来源" data-toc-target="参考来源">参考来源</a></li></ol></nav>
+ </div>
+</aside>
+ </div>
+</main>
+<footer class="site-footer"><div class="wrap">© 2026 鱼子酱 · Ethan Wilkins</div></footer>
+<dialog id="search-dialog" class="search-dialog" aria-label="搜索文章">
+ <form class="search-form" role="search" novalidate><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" name="q" placeholder="搜索文章或页面" aria-label="搜索文章或页面" autocomplete="off" spellcheck="false" autofocus><button class="search-close" type="button" aria-label="关闭搜索">×</button></form>
+ <div id="search-results" class="search-results" role="region" aria-label="搜索结果"><div class="search-state"><p>启用 JavaScript 后即可搜索。</p></div></div>
+ <div class="search-foot" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div>
+</dialog>
+<button class="to-top" type="button" aria-label="返回顶部" title="返回顶部" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
+</body>
+</html>

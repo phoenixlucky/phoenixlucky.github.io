@@ -2,5 +2,18 @@
   "schema": 1,
   "timezone": "Asia/Shanghai",
   "note": "已通过本地校验并进入发布提交的定时文章；仅追加，不删除历史。线上核验结果以自动化会话和本地 .cache/daily-hot/ 日志为准。",
-  "articles": []
+  "articles": [
+    {
+      "date": "2026-12-16",
+      "title": "Go 团队新规：AI 可以帮忙，但作者要能解释每一行",
+      "url": "https://phoenixlucky.github.io/2026/12/16/Go%20%E5%9B%A2%E9%98%9F%E6%96%B0%E8%A7%84%EF%BC%9AAI%20%E5%8F%AF%E4%BB%A5%E5%B8%AE%E5%BF%99%EF%BC%8C%E4%BD%86%E4%BD%9C%E8%80%85%E8%A6%81%E8%83%BD%E8%A7%A3%E9%87%8A%E6%AF%8F%E4%B8%80%E8%A1%8C/",
+      "topic_key": "go-llm-contributions-human-accountability",
+      "sources": [
+        "https://go.dev/blog/llm-era",
+        "https://go.dev/doc/contribute",
+        "https://llvm.org/docs/AIToolPolicy.html",
+        "https://news.ycombinator.com/item?id=50905666"
+      ]
+    }
+  ]
 }
