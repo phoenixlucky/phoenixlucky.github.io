@@ -1645,9 +1645,22 @@ def build_search_index(site: dict) -> list[dict]:
 
 
 def render_home(site: dict) -> str:
-    """以 678a706 的首页为模板，把最新文章卡片换成合并后的全站文章。"""
+    """以 678a706 的首页为模板，把最新文章卡片换成合并后的全站文章。
+
+    首页「我的网站」侧栏由静态 index.html 直接维护（含外链增删），
+    重新生成时必须沿用现有 aside#sites，不能从旧基线把它回滚。
+    """
     template = git("show", f"{BASELINE}:index.html").decode("utf-8")
     soup = BeautifulSoup(template, "lxml")
+    existing_path = ROOT / "index.html"
+    if existing_path.exists():
+        existing = BeautifulSoup(existing_path.read_text(encoding="utf-8"), "lxml")
+        existing_sites = existing.select_one("aside#sites")
+        baseline_sites = soup.select_one("aside#sites")
+        if existing_sites is not None and baseline_sites is not None:
+            replacement = BeautifulSoup(str(existing_sites), "lxml").select_one("aside#sites")
+            if replacement is not None:
+                baseline_sites.replace_with(replacement)
     section = soup.select_one("main > section")
     assert section is not None
     soup.main["id"] = "main"
