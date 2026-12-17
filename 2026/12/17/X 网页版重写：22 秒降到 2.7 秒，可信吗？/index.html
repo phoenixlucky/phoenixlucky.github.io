@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X 网页版重写：22 秒降到 2.7 秒，可信吗？ - 鱼子酱</title>
+<meta name="theme-color" content="#131942">
+  <meta content="X 网页版把渲染搬到服务端并迁移接口，官方称慢网下首条帖子从 22 秒降到 2.7 秒。本文拆解四项变化、实验室数字的边界，并对照本站静态预渲染架构说明 SSR 并非唯一答案。" name="description"/>
+  <meta content="鱼子酱" name="application-name"/>
+  <meta content="/img/favicon.svg?v=20261216-3" name="msapplication-TileImage"/>
+  <meta content="yes" name="apple-mobile-web-app-capable"/>
+  <meta content="鱼子酱" name="apple-mobile-web-app-title"/>
+  <meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+  <meta content="blog" property="og:type"/>
+  <meta content="X 网页版重写：22 秒降到 2.7 秒，可信吗？" property="og:title"/>
+  <meta content="https://phoenixlucky.github.io/2026/12/17/X%20%E7%BD%91%E9%A1%B5%E7%89%88%E9%87%8D%E5%86%99%EF%BC%9A22%20%E7%A7%92%E9%99%8D%E5%88%B0%202.7%20%E7%A7%92%EF%BC%8C%E5%8F%AF%E4%BF%A1%E5%90%97%EF%BC%9F/" property="og:url"/>
+  <meta content="鱼子酱" property="og:site_name"/>
+  <meta content="X 网页版把渲染搬到服务端并迁移接口，官方称慢网下首条帖子从 22 秒降到 2.7 秒。本文拆解四项变化、实验室数字的边界，并对照本站静态预渲染架构说明 SSR 并非唯一答案。" property="og:description"/>
+  <meta content="zh_CN" property="og:locale"/>
+  <meta content="https://phoenixlucky.github.io/img/og_image.webp" property="og:image"/>
+  <meta content="2026-12-17T15:50:16+08:00" property="article:published_time"/>
+  <meta content="2026-12-17T15:50:16+08:00" property="article:modified_time"/>
+  <meta content="Ethan Wilkins" property="article:author"/>
+  <meta content="Web" property="article:tag"/>
+  <meta content="HTML" property="article:tag"/>
+  <meta content="SSR" property="article:tag"/>
+  <meta content="summary" name="twitter:card"/>
+  <meta content="https://phoenixlucky.github.io/img/og_image.webp" property="twitter:image:src"/>
+  <link href="/manifest.json" rel="manifest"/>
+  <link href="https://phoenixlucky.github.io/2026/12/17/X%20%E7%BD%91%E9%A1%B5%E7%89%88%E9%87%8D%E5%86%99%EF%BC%9A22%20%E7%A7%92%E9%99%8D%E5%88%B0%202.7%20%E7%A7%92%EF%BC%8C%E5%8F%AF%E4%BF%A1%E5%90%97%EF%BC%9F/" rel="canonical"/>
+  <link href="/img/favicon.svg?v=20261216-3" rel="icon"/>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://phoenixlucky.github.io/2026/12/17/X%20%E7%BD%91%E9%A1%B5%E7%89%88%E9%87%8D%E5%86%99%EF%BC%9A22%20%E7%A7%92%E9%99%8D%E5%88%B0%202.7%20%E7%A7%92%EF%BC%8C%E5%8F%AF%E4%BF%A1%E5%90%97%EF%BC%9F/"}, "headline": "X 网页版重写：22 秒降到 2.7 秒，可信吗？", "image": ["https://phoenixlucky.github.io/img/og_image.webp"], "datePublished": "2026-12-17T15:50:16+08:00", "dateModified": "2026-12-17T15:50:16+08:00", "author": {"@type": "Person", "name": "Ethan Wilkins"}, "publisher": {"@type": "Organization", "name": "鱼子酱", "logo": {"@type": "ImageObject", "url": "https://phoenixlucky.github.io/img/logo.svg"}}, "description": "X 网页版把渲染搬到服务端并迁移接口，官方称慢网下首条帖子从 22 秒降到 2.7 秒。本文拆解四项变化、实验室数字的边界，并对照本站静态预渲染架构说明 SSR 并非唯一答案。"}</script>
+<link rel="preload" as="image" href="/img/night.webp" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="/css/subpage.css?v=20261216-3">
+<script src="/js/subpage.js?v=20261216-3" defer></script>
+<script>try{if(localStorage.getItem('night.theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
+<link rel="stylesheet" href="/css/reading.css?v=20261216-3">
+<script defer src="/js/reading-catalog.js?v=20261216-3"></script>
+<script defer src="/js/reading.js?v=20261216-3"></script>
+</head>
+<body class="page page--post" data-search-index="/search-index.json?v=20261216-3">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="reading-progress" aria-hidden="true"><span></span></div>
+<header class="masthead masthead--post">
+ <div class="wrap bar">
+  <a class="brand" href="/"><svg aria-hidden="true" style="stroke:none" viewbox="0 0 32 32"><path d="M3 6h4v2h3v3h12V8h3V6h4v9h2v10h-3v3H4v-3H1V15h2Z" fill="#fff"></path><path d="M3 6h4v2h3v3h5v4H3Z" fill="#ffac69"></path><path d="M29 6h-4v2h-3v3h-4v4h11Z" fill="#77749c"></path><path d="M8 17h3v4H8zm13 0h3v4h-3zm-7 4h4v2h-4z" fill="#292644"></path><path d="M4 22h5v2H4zm19 0h5v2h-5z" fill="#ff98ad"></path></svg>鱼子酱</a>
+  <nav id="nav" class="nav" aria-label="主导航"><a href="/">首页</a><a href="/archives/">归档</a><a href="/categories/">分类</a><a href="/tags/">标签</a><a href="/about/">关于</a></nav>
+  <button class="search" type="button" aria-label="搜索文章" aria-haspopup="dialog" aria-controls="search-dialog" data-search-open><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd>/</kbd></button>
+  <button class="menu" type="button" aria-label="导航菜单" aria-controls="nav" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+ </div>
+ <div class="wrap hero">
+  <nav class="crumbs" aria-label="面包屑"><ol><li><a href="/">首页</a></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></li><li><a href="/categories/">分类</a></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></li><li><a href="/categories/Web%E5%BC%80%E5%8F%91/">Web开发</a></li></ol></nav>
+  <h1 class="hero__title">X 网页版重写：22 秒降到 2.7 秒，可信吗？</h1>
+  <p class="hero__lead">X 网页版把渲染搬到服务端并迁移接口，官方称慢网下首条帖子从 22 秒降到 2.7 秒。本文拆解四项变化、实验室数字的边界，并对照本站静态预渲染架构说明 SSR 并非唯一答案。</p>
+  <ul class="hero__meta" aria-label="页面信息"><li><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><span><time datetime="2026-12-17">2026-12-17</time></span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>9 分钟读完</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg><span>约 2642 字</span></li></ul>
+ </div>
+</header>
+<main id="main" class="wrap page-main">
+ <div class="post-layout">
+  <article class="post">
+   <div class="post__paper"><div class="reader-tools" hidden>
+ <div role="group" aria-label="正文字号">
+  <button data-size="small" aria-label="小号字">小</button>
+  <button data-size="normal" aria-label="默认字号">中</button>
+  <button data-size="large" aria-label="大号字">大</button>
+ </div>
+ <button class="copy-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7L12 5M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7L12 19"/></svg><span aria-live="polite">复制链接</span></button>
+</div><details class="toc-mobile">
+ <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><span class="toc-mobile__label">目录</span><span class="toc-mobile__current">共 6 节</span><svg class="toc-mobile__chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></summary>
+ <nav aria-label="文章目录（小屏）"><ol class="toc"><li class="depth-0"><a href="#一-四项变化-官方确认了什么" data-toc-target="一-四项变化-官方确认了什么">一、四项变化：官方确认了什么</a></li><li class="depth-0"><a href="#二-22-秒到-2-7-秒-这个数字怎么读" data-toc-target="二-22-秒到-2-7-秒-这个数字怎么读">二、22 秒到 2.7 秒，这个数字怎么读</a></li><li class="depth-0"><a href="#三-前端已死-是误读-成本只是挪了位置" data-toc-target="三-前端已死-是误读-成本只是挪了位置">三、「前端已死」是误读，成本只是挪了位置</a></li><li class="depth-0"><a href="#四-对照本站-为什么静态预渲染就够了" data-toc-target="四-对照本站-为什么静态预渲染就够了">四、对照本站：为什么静态预渲染就够了</a></li><li class="depth-0"><a href="#五-判断自己的项目要不要上-ssr" data-toc-target="五-判断自己的项目要不要上-ssr">五、判断自己的项目要不要上 SSR</a></li><li class="depth-0"><a href="#参考来源" data-toc-target="参考来源">参考来源</a></li></ol></nav>
+</details>
+<div class="prose"><p>2026 年 11 月 4 日，X 首席工程师 Yagiz Nizipli 在工程博客发表<a href="https://blog.x.com/en/engineering/rebuilding-the-global-town-square-from-scratch">《Rebuilding the global town square from scratch》</a>，介绍 x.com 网页版的重写。文中说，在慢速网络下打开个人主页，旧版要盯着 X 标志等 22 秒以上，新版 2.7 秒就能看到第一条帖子。消息传开后，有人感叹「前端已死」，也有人觉得实际用起来仍然难受。两种感受并不矛盾：先把四项变化拆开，分清哪些是官方确认、哪些是外部观察，再看这个数字究竟测了什么、没测什么。</p>
+<h2 id="一-四项变化-官方确认了什么">一、四项变化：官方确认了什么</h2>
+<p>旧版 x.com 内部叫 rweb，即 responsive web。X 的文章列出的旧栈包括 React Native for Web 风格的样式组件、Redux 与 Relay 并存、Flow 类型检查，以及现代与旧浏览器两套构建。服务端也分成三套：给普通浏览器用的 rweb、给搜索爬虫用的 rweb SSR，以及给公开页面和链接预览用的 Jetfuel SSR。普通访问拿到的是应用外壳，浏览器必须先下载并执行 JavaScript，再沿着 GraphQL 链请求用户、帖子等数据；官方给出的数字是，第一条帖子出现前，用户要先接收 3.0 到 3.6 MB 的压缩 JavaScript。</p>
+<p>新架构把三类访客合到一个服务里：普通用户拿到流式 HTML，内容随数据到达逐块输出；经过验证的爬虫拿到渲染完成的完整 HTML，但不加载水合脚本；链接预览机器人只拿标题、描述和卡片图片等头部元信息，跳过正文渲染。React 在服务端与浏览器两端渲染，核心是流式 SSR 加 Suspense。X 官方文章只把路由称为「我们自己的路由器」和文件路由树；Jane Manchun Wong 与后续开发者对线上页面的观察指向 TanStack Router 与 TanStack Start，组件库 XDS 基于 Base UI 和 Tailwind CSS。严格说，TanStack Router 和 Tailwind 属于第三方观察，不是 X 官方博客逐字确认的内容。</p>
+<p>接口变化也有实证。11 月 8 日，一个浏览器扩展项目记录了新版页面的网络请求：GraphQL 请求发往 <code>https://api.x.com/graphql/...</code>，REST 请求发往 <code>api.x.com/1.1/...</code>，都不再带旧的 <code>/i/api</code> 前缀，也不再位于与页面同源的 <code>x.com</code> 下。域名拆开后，静态资源、接口和页面可以分别路由与缓存；代价是旧脚本、扩展和抓包工具要跟着改。同一份报告还提到，新页面里的 <code>data-testid</code> 属性几乎清空，时间元素也换了结构，很多依赖旧 DOM 的外部工具直接失效。</p>
+<h2 id="二-22-秒到-2-7-秒-这个数字怎么读">二、22 秒到 2.7 秒，这个数字怎么读</h2>
+<p>先肯定一点：变化的方向是真的。旧版要等 JavaScript 才能发起数据请求，新版把首屏所需的数据放进第一次 HTML 响应，网络往返次数明显减少，这个结构性差异在慢网下会被成倍放大。问题在于，2.7 秒是一个被精心限定的实验数字，不是所有用户打开 x.com 的日常体感。</p>
+<p>官方测试条件是慢 4G、约 1.6 Mbps 带宽与 150 毫秒往返延迟，部分项目还叠加四倍 CPU 降速；每次启动全新的无头 Chromium，清空缓存并关闭 Service Worker，每个场景重复七次取中位数。它测的是「第一条帖子出现」的时间，不是页面可交互的时间，也不是点开通知、刷下一条的时间。官方图表同时显示，登录用户最常看的首页时间线在同样慢的条件下只是从约 24.6 秒降到 14.1 秒；个人主页和单条帖子的提升更大。也就是说，2.7 秒对应的是较容易命中的个人主页或帖子场景，首页仍是另一回事。</p>
+<p>还有几个容易被忽略的限定：新版当时已经接管全部未登录访问和搜索爬虫，登录用户则按国家逐个灰度迁移，不同地区、不同时间可能仍在旧版，或者处在两套客户端来回切换的阶段。X 官方还承认，流式 SSR 的代价是首字节时间变慢：旧版首字节不到 300 毫秒，新版个人主页和帖子约 430 到 560 毫秒，因为服务器要先取数据再吐 HTML。用户看到第一屏之后，点赞、回复、切换页面仍要等浏览器完成水合，旧 SPA 在已打开后的站内跳转上也有缓存优势。官方博客没有公布真实用户的核心网页指标变化，外界目前也没有独立复现 2.7 秒的测试。</p>
+<p>所以「官方数据很快」和「你用着真难受」完全可以同时成立：前者测的是实验室里特定场景下的首条内容时间，后者感受到的是登录首页、所在地区的灰度状态、扩展脚本、热点时段、交互响应等综合结果。把 2.7 秒当成 X 网页版已经全面丝滑的证据并不严谨；把它当成纯营销也不公平，因为它至少准确描述了渲染路径确实变了。</p>
+<h2 id="三-前端已死-是误读-成本只是挪了位置">三、「前端已死」是误读，成本只是挪了位置</h2>
+<p>X 的文章说，首个版本由五名工程师与 AI 编码代理合作、在不到六个月内完成，之后登录版迁移时已有二十多人参与提交。团队规模与周期是公司自述，也没有证据把速度提升归因于 AI；真正的提速来自架构调整，代理缩短的是实现时间。前端工作并没有消失：流式渲染的边界、水合时机、样式与交互、可访问性、监控与回归测试仍要人设计。X 自己列出的性能修复里，有好几个是纯前端问题：登录入口的启动文件从 754 个合并到 182 个，未登录入口从 582 个降到 10 个；以及为了不让脚本抢走样式表带宽而故意延后脚本加载。这些都不是把页面丢给服务端就能自动解决的。</p>
+<h2 id="四-对照本站-为什么静态预渲染就够了">四、对照本站：为什么静态预渲染就够了</h2>
+<p>再看 <a href="https://phoenixlucky.github.io/">phoenixlucky.github.io</a>。这个站点是直接提交生成产物的 GitHub Pages 静态站，没有 React、Vue 之类的运行时框架，也没有 SSR 服务器。首页由 <code>index.html</code>、<code>css/home.css</code> 与 <code>js/home.js</code> 组成；文章和其他子页面由生成器 <code>tools/restyle_subpages.py</code> 从内容数据一次性生成，共用 <code>css/subpage.css</code> 和 <code>js/subpage.js</code>。标题、正文、目录、面包屑、相关阅读都直接写进 HTML，浏览器拿到文档就有完整内容；JavaScript 只负责阅读足迹、字号、深浅主题、搜索、代码复制等渐进增强，localStorage 保存的偏好也不会阻塞首屏。搜索索引和 <code>content.json</code> 是按需加载的静态 JSON，图片统一为 WebP，没有外部字体或 CDN 依赖。</p>
+<p>这和 X 的做法其实是同一原理在不同位置的落点：都把首屏需要的内容提前放进 HTML。区别在于时机。X 的数据是实时、个性化、登录态的社交图谱，只能在请求到来时由服务器现取现拼，所以需要流式 SSR 和水合；本站的内容在构建时就已经确定，可以直接预渲染成文件，连请求时服务器渲染的开销都没有。本站的访客只有读者和搜索引擎爬虫，没有需要实时时间线的登录用户，也没有大量运行时 API 调用。结构由访客类型和内容时效决定，而不是由流行趋势决定。</p>
+<p>当然，静态站有明确边界：文章更新要重新生成并部署，实时评论、登录态个性化、复杂交互要么交给第三方，要么由客户端 JavaScript 承担；页面里的样式与阅读脚本体积也不算小。它的优势在于简单、可缓存、可审计，任何一次改动都能用生成器复现。X 的重写则提醒我们另一件事：SSR 不是免费的午餐，它把渲染成本从用户设备移到服务器，换来更快的首次内容；静态预渲染则把渲染成本移到了构建时。两条路都在回答同一个问题：用户最想看到的东西，能不能在第一次响应里就到达。</p>
+<h2 id="五-判断自己的项目要不要上-ssr">五、判断自己的项目要不要上 SSR</h2>
+<ul>
+<li>先数访客：普通读者、首次访问者、搜索引擎、链接预览机器人、登录老用户，各自最需要看到什么？</li>
+<li>再看内容：数据是否人人相同、能否在构建时确定？能静态化的内容优先静态化，不要为了 SSR 而 SSR。</li>
+<li>如果必须在请求时渲染，分别测首字节、首内容、可交互与站内跳转，并把实验室条件与真实用户数据分开报告。</li>
+<li>迁移时保留旧系统作对照，按人群或地区用开关灰度，确保任何一步可以退回；同时为接口域名、DOM 结构和扩展生态的破坏性变化留出适配期。</li>
+</ul>
+<p>X 的 22 秒到 2.7 秒，是一次真实的架构收益，也是一份有条件的实验报告。对它既不必冷嘲热讽，也不必照单全收。对大多数个人站点来说，像本站这样把内容在构建时写进 HTML，已经拿到了同样的第一性原则，剩下的只是把简单的事情长期维护好。</p>
+<p>编辑说明：本文根据公开资料与本站架构整理，事实、来源方说法与本站分析已作区分；性能数据来自来源方公开口径，未经本站独立复现。</p>
+<h2 id="参考来源">参考来源</h2>
+<ul>
+<li><a href="https://blog.x.com/en/engineering/rebuilding-the-global-town-square-from-scratch">Rebuilding the global town square from scratch</a> — X Engineering Blog，2026-11-04。</li>
+<li><a href="https://www.theverge.com/tech/1027113/x-says-its-updated-web-app-is-way-faster">X says its updated web app is way faster</a> — The Verge，2026-11-05。</li>
+<li><a href="https://github.com/xaitax/x-account-location-device/issues/85">BUG: New X web app (rolling out since Nov 5) breaks all DOM hooks, header capture and post relations</a> — GitHub issue #85，2026-11-08。</li>
+<li><a href="https://x.com/wongmjane/status/2073141434484666724">Jane Manchun Wong：X 网页版重写观察</a> — X，2026-07-03。</li>
+<li><a href="https://core.today/blog/x-rebuilding-global-town-square-from-scratch-2026">광장을 처음부터 다시 짓다 — X.com은 왜 서버 세 대를 한 대로 줄이고, 22초를 2.7초로 만들었나</a> — core.today，2026-11-17（对 X 原文的转述与图表整理）。</li>
+</ul>
+</div>
+<footer class="post__footer">
+ <div class="post__taxonomy"><span class="post__taxonomy-label"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.6 13.4 12 22 2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg>标签</span><a class="tag-chip" href="/tags/Web/"><span aria-hidden="true">#</span>Web</a><a class="tag-chip" href="/tags/HTML/"><span aria-hidden="true">#</span>HTML</a><a class="tag-chip" href="/tags/SSR/"><span aria-hidden="true">#</span>SSR</a></div>
+ <div class="post__fineprint"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>作者 Ethan Wilkins</span><span><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>最后更新 <time datetime="2026-12-17">2026-12-17</time></span></div>
+</footer>
+</div>
+   <nav class="post-nav" aria-label="相邻文章"><a class="post-nav__item is-next is-single" href="/2026/12/16/Go%20%E5%9B%A2%E9%98%9F%E6%96%B0%E8%A7%84%EF%BC%9AAI%20%E5%8F%AF%E4%BB%A5%E5%B8%AE%E5%BF%99%EF%BC%8C%E4%BD%86%E4%BD%9C%E8%80%85%E8%A6%81%E8%83%BD%E8%A7%A3%E9%87%8A%E6%AF%8F%E4%B8%80%E8%A1%8C/" rel="next"><span class="post-nav__label">下一篇<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span><span class="post-nav__title">Go 团队新规：AI 可以帮忙，但作者要能解释每一行</span><span class="post-nav__date">2026-12-16</span></a></nav>
+   <nav class="related" aria-label="相关阅读"><h2>相关阅读</h2><a href="/2025/12/19/%E7%BD%91%E9%A1%B5%E5%85%83%E7%B4%A0%E5%AE%9A%E4%BD%8D%E6%8A%80%E5%B7%A7/">
+ <span class="thumb tint-teal" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5M8 12a4 4 0 1 0 8 0 4 4 0 1 0-8 0"/></svg></span>
+ <span><strong>网页元素定位技巧</strong><small>HTML · 2 分钟</small></span>
+ <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+</a><a href="/2025/08/08/%E5%B8%86%E8%BD%AF%E5%BC%B9%E7%AA%97%E5%8A%9F%E8%83%BD/">
+ <span class="thumb tint-teal" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM3 9h18M7 6.5h.1M11 13l1 5 4-3z"/></svg></span>
+ <span><strong>帆软弹窗功能</strong><small>Web · 2 分钟</small></span>
+ <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+</a><a href="/2025/09/01/XPath%20%E9%AB%98%E7%BA%A7%E7%94%A8%E6%B3%95%E4%B8%8E%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98/">
+ <span class="thumb tint-teal" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 3h6v5H9zM12 8v5m-7 3v-3h14v3M2 16h6v5H2zm14 0h6v5h-6z"/></svg></span>
+ <span><strong>XPath 高级用法与常见问题</strong><small>HTML · 3 分钟</small></span>
+ <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+</a></nav>
+  </article>
+  <aside class="post-rail" aria-label="文章目录">
+ <div class="toc-card">
+  <div class="toc-card__head"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><span>目录</span><span class="toc-card__count">6 节</span></div>
+  <nav aria-label="文章目录"><ol class="toc"><li class="depth-0"><a href="#一-四项变化-官方确认了什么" data-toc-target="一-四项变化-官方确认了什么">一、四项变化：官方确认了什么</a></li><li class="depth-0"><a href="#二-22-秒到-2-7-秒-这个数字怎么读" data-toc-target="二-22-秒到-2-7-秒-这个数字怎么读">二、22 秒到 2.7 秒，这个数字怎么读</a></li><li class="depth-0"><a href="#三-前端已死-是误读-成本只是挪了位置" data-toc-target="三-前端已死-是误读-成本只是挪了位置">三、「前端已死」是误读，成本只是挪了位置</a></li><li class="depth-0"><a href="#四-对照本站-为什么静态预渲染就够了" data-toc-target="四-对照本站-为什么静态预渲染就够了">四、对照本站：为什么静态预渲染就够了</a></li><li class="depth-0"><a href="#五-判断自己的项目要不要上-ssr" data-toc-target="五-判断自己的项目要不要上-ssr">五、判断自己的项目要不要上 SSR</a></li><li class="depth-0"><a href="#参考来源" data-toc-target="参考来源">参考来源</a></li></ol></nav>
+ </div>
+</aside>
+ </div>
+</main>
+<footer class="site-footer"><div class="wrap">© 2026 鱼子酱 · Ethan Wilkins</div></footer>
+<dialog id="search-dialog" class="search-dialog" aria-label="搜索文章">
+ <form class="search-form" role="search" novalidate><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" name="q" placeholder="搜索文章或页面" aria-label="搜索文章或页面" autocomplete="off" spellcheck="false" autofocus><button class="search-close" type="button" aria-label="关闭搜索">×</button></form>
+ <div id="search-results" class="search-results" role="region" aria-label="搜索结果"><div class="search-state"><p>启用 JavaScript 后即可搜索。</p></div></div>
+ <div class="search-foot" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div>
+</dialog>
+<button class="to-top" type="button" aria-label="返回顶部" title="返回顶部" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
+</body>
+</html>

@@ -67,5 +67,69 @@
         "url": "https://go.dev/blog/llm-era"
       }
     ]
+  },
+  {
+    "title": "X 网页版重写：22 秒降到 2.7 秒，可信吗？",
+    "date": "2026-12-17",
+    "updated": "2026-12-17",
+    "publishedAt": "2026-12-17T15:50:16+08:00",
+    "updatedAt": "2026-12-17T15:50:16+08:00",
+    "excerpt": "X 网页版把渲染搬到服务端并迁移接口，官方称慢网下首条帖子从 22 秒降到 2.7 秒。本文拆解四项变化、实验室数字的边界，并对照本站静态预渲染架构说明 SSR 并非唯一答案。",
+    "summary": "X 网页版把渲染搬到服务端并迁移接口，官方称慢网下首条帖子从 22 秒降到 2.7 秒。本文拆解四项变化、实验室数字的边界，并对照本站静态预渲染架构说明 SSR 并非唯一答案。",
+    "categories": [
+      "Web开发"
+    ],
+    "tags": [
+      "Web",
+      "HTML",
+      "SSR"
+    ],
+    "html": "<p>2026 年 11 月 4 日，X 首席工程师 Yagiz Nizipli 在工程博客发表<a href=\"https://blog.x.com/en/engineering/rebuilding-the-global-town-square-from-scratch\">《Rebuilding the global town square from scratch》</a>，介绍 x.com 网页版的重写。文中说，在慢速网络下打开个人主页，旧版要盯着 X 标志等 22 秒以上，新版 2.7 秒就能看到第一条帖子。消息传开后，有人感叹「前端已死」，也有人觉得实际用起来仍然难受。两种感受并不矛盾：先把四项变化拆开，分清哪些是官方确认、哪些是外部观察，再看这个数字究竟测了什么、没测什么。</p>\n\n<h2>一、四项变化：官方确认了什么</h2>\n<p>旧版 x.com 内部叫 rweb，即 responsive web。X 的文章列出的旧栈包括 React Native for Web 风格的样式组件、Redux 与 Relay 并存、Flow 类型检查，以及现代与旧浏览器两套构建。服务端也分成三套：给普通浏览器用的 rweb、给搜索爬虫用的 rweb SSR，以及给公开页面和链接预览用的 Jetfuel SSR。普通访问拿到的是应用外壳，浏览器必须先下载并执行 JavaScript，再沿着 GraphQL 链请求用户、帖子等数据；官方给出的数字是，第一条帖子出现前，用户要先接收 3.0 到 3.6 MB 的压缩 JavaScript。</p>\n<p>新架构把三类访客合到一个服务里：普通用户拿到流式 HTML，内容随数据到达逐块输出；经过验证的爬虫拿到渲染完成的完整 HTML，但不加载水合脚本；链接预览机器人只拿标题、描述和卡片图片等头部元信息，跳过正文渲染。React 在服务端与浏览器两端渲染，核心是流式 SSR 加 Suspense。X 官方文章只把路由称为「我们自己的路由器」和文件路由树；Jane Manchun Wong 与后续开发者对线上页面的观察指向 TanStack Router 与 TanStack Start，组件库 XDS 基于 Base UI 和 Tailwind CSS。严格说，TanStack Router 和 Tailwind 属于第三方观察，不是 X 官方博客逐字确认的内容。</p>\n<p>接口变化也有实证。11 月 8 日，一个浏览器扩展项目记录了新版页面的网络请求：GraphQL 请求发往 <code>https://api.x.com/graphql/...</code>，REST 请求发往 <code>api.x.com/1.1/...</code>，都不再带旧的 <code>/i/api</code> 前缀，也不再位于与页面同源的 <code>x.com</code> 下。域名拆开后，静态资源、接口和页面可以分别路由与缓存；代价是旧脚本、扩展和抓包工具要跟着改。同一份报告还提到，新页面里的 <code>data-testid</code> 属性几乎清空，时间元素也换了结构，很多依赖旧 DOM 的外部工具直接失效。</p>\n\n<h2>二、22 秒到 2.7 秒，这个数字怎么读</h2>\n<p>先肯定一点：变化的方向是真的。旧版要等 JavaScript 才能发起数据请求，新版把首屏所需的数据放进第一次 HTML 响应，网络往返次数明显减少，这个结构性差异在慢网下会被成倍放大。问题在于，2.7 秒是一个被精心限定的实验数字，不是所有用户打开 x.com 的日常体感。</p>\n<p>官方测试条件是慢 4G、约 1.6 Mbps 带宽与 150 毫秒往返延迟，部分项目还叠加四倍 CPU 降速；每次启动全新的无头 Chromium，清空缓存并关闭 Service Worker，每个场景重复七次取中位数。它测的是「第一条帖子出现」的时间，不是页面可交互的时间，也不是点开通知、刷下一条的时间。官方图表同时显示，登录用户最常看的首页时间线在同样慢的条件下只是从约 24.6 秒降到 14.1 秒；个人主页和单条帖子的提升更大。也就是说，2.7 秒对应的是较容易命中的个人主页或帖子场景，首页仍是另一回事。</p>\n<p>还有几个容易被忽略的限定：新版当时已经接管全部未登录访问和搜索爬虫，登录用户则按国家逐个灰度迁移，不同地区、不同时间可能仍在旧版，或者处在两套客户端来回切换的阶段。X 官方还承认，流式 SSR 的代价是首字节时间变慢：旧版首字节不到 300 毫秒，新版个人主页和帖子约 430 到 560 毫秒，因为服务器要先取数据再吐 HTML。用户看到第一屏之后，点赞、回复、切换页面仍要等浏览器完成水合，旧 SPA 在已打开后的站内跳转上也有缓存优势。官方博客没有公布真实用户的核心网页指标变化，外界目前也没有独立复现 2.7 秒的测试。</p>\n<p>所以「官方数据很快」和「你用着真难受」完全可以同时成立：前者测的是实验室里特定场景下的首条内容时间，后者感受到的是登录首页、所在地区的灰度状态、扩展脚本、热点时段、交互响应等综合结果。把 2.7 秒当成 X 网页版已经全面丝滑的证据并不严谨；把它当成纯营销也不公平，因为它至少准确描述了渲染路径确实变了。</p>\n\n<h2>三、「前端已死」是误读，成本只是挪了位置</h2>\n<p>X 的文章说，首个版本由五名工程师与 AI 编码代理合作、在不到六个月内完成，之后登录版迁移时已有二十多人参与提交。团队规模与周期是公司自述，也没有证据把速度提升归因于 AI；真正的提速来自架构调整，代理缩短的是实现时间。前端工作并没有消失：流式渲染的边界、水合时机、样式与交互、可访问性、监控与回归测试仍要人设计。X 自己列出的性能修复里，有好几个是纯前端问题：登录入口的启动文件从 754 个合并到 182 个，未登录入口从 582 个降到 10 个；以及为了不让脚本抢走样式表带宽而故意延后脚本加载。这些都不是把页面丢给服务端就能自动解决的。</p>\n\n<h2>四、对照本站：为什么静态预渲染就够了</h2>\n<p>再看 <a href=\"https://phoenixlucky.github.io/\">phoenixlucky.github.io</a>。这个站点是直接提交生成产物的 GitHub Pages 静态站，没有 React、Vue 之类的运行时框架，也没有 SSR 服务器。首页由 <code>index.html</code>、<code>css/home.css</code> 与 <code>js/home.js</code> 组成；文章和其他子页面由生成器 <code>tools/restyle_subpages.py</code> 从内容数据一次性生成，共用 <code>css/subpage.css</code> 和 <code>js/subpage.js</code>。标题、正文、目录、面包屑、相关阅读都直接写进 HTML，浏览器拿到文档就有完整内容；JavaScript 只负责阅读足迹、字号、深浅主题、搜索、代码复制等渐进增强，localStorage 保存的偏好也不会阻塞首屏。搜索索引和 <code>content.json</code> 是按需加载的静态 JSON，图片统一为 WebP，没有外部字体或 CDN 依赖。</p>\n<p>这和 X 的做法其实是同一原理在不同位置的落点：都把首屏需要的内容提前放进 HTML。区别在于时机。X 的数据是实时、个性化、登录态的社交图谱，只能在请求到来时由服务器现取现拼，所以需要流式 SSR 和水合；本站的内容在构建时就已经确定，可以直接预渲染成文件，连请求时服务器渲染的开销都没有。本站的访客只有读者和搜索引擎爬虫，没有需要实时时间线的登录用户，也没有大量运行时 API 调用。结构由访客类型和内容时效决定，而不是由流行趋势决定。</p>\n<p>当然，静态站有明确边界：文章更新要重新生成并部署，实时评论、登录态个性化、复杂交互要么交给第三方，要么由客户端 JavaScript 承担；页面里的样式与阅读脚本体积也不算小。它的优势在于简单、可缓存、可审计，任何一次改动都能用生成器复现。X 的重写则提醒我们另一件事：SSR 不是免费的午餐，它把渲染成本从用户设备移到服务器，换来更快的首次内容；静态预渲染则把渲染成本移到了构建时。两条路都在回答同一个问题：用户最想看到的东西，能不能在第一次响应里就到达。</p>\n\n<h2>五、判断自己的项目要不要上 SSR</h2>\n<ul>\n<li>先数访客：普通读者、首次访问者、搜索引擎、链接预览机器人、登录老用户，各自最需要看到什么？</li>\n<li>再看内容：数据是否人人相同、能否在构建时确定？能静态化的内容优先静态化，不要为了 SSR 而 SSR。</li>\n<li>如果必须在请求时渲染，分别测首字节、首内容、可交互与站内跳转，并把实验室条件与真实用户数据分开报告。</li>\n<li>迁移时保留旧系统作对照，按人群或地区用开关灰度，确保任何一步可以退回；同时为接口域名、DOM 结构和扩展生态的破坏性变化留出适配期。</li>\n</ul>\n<p>X 的 22 秒到 2.7 秒，是一次真实的架构收益，也是一份有条件的实验报告。对它既不必冷嘲热讽，也不必照单全收。对大多数个人站点来说，像本站这样把内容在构建时写进 HTML，已经拿到了同样的第一性原则，剩下的只是把简单的事情长期维护好。</p>\n\n<p>编辑说明：本文根据公开资料与本站架构整理，事实、来源方说法与本站分析已作区分；性能数据来自来源方公开口径，未经本站独立复现。</p>\n\n<h2>参考来源</h2>\n<ul>\n<li><a href=\"https://blog.x.com/en/engineering/rebuilding-the-global-town-square-from-scratch\">Rebuilding the global town square from scratch</a> — X Engineering Blog，2026-11-04。</li>\n<li><a href=\"https://www.theverge.com/tech/1027113/x-says-its-updated-web-app-is-way-faster\">X says its updated web app is way faster</a> — The Verge，2026-11-05。</li>\n<li><a href=\"https://github.com/xaitax/x-account-location-device/issues/85\">BUG: New X web app (rolling out since Nov 5) breaks all DOM hooks, header capture and post relations</a> — GitHub issue #85，2026-11-08。</li>\n<li><a href=\"https://x.com/wongmjane/status/2073141434484666724\">Jane Manchun Wong：X 网页版重写观察</a> — X，2026-07-03。</li>\n<li><a href=\"https://core.today/blog/x-rebuilding-global-town-square-from-scratch-2026\">광장을 처음부터 다시 짓다 — X.com은 왜 서버 세 대를 한 대로 줄이고, 22초를 2.7초로 만들었나</a> — core.today，2026-11-17（对 X 原文的转述与图表整理）。</li>\n</ul>\n",
+    "topic_key": "x-web-rewrite-tanstack-ssr-static-blog-architecture",
+    "sources": [
+      {
+        "title": "Rebuilding the global town square from scratch",
+        "publisher": "X Engineering Blog",
+        "published": "2026-11-04",
+        "accessed": "2026-12-17T15:50:16+08:00",
+        "url": "https://blog.x.com/en/engineering/rebuilding-the-global-town-square-from-scratch"
+      },
+      {
+        "title": "X says its updated web app is way faster",
+        "publisher": "The Verge",
+        "published": "2026-11-05",
+        "accessed": "2026-12-17T15:50:16+08:00",
+        "url": "https://www.theverge.com/tech/1027113/x-says-its-updated-web-app-is-way-faster"
+      },
+      {
+        "title": "BUG: New X web app (rolling out since Nov 5) breaks all DOM hooks, header capture and post relations",
+        "publisher": "GitHub issue xaitax/x-account-location-device #85",
+        "published": "2026-11-08",
+        "accessed": "2026-12-17T15:50:16+08:00",
+        "url": "https://github.com/xaitax/x-account-location-device/issues/85"
+      },
+      {
+        "title": "Jane Manchun Wong: X web rewrite observation",
+        "publisher": "X",
+        "published": "2026-07-03",
+        "accessed": "2026-12-17T15:50:16+08:00",
+        "url": "https://x.com/wongmjane/status/2073141434484666724"
+      },
+      {
+        "title": "광장을 처음부터 다시 짓다 — X.com은 왜 서버 세 대를 한 대로 줄이고, 22초를 2.7초로 만들었나",
+        "publisher": "core.today",
+        "published": "2026-11-17",
+        "accessed": "2026-12-17T15:50:16+08:00",
+        "url": "https://core.today/blog/x-rebuilding-global-town-square-from-scratch-2026"
+      }
+    ],
+    "trend_evidence": [
+      {
+        "source": "X Engineering Blog / The Verge / GitHub issue #85",
+        "observation": "2026-11-04 至 11-08 期间 X 官方工程博客、The Verge 报道与开发者对线上新页面的抓包记录相互印证重写内容",
+        "observed_at": "2026-12-17T15:50:16+08:00",
+        "url": "https://www.theverge.com/tech/1027113/x-says-its-updated-web-app-is-way-faster"
+      }
+    ]
   }
 ]
