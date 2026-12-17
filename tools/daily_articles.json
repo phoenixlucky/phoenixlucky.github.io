@@ -131,5 +131,117 @@
         "url": "https://www.theverge.com/tech/1027113/x-says-its-updated-web-app-is-way-faster"
       }
     ]
+  },
+  {
+    "title": "Agent Browser 闪退：先诊断，再接管登录态",
+    "date": "2026-12-17",
+    "updated": "2026-12-17",
+    "publishedAt": "2026-12-17T17:51:33+08:00",
+    "updatedAt": "2026-12-17T17:51:33+08:00",
+    "excerpt": "Agent Browser 是 AI 浏览器自动化 CLI，黑窗一闪未必是故障。本文核对官方文档与 Windows Issue，分清正常退出、启动失败和守护进程卡住，并说明复用登录态的路径与边界。",
+    "summary": "Agent Browser 是 AI 浏览器自动化 CLI，黑窗一闪未必是故障。本文核对官方文档与 Windows Issue，分清正常退出、启动失败和守护进程卡住，并说明复用登录态的路径与边界。",
+    "categories": [
+      "AI与新技术"
+    ],
+    "tags": [
+      "AI",
+      "Agent",
+      "Windows"
+    ],
+    "html": "<p>在 Windows 上第一次接触 Agent Browser，很多人是从一个「黑窗口一闪而过」开始的：下载可执行文件，双击，窗口消失，于是怀疑程序坏了。这个判断跳过了关键一步：Agent Browser 是给 AI Agent 调用的命令行工具（CLI），不是双击后停留在桌面上的图形应用。它的<a href=\"https://registry.npmjs.org/agent-browser\">官方 npm 包元数据</a>把自己描述为「Browser automation CLI for AI agents」，截至 2026 年 12 月 17 日的最新版本是 0.45.1。</p>\n<p>更稳妥的顺序是先分层、再动手：CLI 是否正常结束？Chromium 是否启动并交出 DevTools 端点？后台守护进程是否注册成功？这三层失败看起来很像，处理方式却不同。登录态复用是另一条独立的问题线：能让 Agent 操作已登录的浏览器，是能力问题；要不要把日常账号交给它，是风险问题。</p>\n\n<h2>一、先拆开三个进程，黑窗闪退未必是故障</h2>\n<p><a href=\"https://github.com/vercel-labs/agent-browser\">官方仓库</a>的 README 写得很清楚：agent-browser 是一个原生 Rust CLI，每次命令发给后台守护进程，由守护进程通过 Chrome DevTools Protocol（CDP）控制浏览器；每条命令很短，浏览器在命令之间保持打开。每个会话有自己的守护进程和浏览器，默认无头运行，空闲一小时后关闭无头浏览器并退出。换句话说，一闪而过的是短命的 CLI 命令，在后台维持工作的是守护进程和浏览器。</p>\n<p>我们在隔离的 Windows 11 x64 环境里直接运行 0.45.1 的原生 CLI：不带任何参数时，它输出长篇帮助后以退出码 0 结束；<code>--version</code> 也返回 0。由于这是终端重定向而不是实际鼠标双击，不能假装观察了桌面窗口；但它足以说明，没有子命令就打印帮助并立即退出是设计行为。黑窗消失本身不构成故障证据，把终端留在眼前看清输出，比反复双击更有用。</p>\n<p>真正要处理的是带子命令之后的失败，可以粗分为三种。第一是参数或命令层：拼错命令、路径不对，CLI 会直接报错退出。第二是浏览器启动层：例如 <code>open</code> 报出 <code>Chrome exited early</code> 或 <code>without writing DevToolsActivePort</code>，说明它没有拿到可连接的调试端点。第三是守护进程层：命令一直不返回，或随后查询发现会话根本没有注册。此时才需要看版本、权限、终端日志和 Issue，而不是凭「闪退」两个字猜病因。</p>\n<p>另外，<code>--headed</code> 的官方含义是「显示浏览器窗口」，用于调试或需要可见界面的场景；它不负责修复启动失败。默认无头，所以没看到窗口不等于没在运行；反过来，已经报浏览器启动失败，加上 <code>--headed</code> 也可能仍然失败。</p>\n\n<h2>二、五个 Windows Issue，真正写明 Windows 10 的是哪几个</h2>\n<p>我们逐一读取了流传较广的五个 Issue 及其评论，而不只看标题。它们的报告环境和状态如下，均截至 2026 年 12 月 17 日。</p>\n<table>\n<thead><tr><th>Issue</th><th>报告环境</th><th>报告的症状</th><th>查阅时状态</th></tr></thead>\n<tbody>\n<tr><td><a href=\"https://github.com/vercel-labs/agent-browser/issues/868\">#868</a></td><td>Windows 10 Pro；agent-browser 0.20.14；Node v24.14.0；Chrome 与 Edge 均可手动启动</td><td>浏览器启动失败，报错「Chrome exited before providing DevTools URL」，Chrome 无 stderr 输出</td><td>已关闭（重复），被标记为 #1710 的重复项</td></tr>\n<tr><td><a href=\"https://github.com/vercel-labs/agent-browser/issues/1821\">#1821</a></td><td>Windows 10 Pro 19045 x64；agent-browser 0.37.0；Chrome for Testing 152</td><td><code>open</code> 与 <code>connect</code> 永不返回，手工可使用 Chrome；查询显示没有活动守护进程</td><td>已关闭；维护者称 #2160 修复了 Windows 守护进程占住输出管道的问题，随 0.41.1 发布</td></tr>\n<tr><td><a href=\"https://github.com/vercel-labs/agent-browser/issues/1506\">#1506</a></td><td>原报告为 Windows 11；agent-browser 0.31.1；评论中有 Windows 10 19045、同版本复现</td><td>Chrome 退出码 0，报告称已写出 <code>DevToolsActivePort</code> 但进程随即退出</td><td>已关闭；维护者在 Windows 上以 0.41.1 测试自带 Chrome、系统 Chrome 与 Playwright Chromium，未能复现</td></tr>\n<tr><td><a href=\"https://github.com/vercel-labs/agent-browser/issues/1406\">#1406</a></td><td>Windows 11 26200；agent-browser 0.27.0；经 UAC 提权的管理员终端</td><td>从提权 shell 启动时，Chrome 退出码 0；自带与系统 Chrome、无头与有头均可复现</td><td>仍开放</td></tr>\n<tr><td><a href=\"https://github.com/vercel-labs/agent-browser/issues/1710\">#1710</a></td><td>Windows 11 Home China 26200 x64；agent-browser 0.34.0</td><td>自动启动报未写出 <code>DevToolsActivePort</code>，或无限挂起；报告者称持久化配置或 <code>--cdp</code> 可用</td><td>仍开放；#868 被维护者标为它的重复项</td></tr>\n</tbody>\n</table>\n<p>这张表首先纠正一个常见误读：五个 Issue 中，原始报告明确写明 Windows 10 的是 #868 和 #1821；#1506 的正文是 Windows 11，只是一条评论补充了 Windows 10 同版本复现；#1406 与 #1710 都是 Windows 11。因此，「Agent Browser 在 Windows 10 有过真实故障报告」有依据，但把五条都算成 Windows 10 故障、或据此断言 Windows 10 一定跑不稳定，都超出了证据。</p>\n<p>还要看版本和状态。#868、#1821 报告的是 0.20.14、0.37.0，而现在是 0.45.1；#1821 有维护者给出修复版本并关闭，#1506 是在后续版本无法复现后关闭，#868 作为重复项关闭。Issue 里的根因分析也可能是报告者或评论者的推断，不等于官方确认。例如 #868 评论中对进程组的解释，#1710 评论中对端口文件读取顺序的解释，都没有被维护者宣布为最终结论。对读者最有用的不是背下五个链接，而是拿自己的版本和完整报错去对照。</p>\n\n<h2>三、安装与诊断：先固定版本、权限和日志</h2>\n<p>官方推荐的安装路径是先用 npm 全局安装，再下载 Chrome for Testing。当前 0.45.1 的包元数据声明 Node.js 为 <code>&gt;=22.0.0</code>。因此 Node.js 24 LTS 可以用，但它不是预编译二进制的最低门槛；只有从源码构建时，官方文档才要求 Node.js 24+、pnpm 11+ 和 Rust 工具链。</p>\n<pre><code class=\"language-batch\">node --version\nnpm --version\nnpm install -g agent-browser\nagent-browser install\nagent-browser --version\nagent-browser doctor</code></pre>\n<p><code>agent-browser install</code> 首次运行会下载 Chrome for Testing，后续常规启动无需每次重新下载；它与 <code>npm install -g</code> 是两步，前者取浏览器，后者取 CLI。官方文档称，全局 npm 安装会取得对应平台的原生二进制；如果包管理器跳过可选依赖，可能根本取不到二进制，这属于安装问题。</p>\n<p><code>doctor</code> 是排查入口，但要看用了什么模式。完整诊断检查环境、Chrome 安装与版本、守护进程及其残留文件、配置、安全项、云服务凭据、网络可达性，并用临时会话做一次启动测试。<code>--offline --quick</code> 只做本机快速检查，会跳过网络和启动测试；<code>--fix</code> 则包含重新安装 Chrome、清理旧状态等破坏性修复，不宜一上来就加。命令成功退出只说明所启用检查的结果，不能替代实际启动。</p>\n<p>若仍然失败，先保留四样证据：<code>agent-browser --version</code> 的完整版本号、Windows 版本与位数、安装方式和终端权限、以及带 <code>--json</code> 或调试输出的原始报错。Issue 反复出现两类容易误判的环境变量：一是从提权终端启动，普通权限与 UAC 提权后的行为可能不同；二是拿默认配置、独立配置和接管已有浏览器互相比较，实际上三者不是同一条启动路径。报错里若含用户名或本机路径，公开求助前应先遮盖。</p>\n\n<h2>四、复用登录态：先选边界，再选命令</h2>\n<p>「让 AI 操作已经登录的网页」不只有一种做法。官方文档区分了接管外部 Chrome、读取已有 Chrome 配置快照、使用持久化专用目录，以及显式端口连接。它们对登录态、窗口和隔离性的影响不同，不能只记一个参数名。</p>\n<p><strong>直接接管正在使用的 Chrome：<code>--auto-connect</code>。</strong><a href=\"https://agent-browser.dev/cdp-mode\">官方 CDP 文档</a>说明，在 Chrome 144 及以上版本打开 <code>chrome://inspect/#remote-debugging</code> 并允许远程调试后，<code>--auto-connect</code> 会自动发现并连接，不需要记端口；首次连接时 Chrome 会弹出授权提示，agent-browser 最多等待 20 秒。连接的是你正在用的浏览器，因此可以继续使用其中已有的登录会话和标签页。</p>\n<pre><code class=\"language-batch\">agent-browser --auto-connect tab list\nagent-browser --auto-connect snapshot -i</code></pre>\n<p>官方说明也指出，自动连接先读 Chrome 默认用户数据目录中的 <code>DevToolsActivePort</code>，失败时再探测 9222、9229 等常见调试端口；它面向运行中的 Chrome，不替代对 Windows 启动故障的修复。如果代理、企业策略或其他工具已在操作同一浏览器，标签页也可能互相干扰。</p>\n<p><strong>读取已有 Chrome 用户配置：<code>--profile &lt;配置名&gt;</code>。</strong>先关闭 Chrome，列出可用配置，再让 agent-browser 以指定配置打开新窗口。官方文档说，按配置名使用时会先把 Cookie、本地存储等复制到临时目录，做成只读快照，不修改原始配置，关闭后清理临时副本；Windows 上使用配置名前应先关闭 Chrome。</p>\n<pre><code class=\"language-batch\">agent-browser profiles\nagent-browser --headed --profile Default open https://example.com</code></pre>\n<p>这条路适合偶尔继承登录状态，但不是「复制就一定继续登录」。复制的是浏览器本地数据，网站仍可能因为设备绑定、风险控制、短期令牌或主动失效而要求重新验证；涉及高价值账号时，应预期还需要登录或二次验证，不要把它当成绕过认证的办法。</p>\n<p><strong>建立长期专用的浏览器配置：<code>--profile &lt;目录路径&gt;</code>。</strong>同一个参数传入自定义目录时，语义变成持久化配置：首次在打开的窗口里手动登录，以后每次用同一目录启动即可复用其中的 Cookie、本地存储、IndexedDB、Service Worker 等状态。它与日常浏览器分开，适合需要长期让 Agent 处理低风险任务的场景。</p>\n<pre><code class=\"language-batch\">agent-browser --headed --profile \"D:\\AgentBrowserProfile\" open https://example.com</code></pre>\n<p>还有显式的 <code>--cdp 9222</code> 或 <code>agent-browser connect 9222</code>：连接的是已经开启远程调试端口的那个 Chrome，而不是任意一个正在运行的 Chrome。官方说明 <code>connect</code> 后会保持连接，直到执行 close。若按网上教程用一个新的 <code>--user-data-dir</code> 启动调试实例，那是一个独立配置，并不会自动继承你平时 Chrome 的登录；要复用那份登录态，仍然需要在该实例里登录，或改走经过授权的自动连接。</p>\n\n<h2>五、能操作登录态，不等于可以交出日常账号</h2>\n<p>远程调试本质上是高权限接口。官方安全文档直言，默认情况下 agent-browser 对导航、动作和输出不设限制，域名白名单、动作策略、确认门控等都属于需要主动启用的控制；而且 <code>--allowed-domains</code> 会被 <code>--auto-connect</code>、<code>--cdp</code>、<code>--profile</code> 等已有会话或配置路径拒绝，因为页面可能在防护生效前就已运行，无法保证同等隔离。换言之，接管已登录的浏览器能带来便利，却不能同时宣称拥有新开干净会话那样的域名边界。</p>\n<p>更实际的做法是分区，而不是在便利与安全之间二选一：日常 Chrome 保留给邮件、网银、支付和公司核心系统；给 Agent 单独的持久化配置和低权限账号；只对确有必要的站点开启自动连接，用完关闭远程调试并结束会话；不把调试端口映射到公网，也不让不受信任的 Agent 接入。Chrome 弹出的授权是「允许这次连接」，不是对后续每一次点击、填写和提交的担保。涉及不可逆操作时，保留人工确认步骤。</p>\n\n<h2>六、这次核实了什么，没核实什么</h2>\n<p>事实部分来自 npm 注册表、官方仓库和文档在提交 <code>879d395</code> 的版本，以及 GitHub API 返回的五个 Issue 原文和评论，查阅日均为 2026 年 12 月 17 日。版本号、日期、Issue 状态和维护者回复是可复核的；对某个具体 Windows 10 机器为何失败，本文没有拿到那台机器的日志，不能远程确诊。</p>\n<p>本机实跑仅在 Windows 11 专业工作站版 10.0.26300 x64、Node.js 24.19.0、npm 11.17.0 上进行，不是 Windows 10。在隔离目录中使用 0.45.1 的原生 Windows 二进制，调用系统安装的 Chrome 158.0.8127.109，并将 CLI 的用户目录、套接字目录与会话名同实际环境分开后，<code>--version</code>、无参数退出和 <code>doctor --offline --quick --json</code> 均以退出码 0 完成；后者报告 8 项通过、0 警告、0 失败，但它不包含启动测试。没有执行全局安装，也没有用 <code>agent-browser install</code> 下载浏览器。</p>\n<p>带窗口启动没有在这个自动化终端里成功：使用系统 Chrome 和独立持久化目录执行 <code>open</code> 后返回退出码 1，报 <code>driver_failed_to_start</code>、Chrome 提前退出且未提供 DevTools 端点，stderr 显示 Crashpad 的 <code>OpenProcess</code> 被拒绝访问；结束后没有残留的实验室进程或活动会话。这只能说明本次受测环境无法验证 GUI 启动，既不能证明 0.45.1 在普通 Windows 上可用或不可用，也不能把该报错直接归因于 Windows 10。自动连接、配置复制与接管已登录 Chrome 的命令均按官方文档整理，没有对真实登录账号实跑。读完能带走的判断是：先确定失败在哪一层，再用可回滚的方式验证；让 Agent 复用登录态之前，先决定愿意把哪些账号和动作交给它。</p>\n\n<blockquote><p>编辑说明：本文事实来自公开的官方文档、包元数据与 Issue，实跑结果仅代表所述隔离环境；官方文档路径与本次环境验证分开标注，不构成对任何账号或业务环境的安全保证。</p></blockquote>\n\n<h2>参考来源</h2>\n<ul>\n<li><a href=\"https://github.com/vercel-labs/agent-browser\">agent-browser 官方仓库与 README</a> — vercel-labs/agent-browser，查阅于 main@879d395（2026-12-17）。</li>\n<li><a href=\"https://registry.npmjs.org/agent-browser\">agent-browser 官方 npm 包元数据</a> — npm registry，latest 0.45.1 发布于 2026-12-15（UTC），元数据声明 Node.js &gt;=22.0.0。</li>\n<li><a href=\"https://agent-browser.dev/installation\">Installation（安装与 doctor）</a> — agent-browser 官方文档，查阅版本同日。</li>\n<li><a href=\"https://agent-browser.dev/cdp-mode\">CDP Mode（自动连接与显式端口）</a> — agent-browser 官方文档，查阅版本同日。</li>\n<li><a href=\"https://agent-browser.dev/sessions\">Sessions（配置复用与持久化）</a> — agent-browser 官方文档，查阅版本同日。</li>\n<li><a href=\"https://agent-browser.dev/security\">Security（默认策略与隔离限制）</a> — agent-browser 官方文档，查阅版本同日。</li>\n<li><a href=\"https://github.com/vercel-labs/agent-browser/issues/868\">Issue #868：[Bug] Browser fails to start on Windows - DevTools URL not detected</a> — GitHub，创建于 2026-03-17，已关闭为重复项。</li>\n<li><a href=\"https://github.com/vercel-labs/agent-browser/issues/1821\">Issue #1821：open and connect never return on Windows; native binary hangs too and no daemon is registered</a> — GitHub，创建于 2026-09-08，已关闭；含维护者关于 0.41.1 修复的回复。</li>\n<li><a href=\"https://github.com/vercel-labs/agent-browser/issues/1506\">Issue #1506：Windows: Chrome exits immediately (exit code 0) — missing DETACHED_PROCESS flag</a> — GitHub，创建于 2026-07-04，已关闭；含 Windows 10 评论复现及维护者后续测试回复。</li>\n<li><a href=\"https://github.com/vercel-labs/agent-browser/issues/1406\">Issue #1406：Chrome fails to launch when running agent-browser from an elevated shell on Windows</a> — GitHub，创建于 2026-06-01，查阅时仍开放。</li>\n<li><a href=\"https://github.com/vercel-labs/agent-browser/issues/1710\">Issue #1710：Windows: auto-launch fails with Chrome exited early (exit code: 0) without writing DevToolsActivePort - works with a persistent profile or --cdp</a> — GitHub，创建于 2026-08-23，查阅时仍开放。</li>\n</ul>",
+    "topic_key": "agent-browser-windows-crash-diagnosis-login-reuse",
+    "sources": [
+      {
+        "title": "agent-browser — Browser automation for AI agents（README）",
+        "publisher": "vercel-labs/agent-browser · GitHub",
+        "published": "2026-12-17（查阅提交 879d395）",
+        "accessed": "2026-12-17T17:51:33+08:00",
+        "url": "https://github.com/vercel-labs/agent-browser"
+      },
+      {
+        "title": "agent-browser — npm package",
+        "publisher": "npm registry",
+        "published": "2026-12-15T02:27:45Z（0.45.1）",
+        "accessed": "2026-12-17T17:51:33+08:00",
+        "url": "https://registry.npmjs.org/agent-browser"
+      },
+      {
+        "title": "Installation",
+        "publisher": "agent-browser 官方文档",
+        "published": "2026-12-17（main@879d395 文档版本）",
+        "accessed": "2026-12-17T17:51:33+08:00",
+        "url": "https://agent-browser.dev/installation"
+      },
+      {
+        "title": "CDP Mode",
+        "publisher": "agent-browser 官方文档",
+        "published": "2026-12-17（main@879d395 文档版本）",
+        "accessed": "2026-12-17T17:51:33+08:00",
+        "url": "https://agent-browser.dev/cdp-mode"
+      },
+      {
+        "title": "Sessions",
+        "publisher": "agent-browser 官方文档",
+        "published": "2026-12-17（main@879d395 文档版本）",
+        "accessed": "2026-12-17T17:51:33+08:00",
+        "url": "https://agent-browser.dev/sessions"
+      },
+      {
+        "title": "Security",
+        "publisher": "agent-browser 官方文档",
+        "published": "2026-12-17（main@879d395 文档版本）",
+        "accessed": "2026-12-17T17:51:33+08:00",
+        "url": "https://agent-browser.dev/security"
+      },
+      {
+        "title": "[Bug] Browser fails to start on Windows - DevTools URL not detected",
+        "publisher": "GitHub issue vercel-labs/agent-browser #868",
+        "published": "2026-03-17",
+        "accessed": "2026-12-17T17:51:33+08:00",
+        "url": "https://github.com/vercel-labs/agent-browser/issues/868"
+      },
+      {
+        "title": "open and connect never return on Windows; native binary hangs too and no daemon is registered",
+        "publisher": "GitHub issue vercel-labs/agent-browser #1821",
+        "published": "2026-09-08",
+        "accessed": "2026-12-17T17:51:33+08:00",
+        "url": "https://github.com/vercel-labs/agent-browser/issues/1821"
+      },
+      {
+        "title": "Windows: Chrome exits immediately (exit code 0) — missing DETACHED_PROCESS flag",
+        "publisher": "GitHub issue vercel-labs/agent-browser #1506",
+        "published": "2026-07-04",
+        "accessed": "2026-12-17T17:51:33+08:00",
+        "url": "https://github.com/vercel-labs/agent-browser/issues/1506"
+      },
+      {
+        "title": "Chrome fails to launch when running agent-browser from an elevated shell on Windows",
+        "publisher": "GitHub issue vercel-labs/agent-browser #1406",
+        "published": "2026-06-01",
+        "accessed": "2026-12-17T17:51:33+08:00",
+        "url": "https://github.com/vercel-labs/agent-browser/issues/1406"
+      },
+      {
+        "title": "Windows: auto-launch fails with Chrome exited early (exit code: 0) without writing DevToolsActivePort - works with a persistent profile or --cdp",
+        "publisher": "GitHub issue vercel-labs/agent-browser #1710",
+        "published": "2026-08-23",
+        "accessed": "2026-12-17T17:51:33+08:00",
+        "url": "https://github.com/vercel-labs/agent-browser/issues/1710"
+      }
+    ],
+    "trend_evidence": [
+      {
+        "source": "GitHub REST API · vercel-labs/agent-browser",
+        "observation": "查阅时仓库返回 56,430 stars，main 最新提交为 879d395（2026-12-17T06:48:23Z）。这是项目关注度记录，不是 Windows 故障普遍性的证据。",
+        "observed_at": "2026-12-17T17:51:33+08:00",
+        "url": "https://github.com/vercel-labs/agent-browser"
+      },
+      {
+        "source": "npm registry · agent-browser",
+        "observation": "dist-tags.latest 为 0.45.1，发布于 2026-12-15T02:27:45Z；engines.node 为 >=22.0.0。",
+        "observed_at": "2026-12-17T17:51:33+08:00",
+        "url": "https://registry.npmjs.org/agent-browser"
+      }
+    ]
   }
 ]
