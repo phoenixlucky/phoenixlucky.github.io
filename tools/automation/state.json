@@ -14,6 +14,21 @@
         "https://llvm.org/docs/AIToolPolicy.html",
         "https://news.ycombinator.com/item?id=50905666"
       ]
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Mistral 5 双模型：更省算力的开放权重，代价在哪",
+      "url": "https://phoenixlucky.github.io/2026/12/18/Mistral%205%20%E5%8F%8C%E6%A8%A1%E5%9E%8B%EF%BC%9A%E6%9B%B4%E7%9C%81%E7%AE%97%E5%8A%9B%E7%9A%84%E5%BC%80%E6%94%BE%E6%9D%83%E9%87%8D%EF%BC%8C%E4%BB%A3%E4%BB%B7%E5%9C%A8%E5%93%AA/",
+      "topic_key": "mistral-5-nano-flash-open-weight-economics",
+      "sources": [
+        "https://mistral.ai/news/mistral-5/",
+        "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+        "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+        "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/blob/main/LICENSE.md",
+        "https://artificialanalysis.ai/articles/mistral-5-flash-and-nano",
+        "https://www.wired.com/story/mistral-nano-flash-5-ai-models-china/",
+        "https://news.ycombinator.com/item?id=50940325"
+      ]
     }
   ]
 }

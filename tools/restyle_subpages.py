@@ -1459,7 +1459,16 @@ def render_categories_index(site: dict) -> str:
             note = ""
         subcats_html = f'<ul class="subcats">{subcats}</ul>' if subcats else ""
         glyph = icon(icon_name, "cat-card__glyph") if is_featured else ""
-        const = f'<div class="{cls}">\n <div class="cat-card__top"><span class="cat-card__icon tint-{tint}">{icon(icon_name)}</span><span class="cat-card__count"><strong>{cat["count"]}</strong><span>篇</span></span></div>\n <h2 class="cat-card__title"><a href="{esc(cat["href"])}">{esc(cat["name"])}{icon("chevron-right")}</a></h2>\n {note}\n {subcats_html}\n {glyph}\n</div>'
+        lines = [
+            f'<div class="{cls}">',
+            f' <div class="cat-card__top"><span class="cat-card__icon tint-{tint}">{icon(icon_name)}</span><span class="cat-card__count"><strong>{cat["count"]}</strong><span>篇</span></span></div>',
+            f' <h2 class="cat-card__title"><a href="{esc(cat["href"])}">{esc(cat["name"])}{icon("chevron-right")}</a></h2>',
+        ]
+        for extra in (note, subcats_html, glyph):
+            if extra:
+                lines.append(f" {extra}")
+        lines.append("</div>")
+        const = "\n".join(lines)
         cards.append(const)
     main = f"""<main id="main" class="wrap page-main">
  <section aria-labelledby="all-categories">
