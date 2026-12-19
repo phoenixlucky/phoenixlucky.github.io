@@ -29,6 +29,19 @@
         "https://www.wired.com/story/mistral-nano-flash-5-ai-models-china/",
         "https://news.ycombinator.com/item?id=50940325"
       ]
+    },
+    {
+      "date": "2026-12-19",
+      "title": "Anthropic Rattle：把程序验证做到机器码",
+      "url": "https://phoenixlucky.github.io/2026/12/19/Anthropic%20Rattle%EF%BC%9A%E6%8A%8A%E7%A8%8B%E5%BA%8F%E9%AA%8C%E8%AF%81%E5%81%9A%E5%88%B0%E6%9C%BA%E5%99%A8%E7%A0%81/",
+      "topic_key": "anthropic-rattle-verified-programming-preview",
+      "sources": [
+        "https://github.com/anthropics/rattle",
+        "https://github.com/anthropics/rattle/blob/main/rattle/README.md",
+        "https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md",
+        "https://github.com/anthropics/rattle/blob/main/antt/README.md",
+        "https://news.ycombinator.com/item?id=50953345"
+      ]
     }
   ]
 }

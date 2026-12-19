@@ -339,5 +339,87 @@
         "url": "https://mistral.ai/news/mistral-5/"
       }
     ]
+  },
+  {
+    "title": "Anthropic Rattle：把程序验证做到机器码",
+    "date": "2026-12-19",
+    "updated": "2026-12-19",
+    "publishedAt": "2026-12-19T21:08:35+08:00",
+    "updatedAt": "2026-12-19T21:08:35+08:00",
+    "excerpt": "Anthropic 开源研究语言 Rattle，尝试把契约、证明助手与已验证编译器连成一条到 x86 机器码的链。它能保证什么、哪些环节仍靠信任，本文逐项核对官方文档。",
+    "summary": "Rattle 想回答：当 AI 写越来越多代码，谁来证明程序真的做对了？契约、证明助手和编译器背书听起来完整，但信任边界与限制写得同样清楚。",
+    "categories": [
+      "AI与新技术"
+    ],
+    "tags": [
+      "AI",
+      "思考",
+      "进阶"
+    ],
+    "html": "<p>12 月 17 日，Anthropic 的 GitHub 组织以 Apache 2.0 许可发布了一个名为 <a href=\"https://github.com/anthropics/rattle\">Rattle</a> 的新仓库：一门类似 Rust、带依赖类型的研究语言，目标是把程序正确性的证明一路做到处理器执行的字节。它没有以一款“新产品”的面貌出现，README 醒目的第一段就写着“Research preview. Not maintained and not accepting contributions.”但项目仍很快成为开发者话题：截至 12 月 19 日 21 时 04 分（北京时间），GitHub API 显示它已有 16,205 个 star、998 个 fork；当天 21 时 01 分，<a href=\"https://news.ycombinator.com/item?id=50953345\">Hacker News</a> 上的相关条目排在第 14 位，有 705 分、400 条评论。</p>\n<p>Rattle 真正想回答的问题，不是“又一个新语言”，而是：当 AI 写出越来越多的代码，除了逐行阅读，我们还用什么方式相信程序？</p>\n<h2>一、Rattle 是什么：能写合同的 Rust 方言</h2>\n<p>按官方 README，Rattle 沿用 Rust 风格的语法、类型系统、MIR 与标准库，同时允许函数写 <code>requires</code>（调用前必须满足）和 <code>ensures</code>（返回后必须成立）合同，合同与证明写在同仓库的 AnTT 证明助手里。README 举了一个 <code>Vec</code> 访问函数的例子：它省掉边界检查，但调用方必须先证明索引不越界；<code>unsafe</code> 块也允许存在，只是同样要过证明。</p>\n<p>官方把它列为三项工程目标：正确性——从内存安全扩展到系统级的功能正确性，并把环境假设写清楚；编译速度——调试构建争取比 Rust 快 10 倍，增量编辑到产出二进制的目标低于 100 毫秒；运行速度——自带一个自举的 O3 后端，目标是与 LLVM O3 竞争。这些是 README 写明的目标与项目自述；本文没有复现实验，也不能把它们当成第三方独立基准。</p>\n<p>想亲手试它并不轻松。官方要求 x86-64 Linux、AVX2、16 GiB 内存和约 10 GB 磁盘；从源码自举编译器需要 4–6 小时、32 GiB 内存，完整测试还要准备约 100 GB 磁盘。它是研究预览，不是装上就能写业务代码的现成工具。</p>\n<h2>二、“验证到机器码”验证了什么</h2>\n<p>Rattle 的证明链分三层：语言层写合同；编译器把合同变成关于 MIR 的证明义务；后端证明再把这些语义保持到 x86-64 Linux 可执行文件。Rattle 的 MIR 有明确定义的形式语义，因此证明描述的是编译器的中间表示，而不是读者眼睛看到的那段 Rust 风格源码。语言层的说明还写道：借用检查器会处理常规的证明义务，剩下的交给策略或手写证明。</p>\n<p>另外两件配套产物很关键。AnTT 是一个实现直谓的笛卡尔立方类型论的证明助手，负责核验 Rattle 的证明；仓库还带一个覆盖 x86 指令与 Linux 进程的机器模型，分别用 Lean 和 AnTT 写了版本。官方列出的演示包括：经证明的 zlib 实现解压比 libdeflate 快约 1.5 倍（初步基准），一个从实数物理、浮点、SIMD 到线程都被证明的光线追踪器，以及把超过 23 万条 Lean Mathlib 定理翻译后交给 AnTT 检查（16 核冷启动约 6 分钟，初步结果）。这些展示了研究野心，但仍是项目自述，不能当作独立复现的性能结论。</p>\n<p>“证明”与“测试”的差别也在这里：测试覆盖的是选中的输入，证明声称覆盖满足合同的所有输入——但只在写下的假设与合同之下成立。如果合同写错，或者机器行为不符合假设，证明本身不会纠正你。</p>\n<h2>三、最值得读的是信任边界</h2>\n<p>Rattle 的<a href=\"https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md\">威胁模型</a>是整份发布里信息量最高的部分。它先列出“选择相信什么”：AnTT 的内核、elaborator 与缓存，以及和宿主的接口；把源码降到 MIR、读取合同的前端；MIR 语义、程序逻辑、定理陈述和标准库合同；对 x86/Linux 的机器模型；调用证明器并写出可执行文件的驱动；还有静态链接 AnTT 与 musl 的 <code>rattle</code> 可执行文件，以及 Bazel、构建规则和缓存。</p>\n<p>威胁模型甚至直说：AnTT 的内核和 elaborator 是新的，还没有人逐行读过内核；x86/Linux 模型虽经过测试，能启动 Linux、运行 GCC、Python、Java JIT、nginx、Doom 甚至 Lean，但它只是测试过，并未被证明与真实机器一致；<code>rattle</code> 可执行文件本身没有被验证，因为链接了 AnTT 与 musl，而且构建时没有检查全部证明。</p>\n<p>边界还包括语言之外的代码：如果程序调用外部函数，每个外部函数的合同会成为一条公理，一条错误的公理就能让所有保证——包括内存安全——失效。威胁模型还列出已知漏洞：陈旧的 AnTT 缓存、自定义公理、构建中改文件、误导性的合同、未被检查的库模块，以及前端会静默误编译某些程序。文中说，AI 代理审计了几乎整个目录，在无外部代码的已验证后端中没有发现误编译，但发现前端、外部代码支持和合同里有数十个 bug，其中一些仍未列出。</p>\n<p>官方给出的保证也要读完整：在信任基础正确的前提下，经证明的每次运行对任意输入与线程调度都没有未定义行为，并满足 <code>main</code> 的合同；若 <code>main</code> 被证明为 total、线程不被饿死、Linux 响应系统调用，则程序终止。但它不保证时间、内存占用或侧信道；程序仍可能因栈、堆、线程耗尽而中止。文档甚至指出，后端定理允许任意调用处发生栈溢出，因此一个立即溢出的程序可以满足任何合同，仍要实际运行才能知道它能推进。</p>\n<h2>四、为什么是现在：AI 写代码之后，谁来验</h2>\n<p>README 把动机写得很直接：Rattle 面向越来越大的代码库与越来越强的模型智能，让模型帮助把复杂实现的证明机器化；它认为，当 LLM 写出大部分代码时，程序形式化验证是保证软件正确、安全的关键技术。<a href=\"https://github.com/anthropics/rattle/blob/main/antt/README.md\">AnTT 的文档</a>也说，它面向“主要由代理编写”的大型验证项目，仓库还附了两个供 AI 使用的 Agent Skills。</p>\n<p>这个判断的合理处在于：生成代码的边际成本下降之后，人工逐行审阅与测试覆盖会成为瓶颈。若 AI 能同时给出代码、合同与证明，再由一个小内核检查证明，审查者就不必先相信生成者，而可以检查证明证书。它试图把信任从“相信作者”转成“检查证据”。</p>\n<p>但难点被转移了，而不是消失：威胁模型要求人仍然审阅合同、规格与引用的引理；证明只说明实现满足合同，并不说明合同就是用户想要的东西。模型可能写出错误的合同，也可能调用不恰当的公理，因此打印出的公理与假设必须检查。对安全关键软件来说，规格、环境假设、构建链与外部函数仍然是人的责任。Rattle 把这些话写在明处，比宣称“AI 能自动证明一切安全”诚实得多。</p>\n<h2>五、演示亮眼，但离生产工具还有多远</h2>\n<p>研究预览的定位不只是法律措辞。README 自己反复标注 preliminary、not peer-reviewed；它没有任何维护承诺，也不接受外部贡献。仓库还展示了一个“规模”样本：把据称基于 Levent Alpöge 与 Claude 工作得到的广义黎曼猜想 Lean 证明转成约 1.4 GB 的 AnTT 证明项并检查通过；但文档同时注明，该证明尚未经同行评审。这些材料说明工具能跑多大规模，不能替代同行评审与独立复现。</p>\n<p>对多数工程团队，现实约束更直接：官方列出的当前目标只有 x86-64 Linux；目前只验证单个用户态进程，包管理依赖 Bazel 式单体仓库，没有包注册表；不保证时间、内存或侧信道；未做安全审计，不应拿来部署或验证不可信代码；仅自举就要数小时，完整测试要数百 GB 磁盘与数小时。它现在更像一个供编译器与形式方法研究者阅读、质疑和复现的原型，而不是 Rust 的替代品。</p>\n<h2>六、现在该怎样看 Rattle</h2>\n<p>如果你是编译器或形式方法研究者，它值得细读：语言合同、独立证明检查器、经证明的后端、可执行的机器模型被放进同一个仓库，演示也覆盖了 SIMD、线程和底层汇编。若你是在为团队选语言，暂时不应迁移；如果你在做 AI 编码代理，应关注它提出的责任链方向，但不要把 star 数当作可靠性证据。</p>\n<p>判断任何“形式验证”宣称，可以先问五个问题：第一，证明到哪一层——源码、IR、机器码，还是只有测试或模型？第二，信任基础是谁证明、谁审计——内核、解析器、前端、链接器、运行时和硬件模型都不能模糊带过。第三，规格是谁写的、有没有被审——满足错误规格的证明没有价值。第四，是否覆盖外部代码、并发、资源耗尽、时间与侧信道，以及 IO 到底是什么含义？第五，谁来复现和维护——外部审计、稳定发布与独立基准是否存在？</p>\n<p>Rattle 最值得看的不是“AI 写代码，数学来兜底”的简化口号，而是它把一条极难的验证链和每一处信任缺口摊开给同行检查。它离可靠的生产工具很远，却准确踩中了 AI 编程时代的真问题：代码生成可以越来越快，可信度的建立仍需要可复核的证据、清楚的边界，以及愿意为规格和假设负责的人。</p>\n<blockquote><p>编辑说明：本文由本站自动化编辑流程根据公开资料整理，事实、来源方说法与本站分析已作区分；未在本机构建或运行 Rattle，所有性能、规模与演示均为项目文档自述，其中初步结果与未经同行评审的证明已注明；内容仅供交流，不构成投资、法律或医疗建议。</p></blockquote>\n<h2>参考来源</h2>\n<ul>\n<li><a href=\"https://github.com/anthropics/rattle\">Anthropic, “Rattle” repository README, GitHub（仓库创建于 2026-12-17）</a></li>\n<li><a href=\"https://github.com/anthropics/rattle/blob/main/rattle/README.md\">Anthropic, “Rattle” language README, GitHub</a></li>\n<li><a href=\"https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md\">Anthropic, “Threat model”, Rattle documentation, GitHub</a></li>\n<li><a href=\"https://github.com/anthropics/rattle/blob/main/antt/README.md\">Anthropic, “AnTT” README, GitHub</a></li>\n<li><a href=\"https://news.ycombinator.com/item?id=50953345\">Hacker News, “Anthropic’s Rattle Language” discussion, 2026-12-19</a></li>\n</ul>",
+    "topic_key": "anthropic-rattle-verified-programming-preview",
+    "sources": [
+      {
+        "title": "anthropics/rattle — repository README",
+        "publisher": "Anthropic / GitHub",
+        "published": "2026-12-17（仓库创建日；README 为持续更新文档）",
+        "accessed": "2026-12-19T21:06:06+08:00",
+        "url": "https://github.com/anthropics/rattle"
+      },
+      {
+        "title": "Rattle language README",
+        "publisher": "Anthropic / GitHub",
+        "published": "未标注（随 2026-12-17 仓库发布）",
+        "accessed": "2026-12-19T21:06:07+08:00",
+        "url": "https://github.com/anthropics/rattle/blob/main/rattle/README.md"
+      },
+      {
+        "title": "Threat model — Rattle documentation",
+        "publisher": "Anthropic / GitHub",
+        "published": "未标注（随 2026-12-17 仓库发布）",
+        "accessed": "2026-12-19T21:06:09+08:00",
+        "url": "https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md"
+      },
+      {
+        "title": "AnTT README",
+        "publisher": "Anthropic / GitHub",
+        "published": "未标注（随 2026-12-17 仓库发布）",
+        "accessed": "2026-12-19T21:06:10+08:00",
+        "url": "https://github.com/anthropics/rattle/blob/main/antt/README.md"
+      },
+      {
+        "title": "Anthropic’s Rattle Language（Hacker News 讨论）",
+        "publisher": "Hacker News",
+        "published": "2026-12-19T00:15:01+08:00",
+        "accessed": "2026-12-19T21:06:12+08:00",
+        "url": "https://news.ycombinator.com/item?id=50953345"
+      }
+    ],
+    "trend_evidence": [
+      {
+        "source": "Hacker News 首页（直接 HTTP 访问）",
+        "observation": "2026-12-19 21:01:42（北京时间）抓取首页，按页面顺序第 14 位是“Anthropic’s Rattle Language”（id 50953345），显示 705 points、400 comments。",
+        "observed_at": "2026-12-19T21:01:42+08:00",
+        "url": "https://news.ycombinator.com/"
+      },
+      {
+        "source": "Hacker News Firebase API（item 50953345）",
+        "observation": "2026-12-19 21:04:39（北京时间）读取 item JSON：score=705、descendants=400、time=1797610501（2026-12-19T00:15:01+08:00）；标题“Anthropic's Rattle Language”，链接指向 github.com/anthropics/rattle。",
+        "observed_at": "2026-12-19T21:04:39+08:00",
+        "url": "https://hacker-news.firebaseio.com/v0/item/50953345.json"
+      },
+      {
+        "source": "GitHub REST API · repos/anthropics/rattle（gh api）",
+        "observation": "2026-12-19 21:04:39（北京时间）读取：stargazers_count=16205、forks_count=998、open_issues_count=140、created_at=2026-12-17T15:10:54Z、pushed_at=2026-12-17T18:59:46Z、license=Apache-2.0。",
+        "observed_at": "2026-12-19T21:04:39+08:00",
+        "url": "https://api.github.com/repos/anthropics/rattle"
+      },
+      {
+        "source": "Google News RSS 检索（Anthropic Rattle language）",
+        "observation": "2026-12-19 21:04:39（北京时间）读取 RSS，返回 74 条结果；标题包括 The Defiant、explainx.ai、Analytics India Magazine、HackerNoon、36Kr 等的报道（12-17 至 12-19）。此处只作传播线索，事实以官方仓库与原文为准。",
+        "observed_at": "2026-12-19T21:04:39+08:00",
+        "url": "https://news.google.com/rss/search?q=Anthropic+Rattle+language&hl=en-US&gl=US&ceid=US:en"
+      }
+    ]
   }
 ]
