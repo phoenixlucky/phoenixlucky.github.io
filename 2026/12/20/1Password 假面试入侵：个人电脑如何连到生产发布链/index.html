@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1Password 假面试入侵：个人电脑如何连到生产发布链 - 鱼子酱</title>
+<meta name="theme-color" content="#131942">
+  <meta content="1Password 公布 11 月入侵的根因：假招聘面试先感染开发者个人电脑，再借 SSH 与 GitHub 令牌进入生产环境。本文梳理攻击链、实际泄露范围与修复。" name="description"/>
+  <meta content="鱼子酱" name="application-name"/>
+  <meta content="/img/favicon.svg?v=20261216-3" name="msapplication-TileImage"/>
+  <meta content="yes" name="apple-mobile-web-app-capable"/>
+  <meta content="鱼子酱" name="apple-mobile-web-app-title"/>
+  <meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+  <meta content="blog" property="og:type"/>
+  <meta content="1Password 假面试入侵：个人电脑如何连到生产发布链" property="og:title"/>
+  <meta content="https://phoenixlucky.github.io/2026/12/20/1Password%20%E5%81%87%E9%9D%A2%E8%AF%95%E5%85%A5%E4%BE%B5%EF%BC%9A%E4%B8%AA%E4%BA%BA%E7%94%B5%E8%84%91%E5%A6%82%E4%BD%95%E8%BF%9E%E5%88%B0%E7%94%9F%E4%BA%A7%E5%8F%91%E5%B8%83%E9%93%BE/" property="og:url"/>
+  <meta content="鱼子酱" property="og:site_name"/>
+  <meta content="1Password 公布 11 月入侵的根因：假招聘面试先感染开发者个人电脑，再借 SSH 与 GitHub 令牌进入生产环境。本文梳理攻击链、实际泄露范围与修复。" property="og:description"/>
+  <meta content="zh_CN" property="og:locale"/>
+  <meta content="https://phoenixlucky.github.io/img/og_image.webp" property="og:image"/>
+  <meta content="2026-12-20T21:08:10+08:00" property="article:published_time"/>
+  <meta content="2026-12-20T21:08:10+08:00" property="article:modified_time"/>
+  <meta content="Ethan Wilkins" property="article:author"/>
+  <meta content="安全" property="article:tag"/>
+  <meta content="进阶" property="article:tag"/>
+  <meta content="Linux" property="article:tag"/>
+  <meta content="summary" name="twitter:card"/>
+  <meta content="https://phoenixlucky.github.io/img/og_image.webp" property="twitter:image:src"/>
+  <link href="/manifest.json" rel="manifest"/>
+  <link href="https://phoenixlucky.github.io/2026/12/20/1Password%20%E5%81%87%E9%9D%A2%E8%AF%95%E5%85%A5%E4%BE%B5%EF%BC%9A%E4%B8%AA%E4%BA%BA%E7%94%B5%E8%84%91%E5%A6%82%E4%BD%95%E8%BF%9E%E5%88%B0%E7%94%9F%E4%BA%A7%E5%8F%91%E5%B8%83%E9%93%BE/" rel="canonical"/>
+  <link href="/img/favicon.svg?v=20261216-3" rel="icon"/>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://phoenixlucky.github.io/2026/12/20/1Password%20%E5%81%87%E9%9D%A2%E8%AF%95%E5%85%A5%E4%BE%B5%EF%BC%9A%E4%B8%AA%E4%BA%BA%E7%94%B5%E8%84%91%E5%A6%82%E4%BD%95%E8%BF%9E%E5%88%B0%E7%94%9F%E4%BA%A7%E5%8F%91%E5%B8%83%E9%93%BE/"}, "headline": "1Password 假面试入侵：个人电脑如何连到生产发布链", "image": ["https://phoenixlucky.github.io/img/og_image.webp"], "datePublished": "2026-12-20T21:08:10+08:00", "dateModified": "2026-12-20T21:08:10+08:00", "author": {"@type": "Person", "name": "Ethan Wilkins"}, "publisher": {"@type": "Organization", "name": "鱼子酱", "logo": {"@type": "ImageObject", "url": "https://phoenixlucky.github.io/img/logo.svg"}}, "description": "1Password 公布 11 月入侵的根因：假招聘面试先感染开发者个人电脑，再借 SSH 与 GitHub 令牌进入生产环境。本文梳理攻击链、实际泄露范围与修复。"}</script>
+<link rel="preload" as="image" href="/img/night.webp" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="/css/subpage.css?v=20261216-3">
+<script src="/js/subpage.js?v=20261216-3" defer></script>
+<script>try{if(localStorage.getItem('night.theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
+<link rel="stylesheet" href="/css/reading.css?v=20261216-3">
+<script defer src="/js/reading-catalog.js?v=20261216-3"></script>
+<script defer src="/js/reading.js?v=20261216-3"></script>
+</head>
+<body class="page page--post" data-search-index="/search-index.json?v=20261216-3">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="reading-progress" aria-hidden="true"><span></span></div>
+<header class="masthead masthead--post">
+ <div class="wrap bar">
+  <a class="brand" href="/"><svg aria-hidden="true" style="stroke:none" viewbox="0 0 32 32"><path d="M3 6h4v2h3v3h12V8h3V6h4v9h2v10h-3v3H4v-3H1V15h2Z" fill="#fff"></path><path d="M3 6h4v2h3v3h5v4H3Z" fill="#ffac69"></path><path d="M29 6h-4v2h-3v3h-4v4h11Z" fill="#77749c"></path><path d="M8 17h3v4H8zm13 0h3v4h-3zm-7 4h4v2h-4z" fill="#292644"></path><path d="M4 22h5v2H4zm19 0h5v2h-5z" fill="#ff98ad"></path></svg>鱼子酱</a>
+  <nav id="nav" class="nav" aria-label="主导航"><a href="/">首页</a><a href="/archives/">归档</a><a href="/categories/">分类</a><a href="/tags/">标签</a><a href="/about/">关于</a></nav>
+  <button class="search" type="button" aria-label="搜索文章" aria-haspopup="dialog" aria-controls="search-dialog" data-search-open><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd>/</kbd></button>
+  <button class="menu" type="button" aria-label="导航菜单" aria-controls="nav" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+ </div>
+ <div class="wrap hero">
+  <nav class="crumbs" aria-label="面包屑"><ol><li><a href="/">首页</a></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></li><li><a href="/categories/">分类</a></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></li><li><a href="/categories/AI%E4%B8%8E%E6%96%B0%E6%8A%80%E6%9C%AF/">AI与新技术</a></li></ol></nav>
+  <h1 class="hero__title">1Password 假面试入侵：个人电脑如何连到生产发布链</h1>
+  <p class="hero__lead">假面试、个人电脑、SSH、GitHub 令牌、分支权限与发布标签，这些环节单独看都不新鲜，却在 1Password 的事故里排成了一条直通生产环境的路径。</p>
+  <ul class="hero__meta" aria-label="页面信息"><li><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><span><time datetime="2026-12-20">2026-12-20</time></span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>10 分钟读完</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg><span>约 2964 字</span></li></ul>
+ </div>
+</header>
+<main id="main" class="wrap page-main">
+ <div class="post-layout">
+  <article class="post">
+   <div class="post__paper"><div class="reader-tools" hidden>
+ <div role="group" aria-label="正文字号">
+  <button data-size="small" aria-label="小号字">小</button>
+  <button data-size="normal" aria-label="默认字号">中</button>
+  <button data-size="large" aria-label="大号字">大</button>
+ </div>
+ <button class="copy-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7L12 5M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7L12 19"/></svg><span aria-live="polite">复制链接</span></button>
+</div><details class="toc-mobile">
+ <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><span class="toc-mobile__label">目录</span><span class="toc-mobile__current">共 6 节</span><svg class="toc-mobile__chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></summary>
+ <nav aria-label="文章目录（小屏）"><ol class="toc"><li class="depth-0"><a href="#一-从-现场编程-到内部-github-令牌" data-toc-target="一-从-现场编程-到内部-github-令牌">一、从“现场编程”到内部 GitHub 令牌</a></li><li class="depth-0"><a href="#二-两处被绕开的假设-分支保护与发布标签" data-toc-target="二-两处被绕开的假设-分支保护与发布标签">二、两处被绕开的假设：分支保护与发布标签</a></li><li class="depth-0"><a href="#三-被拿走与没被拿走的东西" data-toc-target="三-被拿走与没被拿走的东西">三、被拿走与没被拿走的东西</a></li><li class="depth-0"><a href="#四-为什么不能只读成-linux-出局" data-toc-target="四-为什么不能只读成-linux-出局">四、为什么不能只读成“Linux 出局”</a></li><li class="depth-0"><a href="#五-给团队和个人的检查清单" data-toc-target="五-给团队和个人的检查清单">五、给团队和个人的检查清单</a></li><li class="depth-0"><a href="#参考来源" data-toc-target="参考来源">参考来源</a></li></ol></nav>
+</details>
+<div class="prose"><p>12 月 17 日，1Password 公布了 11 月安全事故的<a href="https://1password.com/blog/security-incident-root-cause-remediation-nov-2026">根因分析</a>与<a href="https://1password.com/blog/security-incident-technical-analysis-nov-2026">技术复盘</a>。11 月 25 日的<a href="https://1password.com/blog/update-on-nov-2026-security-incident">客户更新</a>已经确认，攻击者拿到了部分用户的账户信息与私有源代码；新报告把过程放回时间线：一条招聘消息、一台个人电脑、一次“现场编程”，怎样一步步连到了生产后端的数据下载。</p>
+<p>《The Register》12 月 18 日的<a href="https://www.theregister.com/security/2026/12/18/1password-to-ditch-corporate-linux-devices-after-bogus-job-interview-led-to-breach/5317662">报道</a>把重点放在 1Password 将弃用内部 Linux 企业设备。但只记住“Linux 被淘汰”会漏掉更重要的部分：身份、代码托管、CI/CD 与发布标签之间的信任，几乎每个环节都留了一条能走通的路。</p>
+<h2 id="一-从-现场编程-到内部-github-令牌">一、从“现场编程”到内部 GitHub 令牌</h2>
+<p>据技术复盘，11 月初，一名开发者收到自称代表一家欧洲大型金融科技公司的招聘人员消息，应聘岗位是后端开发；对方随后安排了一场“现场编程”考核。11 月 14 日，开发者把题目仓库下载到自己的个人电脑并完成作答，恶意代码也随之进入这台设备。</p>
+<p>1Password 说，攻击者利用了已经存在的 SSH 连接，从个人电脑跳到这名开发者的公司 Linux 设备。这里的问题不是系统品牌，而是该设备只部署了部分安全工具。通过这一步，攻击者窃取了开发者在公司 GitHub 内部组织的 GitHub CLI OAuth 令牌。技术复盘记录：11 月 17 日，攻击者用该令牌查看用户、组织和私有仓库，从初始访问不到 9 分钟就克隆了首批仓库；约两天后，他们又克隆了更多。令牌的权限记录包括 <code>gist</code>、<code>read:org</code>、<code>read:packages</code>、<code>repo</code> 与 <code>workflow</code>。</p>
+<p>调查还在一个仓库中发现硬编码的 AWS 服务账号密钥。它的权限很小，只能列出某个非生产存储桶里的文件名；但这也说明，一个已经能进入代码库的攻击者，会把所有“顺手留在代码里的钥匙”都试一遍。</p>
+<h2 id="二-两处被绕开的假设-分支保护与发布标签">二、两处被绕开的假设：分支保护与发布标签</h2>
+<p>拿到仓库访问权，并不自动等于拿到生产权限。技术分析还原出的下一段链路，最值得使用 GitHub Actions 的团队细读：攻击者先查看各仓库的环境、secrets 与 variables 名称，再读 rulesets，建立“哪里掌握部署凭据、哪些分支和标签被保护”的目标清单。</p>
+<p>随后，他们从 <code>main</code> 开了一个新分支，覆盖现有的 workflow。1Password 的分支保护覆盖 <code>main</code> 与 release 分支，但新分支不在保护范围内；新分支上的工作流仍能访问仓库级 secrets。攻击者把秘密编码后写进 job 日志，而 GitHub 的 secret masking 识别不了这种编码。触发方式有两条：可手动运行的工作流，用 <code>workflow_dispatch</code> 从新分支启动；只响应 pull request 的工作流，则从同仓库的新分支向 <code>main</code> 发 PR。对 GitHub 而言，同仓库分支不是来自 fork 的不可信变更，secrets 会被交给 job，攻击者再下载运行日志。</p>
+<p>发布链也绕开了审批。1Password 的正常流程是变更经评审合并后，由发布自动化打标签；部署工作流默认 release 标签只会指向已审核的提交。技术分析说，组织级和仓库级的标签规则存在缺口，而能写仓库的人也可以创建标签。攻击者用与发布模式匹配的标签指向自己未评审的提交，流水线便照常构建并部署。第一次构建失败；攻击者下载失败日志，30 秒后推送修复，补回一个依赖的容器，下一版便成功上线。那个提交还改写了服务发布 workflow，删掉测试等不用于部署的步骤。</p>
+<h2 id="三-被拿走与没被拿走的东西">三、被拿走与没被拿走的东西</h2>
+<p>根据根因报告，11 月 19 日，恶意代码在一个生产后端服务中上线；恶意版本存活 24 分钟后服务被回滚，持续交付系统被暂停。技术复盘补充，这 24 分钟里有 4 分钟与内容通过 CDN 传播有关。攻击者没有直接连接数据库或存储，而是让生产服务的代码用自身云角色执行数据库查询，并借一个已有 API 路由、用服务自己的 CDN 签名密钥生成 24 小时有效的下载链接。代码只存在于服务器，没有改动 1Password 的 App 或浏览器扩展，也没有修改客户数据。</p>
+<p>被下载的是美国环境里一部分用户的账户记录；加拿大、欧洲等区域使用独立基础设施。1Password 没有公开受影响人数；《The Register》也指出，公司仍未给出这个数字。公开的数据范围包括姓名、邮箱、语言设置、账户与用户标识及创建和最近登录时间、状态与偏好、公钥、SRP verifier 与参数、Secret Key 开头的非秘密格式与标识、内部文件引用，以及某些邀请、配置和恢复邮件中的验证令牌；此外还有私有仓库的源代码。公司说已通知所有数据被涉及的客户。</p>
+<p>事件没有演变成“密码库被搬走”，关键在 1Password 的架构：密码库内容在客户端由账户密码与设备生成的 Secret Key 派生密钥加密，服务器不持有账户密码、Secret Key 或 Device Key；它保存的是 SRP verifier，用来验证登录证明，不可逆，也不能直接用来登录或解密。官方说审查访问日志后未发现加密密码库被访问或下载。那些邮件链接里的令牌也不能单独完成恢复或配置，还需要发送到注册邮箱的确认码；公司把确认码从 6 位数字改成 10 位字母数字，并说未见有人滥用或暴力尝试相关流程。</p>
+<p>这不代表事情只是虚惊。邮箱和账户元数据可以拼出更可信的钓鱼目标，源代码也有商业价值。1Password 自己就提醒用户警惕意外的邀请、恢复、短信或电话，并强调不会向用户索要账户密码或 Secret Key。零知识设计守住了最敏感的一层，却没有替代身份验证和发布系统的外围控制。</p>
+<h2 id="四-为什么不能只读成-linux-出局">四、为什么不能只读成“Linux 出局”</h2>
+<p>1Password 的整改清单里，最显眼的是“内部 Linux 企业设备将完全弃用”：Linux 设备只有在拥有完整且强制的安全工具栈时才能登录敏感公司资源，同时公司正在完全弃用内部 Linux 企业设备。其他措施包括：将禁止入站远程连接从政策变成技术控制，吊销或轮换攻击者接触过的凭据，只允许受认可的发布自动化创建 release 标签，所有变更在合并、打标签前必须走 PR 审批，发布凭据按 job 发放、只给审核过的代码并限定到单一仓库，删除权限过宽的旧 CI 角色，把长期发布令牌移入受保护环境，以及加强对规则、环境与秘密变更的检测。</p>
+<p>《The Register》用“ditch corporate Linux devices”作标题，很容易让人读成“Linux 不安全，别的系统赢了”。从已披露的材料看，这样读太粗：根因不是某个 Linux 内核漏洞，起点是个人电脑上的假面试，放大器是 SSH 通道、GitHub 令牌、分支保护范围与发布标签规则的缺口；官方也说那台 Linux 设备的缺陷是“只部署了部分安全工具”。如果一个组织允许个人环境 SSH 进入企业设备，或让未受完整管理的设备接触敏感资源，别的操作系统同样可能形成类似路径。1Password 选择退役一条难以维持全面控制的内部设备线，是管理上的取舍，不是对其他系统的安全认证。</p>
+<p>边界也还在。1Password 表示已请 CrowdStrike 独立验证调查、遏制与修复，但这项审查还在进行，尚未看到与报告矛盾的证据。因而本文引用的时间线、影响范围与根因，目前主要依据 1Password 自己的调查；独立验证结束后，结论可能被更新。</p>
+<h2 id="五-给团队和个人的检查清单">五、给团队和个人的检查清单</h2>
+<p>把这次事故翻译成动作，可以分四组：</p>
+<ul>
+<li><strong>个人设备边界。</strong>对未经核实的招聘人员与“现场编程”仓库保持怀疑；必须做题时，用与公司资产隔离的临时虚拟机、容器或公司认可的沙箱，不要在工作 SSH 密钥、GitHub 登录态长期存在的个人电脑上直接运行。招聘方要求你绕过公司的设备与安全流程，本身就该拉响警报。</li>
+<li><strong>设备与身份。</strong>企业资源只允许满足完整管理要求的设备访问；入站远程连接不能只写在制度里，还要有技术控制；GitHub CLI 与 OAuth 凭据要最小权限、短时有效，个人设备不保留长期企业登录；扫描并清除仓库里硬编码的云密钥。</li>
+<li><strong>GitHub Actions 与发布。</strong>不要只保护 <code>main</code>。为 workflow 文件和标签创建设置规则，为敏感环境加人工审批；别让未审核分支拿到仓库级 secrets；理解同仓库 PR 与 fork PR 在 secrets 上的信任差别；只有受信自动化能在已审核的提交上创建发布标签，构建凭据按 job、按仓库发放，且不应交给能改 workflow 的未审核代码。</li>
+<li><strong>检测与演练。</strong>假设令牌会被偷：能否迅速吊销登录、暂停部署系统、回滚服务、定位异常的工作流运行与日志下载？复盘里，1Password 在恶意版本上线 24 分钟后回滚；这个成绩值得肯定，但事故也说明，单靠检测不够，关键权限的默认值必须更难被绕过。</li>
+</ul>
+<p>1Password 的复盘最有价值之处，是它没有把事故压成一个单一漏洞。它列出的是一串日常选择：个人电脑与企业设备之间的边界、一枚权限很大的令牌、一个不安全的临时分支、一个被误认为可信的发布标签。任一环节有更严的技术控制，这条链都可能断掉。密码管理器用零知识加密守住了密码库；对普通团队，同样该问的也许不是“我们有没有密码管理器”，而是“从一名员工的登录态到生产发布，沿途有多少道真正强制执行的关口？”</p>
+<blockquote><p>编辑说明：本文由本站自动化编辑流程根据公开资料整理，事实、来源方说法与本站分析已作区分；未独立获取或验证 1Password 内部日志，事故时间线与范围主要依据其公开报告及媒体报道，CrowdStrike 的独立验证尚未完成；内容仅供交流，不构成投资、法律或医疗建议。</p></blockquote>
+<h2 id="参考来源">参考来源</h2>
+<ul>
+<li><a href="https://1password.com/blog/security-incident-root-cause-remediation-nov-2026">1Password, “November 2026 Security Incident: Root Cause and Remediation”, 2026-12-17</a></li>
+<li><a href="https://1password.com/blog/security-incident-technical-analysis-nov-2026">1Password, “November 2026 Security Incident: Technical Analysis”, 2026-12-17</a></li>
+<li><a href="https://1password.com/blog/update-on-nov-2026-security-incident">1Password, “Update on a security incident involving 1Password’s backend systems”, 2026-11-25（12-17 更新）</a></li>
+<li><a href="https://www.theregister.com/security/2026/12/18/1password-to-ditch-corporate-linux-devices-after-bogus-job-interview-led-to-breach/5317662">The Register, “1Password to ditch corporate Linux devices after bogus job interview led to breach”, 2026-12-18</a></li>
+<li><a href="https://news.ycombinator.com/item?id=50965782">Hacker News, “1Password to stop using Linux devices after fake job interview led to breach”, 2026-12-19</a></li>
+</ul></div>
+<footer class="post__footer">
+ <div class="post__taxonomy"><span class="post__taxonomy-label"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.6 13.4 12 22 2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg>标签</span><a class="tag-chip" href="/tags/%E5%AE%89%E5%85%A8/"><span aria-hidden="true">#</span>安全</a><a class="tag-chip" href="/tags/%E8%BF%9B%E9%98%B6/"><span aria-hidden="true">#</span>进阶</a><a class="tag-chip" href="/tags/Linux/"><span aria-hidden="true">#</span>Linux</a></div>
+ <div class="post__fineprint"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>作者 Ethan Wilkins</span><span><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>最后更新 <time datetime="2026-12-20">2026-12-20</time></span></div>
+</footer>
+</div>
+   <nav class="post-nav" aria-label="相邻文章"><a class="post-nav__item is-next is-single" href="/2026/12/19/Anthropic%20Rattle%EF%BC%9A%E6%8A%8A%E7%A8%8B%E5%BA%8F%E9%AA%8C%E8%AF%81%E5%81%9A%E5%88%B0%E6%9C%BA%E5%99%A8%E7%A0%81/" rel="next"><span class="post-nav__label">下一篇<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span><span class="post-nav__title">Anthropic Rattle：把程序验证做到机器码</span><span class="post-nav__date">2026-12-19</span></a></nav>
+   <nav class="related" aria-label="相关阅读"><h2>相关阅读</h2><a href="/2025/09/25/linux%E8%B6%85%E7%BA%A7%E5%91%BD%E4%BB%A4%20%E6%B8%85%E7%90%86/">
+ <span class="thumb tint-teal" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM7 9l3 3-3 3m6 0h4"/></svg></span>
+ <span><strong>linux超级命令 清理</strong><small>Linux · 1 分钟</small></span>
+ <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+</a><a href="/2025/09/17/linux%E7%9A%84shell%20%E5%91%BD%E4%BB%A4%E5%92%8Cbash%20%E7%89%B9%E6%80%A7/">
+ <span class="thumb tint-teal" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM7 9l3 3-3 3m6 0h4"/></svg></span>
+ <span><strong>linux的shell 命令和bash 特性</strong><small>Linux · 2 分钟</small></span>
+ <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+</a><a href="/2025/09/04/%E5%BD%92%E4%B8%80%E5%8C%96%EF%BC%88Normalization%EF%BC%89%20%E6%95%B0%E6%8D%AE%E6%A0%87%E5%87%86%E5%8C%96%E7%BC%A9%E6%94%BE%E5%B8%B8%E8%A7%81%E6%96%B9%E6%B3%95/">
+ <span class="thumb tint-teal" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z"/></svg></span>
+ <span><strong>归一化（Normalization） 数据标准化缩放常见方法</strong><small>进阶 · 3 分钟</small></span>
+ <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+</a></nav>
+  </article>
+  <aside class="post-rail" aria-label="文章目录">
+ <div class="toc-card">
+  <div class="toc-card__head"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><span>目录</span><span class="toc-card__count">6 节</span></div>
+  <nav aria-label="文章目录"><ol class="toc"><li class="depth-0"><a href="#一-从-现场编程-到内部-github-令牌" data-toc-target="一-从-现场编程-到内部-github-令牌">一、从“现场编程”到内部 GitHub 令牌</a></li><li class="depth-0"><a href="#二-两处被绕开的假设-分支保护与发布标签" data-toc-target="二-两处被绕开的假设-分支保护与发布标签">二、两处被绕开的假设：分支保护与发布标签</a></li><li class="depth-0"><a href="#三-被拿走与没被拿走的东西" data-toc-target="三-被拿走与没被拿走的东西">三、被拿走与没被拿走的东西</a></li><li class="depth-0"><a href="#四-为什么不能只读成-linux-出局" data-toc-target="四-为什么不能只读成-linux-出局">四、为什么不能只读成“Linux 出局”</a></li><li class="depth-0"><a href="#五-给团队和个人的检查清单" data-toc-target="五-给团队和个人的检查清单">五、给团队和个人的检查清单</a></li><li class="depth-0"><a href="#参考来源" data-toc-target="参考来源">参考来源</a></li></ol></nav>
+ </div>
+</aside>
+ </div>
+</main>
+<footer class="site-footer"><div class="wrap">© 2026 鱼子酱 · Ethan Wilkins</div></footer>
+<dialog id="search-dialog" class="search-dialog" aria-label="搜索文章">
+ <form class="search-form" role="search" novalidate><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" name="q" placeholder="搜索文章或页面" aria-label="搜索文章或页面" autocomplete="off" spellcheck="false" autofocus><button class="search-close" type="button" aria-label="关闭搜索">×</button></form>
+ <div id="search-results" class="search-results" role="region" aria-label="搜索结果"><div class="search-state"><p>启用 JavaScript 后即可搜索。</p></div></div>
+ <div class="search-foot" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div>
+</dialog>
+<button class="to-top" type="button" aria-label="返回顶部" title="返回顶部" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
+</body>
+</html>

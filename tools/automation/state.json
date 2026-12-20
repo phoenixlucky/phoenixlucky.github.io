@@ -42,6 +42,19 @@
         "https://github.com/anthropics/rattle/blob/main/antt/README.md",
         "https://news.ycombinator.com/item?id=50953345"
       ]
+    },
+    {
+      "date": "2026-12-20",
+      "title": "1Password 假面试入侵：个人电脑如何连到生产发布链",
+      "url": "https://phoenixlucky.github.io/2026/12/20/1Password%20%E5%81%87%E9%9D%A2%E8%AF%95%E5%85%A5%E4%BE%B5%EF%BC%9A%E4%B8%AA%E4%BA%BA%E7%94%B5%E8%84%91%E5%A6%82%E4%BD%95%E8%BF%9E%E5%88%B0%E7%94%9F%E4%BA%A7%E5%8F%91%E5%B8%83%E9%93%BE/",
+      "topic_key": "1password-fake-interview-github-release-chain",
+      "sources": [
+        "https://1password.com/blog/security-incident-root-cause-remediation-nov-2026",
+        "https://1password.com/blog/security-incident-technical-analysis-nov-2026",
+        "https://1password.com/blog/update-on-nov-2026-security-incident",
+        "https://www.theregister.com/security/2026/12/18/1password-to-ditch-corporate-linux-devices-after-bogus-job-interview-led-to-breach/5317662",
+        "https://news.ycombinator.com/item?id=50965782"
+      ]
     }
   ]
 }
