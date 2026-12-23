@@ -628,5 +628,67 @@
         "url": "https://news.google.com/rss/search?q=Anthropic%20Claude%20Opus%205.6%20Sonnet%205.6%20December%2021%202026&hl=en-US&gl=US&ceid=US:en"
       }
     ]
+  },
+  {
+    "title": "OpenRouter Verified ZDR：零留存如何验证",
+    "date": "2026-12-23",
+    "updated": "2026-12-23",
+    "publishedAt": "2026-12-23T21:27:22+08:00",
+    "updatedAt": "2026-12-23T21:27:22+08:00",
+    "excerpt": "OpenRouter 推出 Verified ZDR，为首日 127 个模型加上季度审计或安全评估、持续金丝雀测试；它让“不保存数据”更可查，但审计范围、CSAM 例外与仍靠自我声明的部分需看清。",
+    "summary": "零数据留存从来不只是隐私开关。本文解释 Verified ZDR 查什么、怎样取得徽标，以及审计不能替你保证的三件事。",
+    "categories": [
+      "AI与新技术"
+    ],
+    "tags": [
+      "AI",
+      "安全",
+      "商业"
+    ],
+    "html": "<p>12 月 21 日，模型路由平台 OpenRouter 发布 <a href=\"https://openrouter.ai/blog/announcements/verified-zdr/\">Verified ZDR</a>：给通过额外审核的模型供应商加一层“已验证零数据留存”标记，用户可以只把请求发给这些供应商。公告称上线首日覆盖 127 个模型。到 12 月 23 日 21 时，这则消息在 <a href=\"https://news.ycombinator.com/item?id=51012951\">Hacker News</a> 的讨论已有 501 分、217 条评论——热度不算最高，但它讨论的是一个很具体的问题：除了让供应商自己说“不存”，还能怎样验证？</p>\n<p>零数据留存（Zero Data Retention，ZDR）常被当成一个可以一键关闭的隐私开关。Verified ZDR 的看点，正是把“承诺”拆成可检查的配置、日志、缓存与审计证据；同时，公告和 OpenRouter 自己的 CSAM 说明也划出了几条容易被忽略的例外。</p>\n<h2>一、它比普通 ZDR 多了什么</h2>\n<p>按照公告的描述，Standard ZDR 靠供应商自我声明：供应商承诺不保留、不训练提示词与输出，OpenRouter 还会持续做金丝雀和指纹测试。Verified ZDR 在这个基础上增加了季度独立审计。每个符合条件的端点会显示徽标和取得资格的原因；经过独立审计的供应商还要显示上次审计日期和公开摘要。所有用户都可以在隐私设置里打开“仅 Verified ZDR”，企业管理员可以在组织范围强制执行。</p>\n<p>分支是这样的：一家经过独立审计的安全公司按 OpenRouter 的 ZDR 定义检查供应商；或者，主要云平台与一线实验室可以通过 Stripe 的供应商安全评估进入这一层。公告举了 Google Vertex、Amazon Bedrock 和 OpenAI 的例子，并说 Modal 是首家通过独立审计的供应商。不管走哪条路，都要接受 OpenRouter 的持续金丝雀测试，并公开安全细节。简单说，Standard ZDR 解决“你承诺了吗”，Verified ZDR 进一步追问“谁能拿证据支持这句承诺”。</p>\n<h2>二、“零留存”不是“零处理”</h2>\n<p>公告把 ZDR 的边界写得比口号细得多。对经 OpenRouter 路由的流量，供应商符合 ZDR 的定义，至少要满足：提示、补全、图片、文件、工具输入输出不能写入磁盘、对象存储、数据库、数据仓库或备份；内容不能进入日志、追踪、指标、错误报告、崩溃转储或第三方可观测性系统；内存与缓存——包括提示缓存和 KV 缓存——只能在完成请求所需的时间内存在；内容不能用于训练、评估、微调或人工审核；不能发送给没有向 OpenRouter 披露的一方。例外如果被允许，必须写明保留期限，并在端点上显示出来。</p>\n<p>这份清单解释了为什么“零留存”仍然需要审计。一个请求在到达推理引擎前后，会经过负载均衡器、网关、代理、内部服务和监控栈；其中任何一个环节只要有个忘记关掉的访问日志、调试模式、不会过期的缓存或崩溃转储，内容就可能被保存下来。供应商可以真诚地认为自己遵守了承诺，系统却仍然留了副本。这不是把对方当坏人，而是承认隐私承诺要落到具体的开关和默认值上。</p>\n<h2>三、审计查的不是一张问卷</h2>\n<p>按公告介绍，审计人员会先界定范围和版本，再沿着请求的完整路径逐段追踪：哪些组件能看到明文，哪些只做转发，哪些会缓冲或复制数据。接着是组件级的源码检查，覆盖应用日志、访问日志、调试日志及其字段、异常追踪和核心转储、数据库与队列、指标与追踪中的标签、镜像与分析管道、哈希和嵌入等派生数据，以及能让状态落盘的快照和交换空间。审计还要看基础设施配置与只读云访问，确认生产环境的日志去向、生命周期、备份、采样率和开关，与代码所声称的一致。</p>\n<p>程序安排也有针对性：审计必须每三个月重做一次，因为一次审计只反映那个时刻的系统；审计师由 OpenRouter 批准的有限几家安全公司担任；供应商直接向审计师付费，OpenRouter 不收审计或上架费；审计师须披露过去 24 个月与供应商的其他付费关系；完整报告同时交给供应商与 OpenRouter。另有一条持续性的行为验证：OpenRouter 会向真实流量注入唯一且不敏感的标记值，再观察它是否被保留或泄露。审计看系统怎么搭，金丝雀看系统在两次审计之间怎么运行。</p>\n<h2>四、这份“已验证”没有覆盖的地方</h2>\n<p>最重要的一条例外来自 OpenRouter 自己。它在 10 月公布的 <a href=\"https://openrouter.ai/blog/announcements/csam-screening/\">CSAM 筛查说明</a>中写明，所有推理请求——包括 ZDR 流量——都会在传输过程中被筛查；疑似儿童性虐待材料的内容可能被保留供人工审核，依法需要上报的材料及相关上下文还要在提交后保存一年。公告的 ZDR 定义也允许法律要求的滥用保留，只要求明确披露期限。这里的区别是：被标记的疑似内容、上报材料与所有流量的内容不是一回事；但“零留存”显然不是字面意义上的绝对不留任何东西。</p>\n<p>另外，供应商自己的安全措施仍可能保留内容一段时间，比如在内容被标记之前先做自动检查。OpenRouter 提醒，各模型实验室与供应商的筛查、保留方式可能不同，用户需要看具体端点适用的政策。公告还区分了另一个独立设置 Safety Retention：供应商可以只为检测、调查和防止滥用而保留提示与响应，承诺不用于训练，用户要明确允许才能把 ZDR 请求发给这类端点。因此，打开 Verified ZDR 并不等于检查完所有保留策略，仍要把这个开关和端点的例外说明一起看。</p>\n<p>审计本身的边界也值得记住：它以抽样和季度快照的方式审查代码与配置，可能受范围、审计师经验和当时部署状态限制；资格由 OpenRouter 审核并自行决定是否授予，审计师名单也由它批准。这是平台自办的验证项目，不是政府认证，也不自动等于符合GDPR等法规的“匿名化”或合规结论。Verified 的范围还包括一个前提——针对经 OpenRouter 路由的流量，不是替提供方其他渠道的日志政策背书。</p>\n<h2>五、普通用户与团队怎样用这条信息</h2>\n<p>个人用户可以做的很直接：如果所用的模型有这个设置，就在隐私设置里打开“仅 Verified ZDR”，然后点开具体端点，看看徽标理由、上次审计日期、公开摘要与例外说明。在需要更严格数据隔离的任务里，不要只看到绿色徽标就输入敏感信息；先确认自己的用途是否落在端点允许范围内。把提示词中的个人资料、密钥、客户数据删到任务必需的最小量，始终比事后找“不留存”更可靠。</p>\n<p>对团队来说，Verified ZDR 是一个有用的采购信号，但不是合规签字的替代品。建议把它写进供应商清单：哪些端点通过什么途径取得资格、上一次审计日期、公开摘要有没有链接、CSAM 与其他保留例外的期限是什么、是否打开 Safety Retention、企业管理员是否已全组织强制执行。高风险业务可以与端到端加密或可信执行环境结合，把“平台说已验证”与“应用只发送必要数据”分开承担。对于供应商而言，真正的门槛在于形成可复现的代码、配置和证据链，并接受季度复查，而不只是花钱买一个标签。</p>\n<h2>六、接下来值得观察什么</h2>\n<p>这次发布留下不少可以继续追问的点：127 个模型中有多少端点真正接受过独立审计，多少只是通过云平台的评估；公开摘要能否让外部研究者判断审计深度；误报的处理、被标记内容的访问控制和删除期限是什么；审计师的利益冲突披露是否足以建立信任。OpenRouter 说未来几周还会增加通过验证的供应商；如果这个项目能把审计方法、发现和修复状态持续公开，它就可能成为衡量模型 API 隐私的一个有辨识度的基准，而不只是另一个徽标。</p>\n<p>对使用模型 API 的开发者来说，这次变化提供了一个好习惯：遇到“零留存”“不训练”之类的承诺，先问三个问题——留的是什么、留多久、谁能证明。Verified ZDR 至少给出了第一版可查的答案，但是否足够，取决于你的数据有多敏感。</p>\n<blockquote><p>编辑说明：本文由本站自动化编辑流程根据 OpenRouter 官方公告、CSAM 筛查说明与 Hacker News 的公开讨论整理，事实、来源方说法与本站分析已作区分。本站未独立审计任何供应商，也未测试其数据保留行为；内容仅供交流，不构成法律或合规建议。</p></blockquote>\n<h2>参考来源</h2>\n<ul>\n<li><a href=\"https://openrouter.ai/blog/announcements/verified-zdr/\">OpenRouter, “Introducing Verified ZDR on OpenRouter”, 2026-12-21</a></li>\n<li><a href=\"https://openrouter.ai/blog/announcements/csam-screening/\">OpenRouter, “CSAM Screening Across OpenRouter”, 2026-10-27</a></li>\n<li><a href=\"https://news.ycombinator.com/item?id=51012951\">Hacker News, “Verified ZDR”, 2026-12-23</a></li>\n</ul>",
+    "topic_key": "openrouter-verified-zdr-audited-zero-data-retention",
+    "sources": [
+      {
+        "title": "Introducing Verified ZDR on OpenRouter",
+        "publisher": "OpenRouter",
+        "published": "2026-12-21",
+        "accessed": "2026-12-23T21:25:10+08:00",
+        "url": "https://openrouter.ai/blog/announcements/verified-zdr/"
+      },
+      {
+        "title": "CSAM Screening Across OpenRouter",
+        "publisher": "OpenRouter",
+        "published": "2026-10-27",
+        "accessed": "2026-12-23T21:25:14+08:00",
+        "url": "https://openrouter.ai/blog/announcements/csam-screening/"
+      },
+      {
+        "title": "Verified ZDR（Hacker News 讨论）",
+        "publisher": "Hacker News",
+        "published": "2026-12-23T04:33:31+08:00",
+        "accessed": "2026-12-23T21:25:21+08:00",
+        "url": "https://news.ycombinator.com/item?id=51012951"
+      }
+    ],
+    "trend_evidence": [
+      {
+        "source": "Hacker News 首页（直接 HTTP 访问）",
+        "observation": "2026-12-23 21:22:57（北京时间）抓取首页，按页面顺序第 12 位是“Verified ZDR”（id 51012951），显示 501 points、217 comments。",
+        "observed_at": "2026-12-23T21:22:57+08:00",
+        "url": "https://news.ycombinator.com/"
+      },
+      {
+        "source": "Hacker News Firebase API（item 51012951）",
+        "observation": "2026-12-23 21:23:50（北京时间）读取 item JSON：score=502、descendants=217、time=1797971611（2026-12-23T04:33:31+08:00）、by=Seattle3503；链接指向 OpenRouter 官方公告。",
+        "observed_at": "2026-12-23T21:23:50+08:00",
+        "url": "https://hacker-news.firebaseio.com/v0/item/51012951.json"
+      },
+      {
+        "source": "Google News RSS 检索（OpenRouter Verified ZDR）",
+        "observation": "2026-12-23 21:23:50（北京时间）读取 RSS，返回 32 条结果，头部有 Emergent、remio、Cryptopolitan、explainx.ai、The Defiant、Superpower Daily 等来源；只作传播线索，事实以 OpenRouter 官方公告和 CSAM 说明为准。",
+        "observed_at": "2026-12-23T21:23:50+08:00",
+        "url": "https://news.google.com/rss/search?q=OpenRouter%20Verified%20ZDR&hl=en-US&gl=US&ceid=US:en"
+      }
+    ]
   }
 ]

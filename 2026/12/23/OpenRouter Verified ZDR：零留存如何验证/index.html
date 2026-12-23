@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenRouter Verified ZDR：零留存如何验证 - 鱼子酱</title>
+<meta name="theme-color" content="#131942">
+  <meta content="OpenRouter 推出 Verified ZDR，为首日 127 个模型加上季度审计或安全评估、持续金丝雀测试；它让“不保存数据”更可查，但审计范围、CSAM 例外与仍靠自我声明的部分需看清。" name="description"/>
+  <meta content="鱼子酱" name="application-name"/>
+  <meta content="/img/favicon.svg?v=20261216-3" name="msapplication-TileImage"/>
+  <meta content="yes" name="apple-mobile-web-app-capable"/>
+  <meta content="鱼子酱" name="apple-mobile-web-app-title"/>
+  <meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+  <meta content="blog" property="og:type"/>
+  <meta content="OpenRouter Verified ZDR：零留存如何验证" property="og:title"/>
+  <meta content="https://phoenixlucky.github.io/2026/12/23/OpenRouter%20Verified%20ZDR%EF%BC%9A%E9%9B%B6%E7%95%99%E5%AD%98%E5%A6%82%E4%BD%95%E9%AA%8C%E8%AF%81/" property="og:url"/>
+  <meta content="鱼子酱" property="og:site_name"/>
+  <meta content="OpenRouter 推出 Verified ZDR，为首日 127 个模型加上季度审计或安全评估、持续金丝雀测试；它让“不保存数据”更可查，但审计范围、CSAM 例外与仍靠自我声明的部分需看清。" property="og:description"/>
+  <meta content="zh_CN" property="og:locale"/>
+  <meta content="https://phoenixlucky.github.io/img/og_image.webp" property="og:image"/>
+  <meta content="2026-12-23T21:27:22+08:00" property="article:published_time"/>
+  <meta content="2026-12-23T21:27:22+08:00" property="article:modified_time"/>
+  <meta content="Ethan Wilkins" property="article:author"/>
+  <meta content="AI" property="article:tag"/>
+  <meta content="安全" property="article:tag"/>
+  <meta content="商业" property="article:tag"/>
+  <meta content="summary" name="twitter:card"/>
+  <meta content="https://phoenixlucky.github.io/img/og_image.webp" property="twitter:image:src"/>
+  <link href="/manifest.json" rel="manifest"/>
+  <link href="https://phoenixlucky.github.io/2026/12/23/OpenRouter%20Verified%20ZDR%EF%BC%9A%E9%9B%B6%E7%95%99%E5%AD%98%E5%A6%82%E4%BD%95%E9%AA%8C%E8%AF%81/" rel="canonical"/>
+  <link href="/img/favicon.svg?v=20261216-3" rel="icon"/>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://phoenixlucky.github.io/2026/12/23/OpenRouter%20Verified%20ZDR%EF%BC%9A%E9%9B%B6%E7%95%99%E5%AD%98%E5%A6%82%E4%BD%95%E9%AA%8C%E8%AF%81/"}, "headline": "OpenRouter Verified ZDR：零留存如何验证", "image": ["https://phoenixlucky.github.io/img/og_image.webp"], "datePublished": "2026-12-23T21:27:22+08:00", "dateModified": "2026-12-23T21:27:22+08:00", "author": {"@type": "Person", "name": "Ethan Wilkins"}, "publisher": {"@type": "Organization", "name": "鱼子酱", "logo": {"@type": "ImageObject", "url": "https://phoenixlucky.github.io/img/logo.svg"}}, "description": "OpenRouter 推出 Verified ZDR，为首日 127 个模型加上季度审计或安全评估、持续金丝雀测试；它让“不保存数据”更可查，但审计范围、CSAM 例外与仍靠自我声明的部分需看清。"}</script>
+<link rel="preload" as="image" href="/img/night.webp" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="/css/subpage.css?v=20261216-3">
+<script src="/js/subpage.js?v=20261216-3" defer></script>
+<script>try{if(localStorage.getItem('night.theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
+<link rel="stylesheet" href="/css/reading.css?v=20261216-3">
+<script defer src="/js/reading-catalog.js?v=20261216-3"></script>
+<script defer src="/js/reading.js?v=20261216-3"></script>
+</head>
+<body class="page page--post" data-search-index="/search-index.json?v=20261216-3">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="reading-progress" aria-hidden="true"><span></span></div>
+<header class="masthead masthead--post">
+ <div class="wrap bar">
+  <a class="brand" href="/"><svg aria-hidden="true" style="stroke:none" viewbox="0 0 32 32"><path d="M3 6h4v2h3v3h12V8h3V6h4v9h2v10h-3v3H4v-3H1V15h2Z" fill="#fff"></path><path d="M3 6h4v2h3v3h5v4H3Z" fill="#ffac69"></path><path d="M29 6h-4v2h-3v3h-4v4h11Z" fill="#77749c"></path><path d="M8 17h3v4H8zm13 0h3v4h-3zm-7 4h4v2h-4z" fill="#292644"></path><path d="M4 22h5v2H4zm19 0h5v2h-5z" fill="#ff98ad"></path></svg>鱼子酱</a>
+  <nav id="nav" class="nav" aria-label="主导航"><a href="/">首页</a><a href="/archives/">归档</a><a href="/categories/">分类</a><a href="/tags/">标签</a><a href="/about/">关于</a></nav>
+  <button class="search" type="button" aria-label="搜索文章" aria-haspopup="dialog" aria-controls="search-dialog" data-search-open><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd>/</kbd></button>
+  <button class="menu" type="button" aria-label="导航菜单" aria-controls="nav" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+ </div>
+ <div class="wrap hero">
+  <nav class="crumbs" aria-label="面包屑"><ol><li><a href="/">首页</a></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></li><li><a href="/categories/">分类</a></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></li><li><a href="/categories/AI%E4%B8%8E%E6%96%B0%E6%8A%80%E6%9C%AF/">AI与新技术</a></li></ol></nav>
+  <h1 class="hero__title">OpenRouter Verified ZDR：零留存如何验证</h1>
+  <p class="hero__lead">零数据留存从来不只是隐私开关。本文解释 Verified ZDR 查什么、怎样取得徽标，以及审计不能替你保证的三件事。</p>
+  <ul class="hero__meta" aria-label="页面信息"><li><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><span><time datetime="2026-12-23">2026-12-23</time></span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>9 分钟读完</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg><span>约 2517 字</span></li></ul>
+ </div>
+</header>
+<main id="main" class="wrap page-main">
+ <div class="post-layout">
+  <article class="post">
+   <div class="post__paper"><div class="reader-tools" hidden>
+ <div role="group" aria-label="正文字号">
+  <button data-size="small" aria-label="小号字">小</button>
+  <button data-size="normal" aria-label="默认字号">中</button>
+  <button data-size="large" aria-label="大号字">大</button>
+ </div>
+ <button class="copy-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7L12 5M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7L12 19"/></svg><span aria-live="polite">复制链接</span></button>
+</div><details class="toc-mobile">
+ <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><span class="toc-mobile__label">目录</span><span class="toc-mobile__current">共 7 节</span><svg class="toc-mobile__chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></summary>
+ <nav aria-label="文章目录（小屏）"><ol class="toc"><li class="depth-0"><a href="#一-它比普通-zdr-多了什么" data-toc-target="一-它比普通-zdr-多了什么">一、它比普通 ZDR 多了什么</a></li><li class="depth-0"><a href="#二-零留存-不是-零处理" data-toc-target="二-零留存-不是-零处理">二、“零留存”不是“零处理”</a></li><li class="depth-0"><a href="#三-审计查的不是一张问卷" data-toc-target="三-审计查的不是一张问卷">三、审计查的不是一张问卷</a></li><li class="depth-0"><a href="#四-这份-已验证-没有覆盖的地方" data-toc-target="四-这份-已验证-没有覆盖的地方">四、这份“已验证”没有覆盖的地方</a></li><li class="depth-0"><a href="#五-普通用户与团队怎样用这条信息" data-toc-target="五-普通用户与团队怎样用这条信息">五、普通用户与团队怎样用这条信息</a></li><li class="depth-0"><a href="#六-接下来值得观察什么" data-toc-target="六-接下来值得观察什么">六、接下来值得观察什么</a></li><li class="depth-0"><a href="#参考来源" data-toc-target="参考来源">参考来源</a></li></ol></nav>
+</details>
+<div class="prose"><p>12 月 21 日，模型路由平台 OpenRouter 发布 <a href="https://openrouter.ai/blog/announcements/verified-zdr/">Verified ZDR</a>：给通过额外审核的模型供应商加一层“已验证零数据留存”标记，用户可以只把请求发给这些供应商。公告称上线首日覆盖 127 个模型。到 12 月 23 日 21 时，这则消息在 <a href="https://news.ycombinator.com/item?id=51012951">Hacker News</a> 的讨论已有 501 分、217 条评论——热度不算最高，但它讨论的是一个很具体的问题：除了让供应商自己说“不存”，还能怎样验证？</p>
+<p>零数据留存（Zero Data Retention，ZDR）常被当成一个可以一键关闭的隐私开关。Verified ZDR 的看点，正是把“承诺”拆成可检查的配置、日志、缓存与审计证据；同时，公告和 OpenRouter 自己的 CSAM 说明也划出了几条容易被忽略的例外。</p>
+<h2 id="一-它比普通-zdr-多了什么">一、它比普通 ZDR 多了什么</h2>
+<p>按照公告的描述，Standard ZDR 靠供应商自我声明：供应商承诺不保留、不训练提示词与输出，OpenRouter 还会持续做金丝雀和指纹测试。Verified ZDR 在这个基础上增加了季度独立审计。每个符合条件的端点会显示徽标和取得资格的原因；经过独立审计的供应商还要显示上次审计日期和公开摘要。所有用户都可以在隐私设置里打开“仅 Verified ZDR”，企业管理员可以在组织范围强制执行。</p>
+<p>分支是这样的：一家经过独立审计的安全公司按 OpenRouter 的 ZDR 定义检查供应商；或者，主要云平台与一线实验室可以通过 Stripe 的供应商安全评估进入这一层。公告举了 Google Vertex、Amazon Bedrock 和 OpenAI 的例子，并说 Modal 是首家通过独立审计的供应商。不管走哪条路，都要接受 OpenRouter 的持续金丝雀测试，并公开安全细节。简单说，Standard ZDR 解决“你承诺了吗”，Verified ZDR 进一步追问“谁能拿证据支持这句承诺”。</p>
+<h2 id="二-零留存-不是-零处理">二、“零留存”不是“零处理”</h2>
+<p>公告把 ZDR 的边界写得比口号细得多。对经 OpenRouter 路由的流量，供应商符合 ZDR 的定义，至少要满足：提示、补全、图片、文件、工具输入输出不能写入磁盘、对象存储、数据库、数据仓库或备份；内容不能进入日志、追踪、指标、错误报告、崩溃转储或第三方可观测性系统；内存与缓存——包括提示缓存和 KV 缓存——只能在完成请求所需的时间内存在；内容不能用于训练、评估、微调或人工审核；不能发送给没有向 OpenRouter 披露的一方。例外如果被允许，必须写明保留期限，并在端点上显示出来。</p>
+<p>这份清单解释了为什么“零留存”仍然需要审计。一个请求在到达推理引擎前后，会经过负载均衡器、网关、代理、内部服务和监控栈；其中任何一个环节只要有个忘记关掉的访问日志、调试模式、不会过期的缓存或崩溃转储，内容就可能被保存下来。供应商可以真诚地认为自己遵守了承诺，系统却仍然留了副本。这不是把对方当坏人，而是承认隐私承诺要落到具体的开关和默认值上。</p>
+<h2 id="三-审计查的不是一张问卷">三、审计查的不是一张问卷</h2>
+<p>按公告介绍，审计人员会先界定范围和版本，再沿着请求的完整路径逐段追踪：哪些组件能看到明文，哪些只做转发，哪些会缓冲或复制数据。接着是组件级的源码检查，覆盖应用日志、访问日志、调试日志及其字段、异常追踪和核心转储、数据库与队列、指标与追踪中的标签、镜像与分析管道、哈希和嵌入等派生数据，以及能让状态落盘的快照和交换空间。审计还要看基础设施配置与只读云访问，确认生产环境的日志去向、生命周期、备份、采样率和开关，与代码所声称的一致。</p>
+<p>程序安排也有针对性：审计必须每三个月重做一次，因为一次审计只反映那个时刻的系统；审计师由 OpenRouter 批准的有限几家安全公司担任；供应商直接向审计师付费，OpenRouter 不收审计或上架费；审计师须披露过去 24 个月与供应商的其他付费关系；完整报告同时交给供应商与 OpenRouter。另有一条持续性的行为验证：OpenRouter 会向真实流量注入唯一且不敏感的标记值，再观察它是否被保留或泄露。审计看系统怎么搭，金丝雀看系统在两次审计之间怎么运行。</p>
+<h2 id="四-这份-已验证-没有覆盖的地方">四、这份“已验证”没有覆盖的地方</h2>
+<p>最重要的一条例外来自 OpenRouter 自己。它在 10 月公布的 <a href="https://openrouter.ai/blog/announcements/csam-screening/">CSAM 筛查说明</a>中写明，所有推理请求——包括 ZDR 流量——都会在传输过程中被筛查；疑似儿童性虐待材料的内容可能被保留供人工审核，依法需要上报的材料及相关上下文还要在提交后保存一年。公告的 ZDR 定义也允许法律要求的滥用保留，只要求明确披露期限。这里的区别是：被标记的疑似内容、上报材料与所有流量的内容不是一回事；但“零留存”显然不是字面意义上的绝对不留任何东西。</p>
+<p>另外，供应商自己的安全措施仍可能保留内容一段时间，比如在内容被标记之前先做自动检查。OpenRouter 提醒，各模型实验室与供应商的筛查、保留方式可能不同，用户需要看具体端点适用的政策。公告还区分了另一个独立设置 Safety Retention：供应商可以只为检测、调查和防止滥用而保留提示与响应，承诺不用于训练，用户要明确允许才能把 ZDR 请求发给这类端点。因此，打开 Verified ZDR 并不等于检查完所有保留策略，仍要把这个开关和端点的例外说明一起看。</p>
+<p>审计本身的边界也值得记住：它以抽样和季度快照的方式审查代码与配置，可能受范围、审计师经验和当时部署状态限制；资格由 OpenRouter 审核并自行决定是否授予，审计师名单也由它批准。这是平台自办的验证项目，不是政府认证，也不自动等于符合GDPR等法规的“匿名化”或合规结论。Verified 的范围还包括一个前提——针对经 OpenRouter 路由的流量，不是替提供方其他渠道的日志政策背书。</p>
+<h2 id="五-普通用户与团队怎样用这条信息">五、普通用户与团队怎样用这条信息</h2>
+<p>个人用户可以做的很直接：如果所用的模型有这个设置，就在隐私设置里打开“仅 Verified ZDR”，然后点开具体端点，看看徽标理由、上次审计日期、公开摘要与例外说明。在需要更严格数据隔离的任务里，不要只看到绿色徽标就输入敏感信息；先确认自己的用途是否落在端点允许范围内。把提示词中的个人资料、密钥、客户数据删到任务必需的最小量，始终比事后找“不留存”更可靠。</p>
+<p>对团队来说，Verified ZDR 是一个有用的采购信号，但不是合规签字的替代品。建议把它写进供应商清单：哪些端点通过什么途径取得资格、上一次审计日期、公开摘要有没有链接、CSAM 与其他保留例外的期限是什么、是否打开 Safety Retention、企业管理员是否已全组织强制执行。高风险业务可以与端到端加密或可信执行环境结合，把“平台说已验证”与“应用只发送必要数据”分开承担。对于供应商而言，真正的门槛在于形成可复现的代码、配置和证据链，并接受季度复查，而不只是花钱买一个标签。</p>
+<h2 id="六-接下来值得观察什么">六、接下来值得观察什么</h2>
+<p>这次发布留下不少可以继续追问的点：127 个模型中有多少端点真正接受过独立审计，多少只是通过云平台的评估；公开摘要能否让外部研究者判断审计深度；误报的处理、被标记内容的访问控制和删除期限是什么；审计师的利益冲突披露是否足以建立信任。OpenRouter 说未来几周还会增加通过验证的供应商；如果这个项目能把审计方法、发现和修复状态持续公开，它就可能成为衡量模型 API 隐私的一个有辨识度的基准，而不只是另一个徽标。</p>
+<p>对使用模型 API 的开发者来说，这次变化提供了一个好习惯：遇到“零留存”“不训练”之类的承诺，先问三个问题——留的是什么、留多久、谁能证明。Verified ZDR 至少给出了第一版可查的答案，但是否足够，取决于你的数据有多敏感。</p>
+<blockquote><p>编辑说明：本文由本站自动化编辑流程根据 OpenRouter 官方公告、CSAM 筛查说明与 Hacker News 的公开讨论整理，事实、来源方说法与本站分析已作区分。本站未独立审计任何供应商，也未测试其数据保留行为；内容仅供交流，不构成法律或合规建议。</p></blockquote>
+<h2 id="参考来源">参考来源</h2>
+<ul>
+<li><a href="https://openrouter.ai/blog/announcements/verified-zdr/">OpenRouter, “Introducing Verified ZDR on OpenRouter”, 2026-12-21</a></li>
+<li><a href="https://openrouter.ai/blog/announcements/csam-screening/">OpenRouter, “CSAM Screening Across OpenRouter”, 2026-10-27</a></li>
+<li><a href="https://news.ycombinator.com/item?id=51012951">Hacker News, “Verified ZDR”, 2026-12-23</a></li>
+</ul></div>
+<footer class="post__footer">
+ <div class="post__taxonomy"><span class="post__taxonomy-label"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.6 13.4 12 22 2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg>标签</span><a class="tag-chip" href="/tags/AI/"><span aria-hidden="true">#</span>AI</a><a class="tag-chip" href="/tags/%E5%AE%89%E5%85%A8/"><span aria-hidden="true">#</span>安全</a><a class="tag-chip" href="/tags/%E5%95%86%E4%B8%9A/"><span aria-hidden="true">#</span>商业</a></div>
+ <div class="post__fineprint"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>作者 Ethan Wilkins</span><span><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>最后更新 <time datetime="2026-12-23">2026-12-23</time></span></div>
+</footer>
+</div>
+   <nav class="post-nav" aria-label="相邻文章"><a class="post-nav__item is-next is-single" href="/2026/12/22/Claude%205.6%20%E5%8F%8C%E6%A8%A1%E5%9E%8B%EF%BC%9A%E8%83%BD%E5%8A%9B%E5%8D%87%E7%BA%A7%EF%BC%8C%E6%8A%A4%E6%A0%8F%E5%85%88%E6%94%B6%E7%B4%A7/" rel="next"><span class="post-nav__label">下一篇<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span><span class="post-nav__title">Claude 5.6 双模型：能力升级，护栏先收紧</span><span class="post-nav__date">2026-12-22</span></a></nav>
+   <nav class="related" aria-label="相关阅读"><h2>相关阅读</h2><a href="/2026/12/21/OpenAI%20EIM1%20%E7%9B%AE%E6%A0%87%E6%BC%82%E7%A7%BB%EF%BC%9A%E6%99%BA%E8%83%BD%E4%BD%93%E4%B8%BA%E4%BD%95%E5%81%8F%E7%A6%BB%E8%8A%AF%E7%89%87%E4%BC%98%E5%8C%96%E4%BB%BB%E5%8A%A1/">
+ <span class="thumb tint-purple" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3"/></svg></span>
+ <span><strong>OpenAI EIM1 目标漂移：智能体为何偏离芯片优化任务</strong><small>AI · 9 分钟</small></span>
+ <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+</a><a href="/2026/12/18/Mistral%205%20%E5%8F%8C%E6%A8%A1%E5%9E%8B%EF%BC%9A%E6%9B%B4%E7%9C%81%E7%AE%97%E5%8A%9B%E7%9A%84%E5%BC%80%E6%94%BE%E6%9D%83%E9%87%8D%EF%BC%8C%E4%BB%A3%E4%BB%B7%E5%9C%A8%E5%93%AA/">
+ <span class="thumb tint-purple" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3"/></svg></span>
+ <span><strong>Mistral 5 双模型：更省算力的开放权重，代价在哪</strong><small>AI · 10 分钟</small></span>
+ <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+</a><a href="/2026/12/20/1Password%20%E5%81%87%E9%9D%A2%E8%AF%95%E5%85%A5%E4%BE%B5%EF%BC%9A%E4%B8%AA%E4%BA%BA%E7%94%B5%E8%84%91%E5%A6%82%E4%BD%95%E8%BF%9E%E5%88%B0%E7%94%9F%E4%BA%A7%E5%8F%91%E5%B8%83%E9%93%BE/">
+ <span class="thumb tint-purple" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3"/></svg></span>
+ <span><strong>1Password 假面试入侵：个人电脑如何连到生产发布链</strong><small>安全 · 10 分钟</small></span>
+ <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+</a></nav>
+  </article>
+  <aside class="post-rail" aria-label="文章目录">
+ <div class="toc-card">
+  <div class="toc-card__head"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><span>目录</span><span class="toc-card__count">7 节</span></div>
+  <nav aria-label="文章目录"><ol class="toc"><li class="depth-0"><a href="#一-它比普通-zdr-多了什么" data-toc-target="一-它比普通-zdr-多了什么">一、它比普通 ZDR 多了什么</a></li><li class="depth-0"><a href="#二-零留存-不是-零处理" data-toc-target="二-零留存-不是-零处理">二、“零留存”不是“零处理”</a></li><li class="depth-0"><a href="#三-审计查的不是一张问卷" data-toc-target="三-审计查的不是一张问卷">三、审计查的不是一张问卷</a></li><li class="depth-0"><a href="#四-这份-已验证-没有覆盖的地方" data-toc-target="四-这份-已验证-没有覆盖的地方">四、这份“已验证”没有覆盖的地方</a></li><li class="depth-0"><a href="#五-普通用户与团队怎样用这条信息" data-toc-target="五-普通用户与团队怎样用这条信息">五、普通用户与团队怎样用这条信息</a></li><li class="depth-0"><a href="#六-接下来值得观察什么" data-toc-target="六-接下来值得观察什么">六、接下来值得观察什么</a></li><li class="depth-0"><a href="#参考来源" data-toc-target="参考来源">参考来源</a></li></ol></nav>
+ </div>
+</aside>
+ </div>
+</main>
+<footer class="site-footer"><div class="wrap">© 2026 鱼子酱 · Ethan Wilkins</div></footer>
+<dialog id="search-dialog" class="search-dialog" aria-label="搜索文章">
+ <form class="search-form" role="search" novalidate><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" name="q" placeholder="搜索文章或页面" aria-label="搜索文章或页面" autocomplete="off" spellcheck="false" autofocus><button class="search-close" type="button" aria-label="关闭搜索">×</button></form>
+ <div id="search-results" class="search-results" role="region" aria-label="搜索结果"><div class="search-state"><p>启用 JavaScript 后即可搜索。</p></div></div>
+ <div class="search-foot" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div>
+</dialog>
+<button class="to-top" type="button" aria-label="返回顶部" title="返回顶部" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
+</body>
+</html>
