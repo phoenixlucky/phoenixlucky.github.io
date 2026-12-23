@@ -1661,6 +1661,7 @@ def render_home(site: dict) -> str:
     """
     template = git("show", f"{BASELINE}:index.html").decode("utf-8")
     soup = BeautifulSoup(template, "lxml")
+    soup.select_one('link[href^="/css/home.css"]')["href"] = "/css/home.css?v=20261223"
     existing_path = ROOT / "index.html"
     if existing_path.exists():
         existing = BeautifulSoup(existing_path.read_text(encoding="utf-8"), "lxml")
@@ -1682,13 +1683,15 @@ def render_home(site: dict) -> str:
         ):
             child.decompose()
 
-    for key in site["home_order"]:
+    scenes = ("orbit", "peaks", "beacon", "aurora")
+    for position, key in enumerate(site["home_order"]):
+        scene = scenes[position % len(scenes)]
         post = site["posts"][key]
         category = post["categories"][0]["name"] if post["categories"] else ""
         category_html = f' <i></i> {icon("folder")} {esc(category)}' if category else ""
         card_html = (
             f'<a class="article" href="{esc(post["link"])}">'
-            f'<span class="cover {post["tint"]}">{post["cover_svg"]}</span>'
+            f'<img class="cover" src="/img/{scene}.svg" alt="" width="320" height="208">'
             f'<div><h3>{esc(post["title"])}</h3><p>{esc(post["summary"])}</p>'
             f'<small>{icon("calendar")} {esc(post["published"])}{category_html}</small></div>'
             f'{icon("chevron-right")}</a>'
