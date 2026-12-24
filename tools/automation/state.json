@@ -89,6 +89,17 @@
         "https://openrouter.ai/blog/announcements/csam-screening/",
         "https://news.ycombinator.com/item?id=51012951"
       ]
+    },
+    {
+      "date": "2026-12-25",
+      "title": "Meta 智能眼镜被荷兰禁售：隐私为何成了销售红线",
+      "url": "https://phoenixlucky.github.io/2026/12/25/Meta%20%E6%99%BA%E8%83%BD%E7%9C%BC%E9%95%9C%E8%A2%AB%E8%8D%B7%E5%85%B0%E7%A6%81%E5%94%AE%EF%BC%9A%E9%9A%90%E7%A7%81%E4%B8%BA%E4%BD%95%E6%88%90%E4%BA%86%E9%94%80%E5%94%AE%E7%BA%A2%E7%BA%BF/",
+      "topic_key": "dutch-court-meta-smart-glasses-privacy-sales-ban",
+      "sources": [
+        "https://www.rechtspraak.nl/organisatie-en-contact/organisatie/rechtbanken/rechtbank-amsterdam/nieuws/2026/12/verkoop-meta-bril-in-nederland-verboden",
+        "https://www.aljazeera.com/news/2026/12/24/dutch-court-orders-meta-to-halt-sales-of-smart-glasses-over-privacy-fears",
+        "https://news.ycombinator.com/item?id=51036098"
+      ]
     }
   ]
 }
