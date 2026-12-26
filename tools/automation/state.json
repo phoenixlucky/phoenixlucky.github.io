@@ -100,6 +100,17 @@
         "https://www.aljazeera.com/news/2026/12/24/dutch-court-orders-meta-to-halt-sales-of-smart-glasses-over-privacy-fears",
         "https://news.ycombinator.com/item?id=51036098"
       ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Freenet 1.0：不用中心服务器，应用能走多远",
+      "url": "https://phoenixlucky.github.io/2026/12/26/Freenet%201.0%EF%BC%9A%E4%B8%8D%E7%94%A8%E4%B8%AD%E5%BF%83%E6%9C%8D%E5%8A%A1%E5%99%A8%EF%BC%8C%E5%BA%94%E7%94%A8%E8%83%BD%E8%B5%B0%E5%A4%9A%E8%BF%9C/",
+      "topic_key": "freenet-1-0-serverless-decentralized-apps",
+      "sources": [
+        "https://freenet.org/about/news/freenet-1-0/",
+        "https://freenet.org/whitepaper/",
+        "https://news.ycombinator.com/item?id=51052051"
+      ]
     }
   ]
 }

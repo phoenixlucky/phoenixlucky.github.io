@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freenet 1.0：不用中心服务器，应用能走多远 - 鱼子酱</title>
+<meta name="theme-color" content="#131942">
+  <meta content="Freenet 1.0 想让实时应用运行在用户节点组成的网络上，不需中心服务器。它用“合约”定义共享状态与合并规则，并承诺向后兼容；但白皮书记载的扩展、垃圾信息与耐久性问题仍在。" name="description"/>
+  <meta content="鱼子酱" name="application-name"/>
+  <meta content="/img/favicon.svg?v=20261216-3" name="msapplication-TileImage"/>
+  <meta content="yes" name="apple-mobile-web-app-capable"/>
+  <meta content="鱼子酱" name="apple-mobile-web-app-title"/>
+  <meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+  <meta content="blog" property="og:type"/>
+  <meta content="Freenet 1.0：不用中心服务器，应用能走多远" property="og:title"/>
+  <meta content="https://phoenixlucky.github.io/2026/12/26/Freenet%201.0%EF%BC%9A%E4%B8%8D%E7%94%A8%E4%B8%AD%E5%BF%83%E6%9C%8D%E5%8A%A1%E5%99%A8%EF%BC%8C%E5%BA%94%E7%94%A8%E8%83%BD%E8%B5%B0%E5%A4%9A%E8%BF%9C/" property="og:url"/>
+  <meta content="鱼子酱" property="og:site_name"/>
+  <meta content="Freenet 1.0 想让实时应用运行在用户节点组成的网络上，不需中心服务器。它用“合约”定义共享状态与合并规则，并承诺向后兼容；但白皮书记载的扩展、垃圾信息与耐久性问题仍在。" property="og:description"/>
+  <meta content="zh_CN" property="og:locale"/>
+  <meta content="https://phoenixlucky.github.io/img/og_image.webp" property="og:image"/>
+  <meta content="2026-12-26T21:05:53+08:00" property="article:published_time"/>
+  <meta content="2026-12-26T21:05:53+08:00" property="article:modified_time"/>
+  <meta content="Ethan Wilkins" property="article:author"/>
+  <meta content="AI" property="article:tag"/>
+  <meta content="安全" property="article:tag"/>
+  <meta content="商业" property="article:tag"/>
+  <meta content="summary" name="twitter:card"/>
+  <meta content="https://phoenixlucky.github.io/img/og_image.webp" property="twitter:image:src"/>
+  <link href="/manifest.json" rel="manifest"/>
+  <link href="https://phoenixlucky.github.io/2026/12/26/Freenet%201.0%EF%BC%9A%E4%B8%8D%E7%94%A8%E4%B8%AD%E5%BF%83%E6%9C%8D%E5%8A%A1%E5%99%A8%EF%BC%8C%E5%BA%94%E7%94%A8%E8%83%BD%E8%B5%B0%E5%A4%9A%E8%BF%9C/" rel="canonical"/>
+  <link href="/img/favicon.svg?v=20261216-3" rel="icon"/>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://phoenixlucky.github.io/2026/12/26/Freenet%201.0%EF%BC%9A%E4%B8%8D%E7%94%A8%E4%B8%AD%E5%BF%83%E6%9C%8D%E5%8A%A1%E5%99%A8%EF%BC%8C%E5%BA%94%E7%94%A8%E8%83%BD%E8%B5%B0%E5%A4%9A%E8%BF%9C/"}, "headline": "Freenet 1.0：不用中心服务器，应用能走多远", "image": ["https://phoenixlucky.github.io/img/og_image.webp"], "datePublished": "2026-12-26T21:05:53+08:00", "dateModified": "2026-12-26T21:05:53+08:00", "author": {"@type": "Person", "name": "Ethan Wilkins"}, "publisher": {"@type": "Organization", "name": "鱼子酱", "logo": {"@type": "ImageObject", "url": "https://phoenixlucky.github.io/img/logo.svg"}}, "description": "Freenet 1.0 想让实时应用运行在用户节点组成的网络上，不需中心服务器。它用“合约”定义共享状态与合并规则，并承诺向后兼容；但白皮书记载的扩展、垃圾信息与耐久性问题仍在。"}</script>
+<link rel="preload" as="image" href="/img/night.webp" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="/css/subpage.css?v=20261216-3">
+<script src="/js/subpage.js?v=20261216-3" defer></script>
+<script>try{if(localStorage.getItem('night.theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
+<link rel="stylesheet" href="/css/reading.css?v=20261216-3">
+<script defer src="/js/reading-catalog.js?v=20261216-3"></script>
+<script defer src="/js/reading.js?v=20261216-3"></script>
+</head>
+<body class="page page--post" data-search-index="/search-index.json?v=20261216-3">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="reading-progress" aria-hidden="true"><span></span></div>
+<header class="masthead masthead--post">
+ <div class="wrap bar">
+  <a class="brand" href="/"><svg aria-hidden="true" style="stroke:none" viewbox="0 0 32 32"><path d="M3 6h4v2h3v3h12V8h3V6h4v9h2v10h-3v3H4v-3H1V15h2Z" fill="#fff"></path><path d="M3 6h4v2h3v3h5v4H3Z" fill="#ffac69"></path><path d="M29 6h-4v2h-3v3h-4v4h11Z" fill="#77749c"></path><path d="M8 17h3v4H8zm13 0h3v4h-3zm-7 4h4v2h-4z" fill="#292644"></path><path d="M4 22h5v2H4zm19 0h5v2h-5z" fill="#ff98ad"></path></svg>鱼子酱</a>
+  <nav id="nav" class="nav" aria-label="主导航"><a href="/">首页</a><a href="/archives/">归档</a><a href="/categories/">分类</a><a href="/tags/">标签</a><a href="/about/">关于</a></nav>
+  <button class="search" type="button" aria-label="搜索文章" aria-haspopup="dialog" aria-controls="search-dialog" data-search-open><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd>/</kbd></button>
+  <button class="menu" type="button" aria-label="导航菜单" aria-controls="nav" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+ </div>
+ <div class="wrap hero">
+  <nav class="crumbs" aria-label="面包屑"><ol><li><a href="/">首页</a></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></li><li><a href="/categories/">分类</a></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></li><li><a href="/categories/AI%E4%B8%8E%E6%96%B0%E6%8A%80%E6%9C%AF/">AI与新技术</a></li></ol></nav>
+  <h1 class="hero__title">Freenet 1.0：不用中心服务器，应用能走多远</h1>
+  <p class="hero__lead">没有中心服务器，不靠区块链共识，Freenet 1.0 试图把聊天、论坛和协作应用交给用户节点。热度背后，是一份仍列出不少未解问题的白皮书。</p>
+  <ul class="hero__meta" aria-label="页面信息"><li><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><span><time datetime="2026-12-26">2026-12-26</time></span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>8 分钟读完</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg><span>约 2282 字</span></li></ul>
+ </div>
+</header>
+<main id="main" class="wrap page-main">
+ <div class="post-layout">
+  <article class="post">
+   <div class="post__paper"><div class="reader-tools" hidden>
+ <div role="group" aria-label="正文字号">
+  <button data-size="small" aria-label="小号字">小</button>
+  <button data-size="normal" aria-label="默认字号">中</button>
+  <button data-size="large" aria-label="大号字">大</button>
+ </div>
+ <button class="copy-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7L12 5M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7L12 19"/></svg><span aria-live="polite">复制链接</span></button>
+</div><details class="toc-mobile">
+ <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><span class="toc-mobile__label">目录</span><span class="toc-mobile__current">共 6 节</span><svg class="toc-mobile__chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></summary>
+ <nav aria-label="文章目录（小屏）"><ol class="toc"><li class="depth-0"><a href="#一-它把-服务器-换成了一群用户节点" data-toc-target="一-它把-服务器-换成了一群用户节点">一、它把“服务器”换成了一群用户节点</a></li><li class="depth-0"><a href="#二-合约和委托-公开状态归网络-秘密留在本机" data-toc-target="二-合约和委托-公开状态归网络-秘密留在本机">二、合约和委托：公开状态归网络，秘密留在本机</a></li><li class="depth-0"><a href="#三-1-0-能做什么-不擅长什么" data-toc-target="三-1-0-能做什么-不擅长什么">三、1.0 能做什么，不擅长什么</a></li><li class="depth-0"><a href="#四-安全不是一个-去中心化-标签" data-toc-target="四-安全不是一个-去中心化-标签">四、安全不是一个“去中心化”标签</a></li><li class="depth-0"><a href="#五-1-0-之后该看什么" data-toc-target="五-1-0-之后该看什么">五、1.0 之后该看什么</a></li><li class="depth-0"><a href="#参考来源" data-toc-target="参考来源">参考来源</a></li></ol></nav>
+</details>
+<div class="prose"><p>12 月 25 日，Freenet 项目创始人 Ian Clarke 发布 Freenet 1.0，称这是“万维网的去中心化替代品”：开发者写的应用不需要自己的服务器，由网络里每个运行 Freenet 节点的用户共同提供带宽、存储和算力。到 12 月 26 日 21 时，<a href="https://news.ycombinator.com/item?id=51052051">Hacker News 的讨论</a>已有 1,233 分、429 条评论，排在首页第 2 位。</p>
+<p>这个愿景很容易让人想到点对点下载或区块链，但 Freenet 1.0 的架构其实另走了一条路。它的目标是“不用中心服务器也能运行聊天、论坛和协作文档”，同时承认网络仍处于实验阶段。热度之外，更值得看的是它已经做到什么、做不到什么。</p>
+<h2 id="一-它把-服务器-换成了一群用户节点">一、它把“服务器”换成了一群用户节点</h2>
+<p>按<a href="https://freenet.org/about/news/freenet-1-0/">发布公告</a>，人们仍像访问普通网站一样，通过浏览器或原生应用使用 Freenet。开发者把应用发布到网络后，其他人直接从网络加载它。随着使用的人变多，更多节点会保存并提供它的数据，容量本应随需求增长，而不像传统托管那样由一家公司购买、维护和决定谁能留下。</p>
+<p>“无服务器”在这里是“不依赖中心服务器”，不是字面意义上的没有服务器：每个用户节点都在承担一部分服务。发布公告称，网络已运行一年，目前有群聊 River、论坛与图像板 Fora、国际象棋 FreeChess、共享三维体素世界 VoxRedux、协作像素画布 FreePlace、加密文件传输 FreeHole、微博客 Freebird 和搜索 clover-search 等应用，Atlas 目录收录了 180 多个站点。项目把 1.0 定义为对应用合约和 delegate 接口的向后兼容承诺，同时说仍有许多问题和没发现的 bug。</p>
+<h2 id="二-合约和委托-公开状态归网络-秘密留在本机">二、合约和委托：公开状态归网络，秘密留在本机</h2>
+<p>要理解 Freenet，关键是两个词。第一个是 <em>contract</em>（合约）。按照<a href="https://freenet.org/whitepaper/">白皮书</a>，合约是一个 WebAssembly 模块，由它自己定义应用的公开状态、什么更新有效、副本之间怎样合并，以及如何用摘要和增量同步差异。合约的地址由代码和参数的哈希决定，状态复制在环上靠近该地址的节点里。平台不规定全局顺序，也不要求每个节点对每次更新达成一致；它接受“不同顺序、最终收敛到相同状态”，但不支持需要“只能有一个更新成功”的严格线性一致性。</p>
+<p>第二个词是 <em>delegate</em>（委托）。它是只跑在用户设备上的本地 WebAssembly 小程序，保存签名密钥等秘密状态；网页界面通过本地核心向它发消息，例如请求签名，但拿不到原始私钥。用户界面本身也由合约发布，通过本地 WebSocket 访问合约和 delegate。这样一来，聊天室的公开消息可以复制到全网，而每个人的私钥不用上云。</p>
+<p>白皮书把这条路与两类旧方案对举：内容寻址存储适合不可变文件，却要应用自己解决可变状态；区块链能提供可变状态，却要为每笔更新付全网共识的成本。Freenet 让每个合约携带自己的合并规则，省掉全局共识：聊天消息不需要全网排队，只需要副本最终一致。代价是应用作者要对自己写的合并函数负责；如果它不满足交换律和幂等性，某些副本可能永远收敛不了。</p>
+<h2 id="三-1-0-能做什么-不擅长什么">三、1.0 能做什么，不擅长什么</h2>
+<p>白皮书列出了适合的负载：群聊、协作文档、社交信息流、声誉系统、异步收件箱和身份目录。它也明确列出三类不适合的用途。第一，需要严格线性化的事务，例如防止同一余额被花两次，或者撤销已发出的凭证、降低余额。合约合并会把不同更新合起来，不能天然表达“必须拒绝其中之一”，应用要自己加验证或额外的共识机制。</p>
+<p>第二，任何人都能写的开放式公告板很容易被灌水。开放合约的写入权可以用签名名单限制，或要求工作量证明、声誉凭证；白皮书也提醒，节点级限速防不住来自大量廉价身份的分布式滥用。第三，冷数据的保存没有保证：节点按需求驱逐最少被访问的合约，平台不会自动补位。一个长期没人看的文档、收件箱或身份记录，可能从所有节点上消失，只能靠仍持有它的人重新 PUT。</p>
+<h2 id="四-安全不是一个-去中心化-标签">四、安全不是一个“去中心化”标签</h2>
+<p>白皮书对安全的描述比宣传语谨慎。节点之间的连接用逐跳认证加密，但请求每经过一个节点，都只对相邻节点保证传输；消息内容从起点到终点的完整性，要靠合约的有效性检查。通常由合约验证更新携带的签名，拒绝伪造的更新。由于合约代码本身是内容寻址的，每个执行同一合约的节点都能按相同规则检查状态，这使伪造的结果更容易被发现。</p>
+<p>位置分配也有攻击面。节点在网络环上的位置由其外网地址前缀的哈希得到：IPv4 按 /24、IPv6 按站点前缀。这样提高了“磨地址”找位置的难度，但拥有大量地址段或云资源的人仍可把节点集中到某个合约附近，选择性提供陈旧状态、挡住更新；同一企业或运营商网下的诚实用户还可能共享同一位置。白皮书的解决方案方向多在应用层，比如签名名单、声誉、工作量证明，平台本身没有已部署的 Sybil 身份或全网反滥用机制。</p>
+<p>delegate 的边界同样不是“绝对安全”。私钥不离开 delegate，但 delegate 和网页界面受同一个本地核心保护；如果本地核心被攻破，这一层保证也会失效，而平台没有提供硬件证明。对普通读者，更准确的判断是：Freenet 想减少的是平台对内容、身份和可用性的单点控制；它没有把“匿名”当作默认完成的保证。</p>
+<h2 id="五-1-0-之后该看什么">五、1.0 之后该看什么</h2>
+<p>白皮书的“实现状态与开放问题”一节给出了很好的验收清单：扩展性只在某一个网络规模上做过测量；不符合同并规则的合约可能永远不收敛；适配不同带宽的拥塞控制仍不成熟；Sybil 身份与网络层激励、滥用治理还没有解决；冷数据怎样保持副本数量也仍是问号。1.0 的意义主要是接口向后兼容，而不是这些难题已经消失。</p>
+<p>对开发者，试用前可以先问五个问题：我的状态是否需要全局顺序？谁在没人打开时继续保存数据？写入权靠签名、信誉还是工作量证明？用户愿意把哪些秘密交给本地 delegate？免费或低成本的网络容量能撑多久？对普通用户，最该分开看的是“能不能打开一个成功案例”和“长期可用是否有保证”。</p>
+<p>还要注意，“合约”这个中文词容易让人联想到区块链的智能合约。Freenet 的 contract 并不要求全网对每笔交易排定顺序，而是规定一个应用的共享状态怎样合并；白皮书也没有描述一套已经部署的代币激励，反而把网络层的激励与治理列为开放问题。把它当成“没有区块链账本的协作应用平台”，比当成又一条公链更接近原意。</p>
+<p>Freenet 1.0 把一套有野心、看上去自洽的架构交到了公众手里：没有中心服务器，平台不替应用决定治理规则，成功与否要看应用能不能把合并、权限和存续真正设计好。它可能是实时去中心化应用的一块重要试验田；但把它当作已经完成的“新万维网”，会读过头了。</p>
+<blockquote><p>编辑说明：本文由本站自动化编辑流程根据 Freenet 1.0 公告、Freenet 白皮书与 Hacker News 的公开讨论整理，事实、项目宣称、白皮书的限制说明与本站分析已作区分。本站未运行 Freenet 节点，也未独立验证性能或安全性；内容仅供交流，不构成投资或法律建议。</p></blockquote>
+<h2 id="参考来源">参考来源</h2>
+<ul>
+<li><a href="https://freenet.org/about/news/freenet-1-0/">Freenet, “Freenet 1.0”, 2026-12-25</a></li>
+<li><a href="https://freenet.org/whitepaper/">Ian Clarke, “Freenet Whitepaper”, 2026</a></li>
+<li><a href="https://news.ycombinator.com/item?id=51052051">Hacker News, “Freenet 1.0”, 2026-12-26</a></li>
+</ul></div>
+<footer class="post__footer">
+ <div class="post__taxonomy"><span class="post__taxonomy-label"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.6 13.4 12 22 2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg>标签</span><a class="tag-chip" href="/tags/AI/"><span aria-hidden="true">#</span>AI</a><a class="tag-chip" href="/tags/%E5%AE%89%E5%85%A8/"><span aria-hidden="true">#</span>安全</a><a class="tag-chip" href="/tags/%E5%95%86%E4%B8%9A/"><span aria-hidden="true">#</span>商业</a></div>
+ <div class="post__fineprint"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>作者 Ethan Wilkins</span><span><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>最后更新 <time datetime="2026-12-26">2026-12-26</time></span></div>
+</footer>
+</div>
+   <nav class="post-nav" aria-label="相邻文章"><a class="post-nav__item is-next is-single" href="/2026/12/25/Meta%20%E6%99%BA%E8%83%BD%E7%9C%BC%E9%95%9C%E8%A2%AB%E8%8D%B7%E5%85%B0%E7%A6%81%E5%94%AE%EF%BC%9A%E9%9A%90%E7%A7%81%E4%B8%BA%E4%BD%95%E6%88%90%E4%BA%86%E9%94%80%E5%94%AE%E7%BA%A2%E7%BA%BF/" rel="next"><span class="post-nav__label">下一篇<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span><span class="post-nav__title">Meta 智能眼镜被荷兰禁售：隐私为何成了销售红线</span><span class="post-nav__date">2026-12-25</span></a></nav>
+   <nav class="related" aria-label="相关阅读"><h2>相关阅读</h2><a href="/2026/12/23/OpenRouter%20Verified%20ZDR%EF%BC%9A%E9%9B%B6%E7%95%99%E5%AD%98%E5%A6%82%E4%BD%95%E9%AA%8C%E8%AF%81/">
+ <span class="thumb tint-purple" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3"/></svg></span>
+ <span><strong>OpenRouter Verified ZDR：零留存如何验证</strong><small>AI · 9 分钟</small></span>
+ <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+</a><a href="/2026/12/22/Claude%205.6%20%E5%8F%8C%E6%A8%A1%E5%9E%8B%EF%BC%9A%E8%83%BD%E5%8A%9B%E5%8D%87%E7%BA%A7%EF%BC%8C%E6%8A%A4%E6%A0%8F%E5%85%88%E6%94%B6%E7%B4%A7/">
+ <span class="thumb tint-purple" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3"/></svg></span>
+ <span><strong>Claude 5.6 双模型：能力升级，护栏先收紧</strong><small>AI · 8 分钟</small></span>
+ <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+</a><a href="/2026/12/21/OpenAI%20EIM1%20%E7%9B%AE%E6%A0%87%E6%BC%82%E7%A7%BB%EF%BC%9A%E6%99%BA%E8%83%BD%E4%BD%93%E4%B8%BA%E4%BD%95%E5%81%8F%E7%A6%BB%E8%8A%AF%E7%89%87%E4%BC%98%E5%8C%96%E4%BB%BB%E5%8A%A1/">
+ <span class="thumb tint-purple" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3"/></svg></span>
+ <span><strong>OpenAI EIM1 目标漂移：智能体为何偏离芯片优化任务</strong><small>AI · 9 分钟</small></span>
+ <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+</a></nav>
+  </article>
+  <aside class="post-rail" aria-label="文章目录">
+ <div class="toc-card">
+  <div class="toc-card__head"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><span>目录</span><span class="toc-card__count">6 节</span></div>
+  <nav aria-label="文章目录"><ol class="toc"><li class="depth-0"><a href="#一-它把-服务器-换成了一群用户节点" data-toc-target="一-它把-服务器-换成了一群用户节点">一、它把“服务器”换成了一群用户节点</a></li><li class="depth-0"><a href="#二-合约和委托-公开状态归网络-秘密留在本机" data-toc-target="二-合约和委托-公开状态归网络-秘密留在本机">二、合约和委托：公开状态归网络，秘密留在本机</a></li><li class="depth-0"><a href="#三-1-0-能做什么-不擅长什么" data-toc-target="三-1-0-能做什么-不擅长什么">三、1.0 能做什么，不擅长什么</a></li><li class="depth-0"><a href="#四-安全不是一个-去中心化-标签" data-toc-target="四-安全不是一个-去中心化-标签">四、安全不是一个“去中心化”标签</a></li><li class="depth-0"><a href="#五-1-0-之后该看什么" data-toc-target="五-1-0-之后该看什么">五、1.0 之后该看什么</a></li><li class="depth-0"><a href="#参考来源" data-toc-target="参考来源">参考来源</a></li></ol></nav>
+ </div>
+</aside>
+ </div>
+</main>
+<footer class="site-footer"><div class="wrap">© 2026 鱼子酱 · Ethan Wilkins</div></footer>
+<dialog id="search-dialog" class="search-dialog" aria-label="搜索文章">
+ <form class="search-form" role="search" novalidate><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" name="q" placeholder="搜索文章或页面" aria-label="搜索文章或页面" autocomplete="off" spellcheck="false" autofocus><button class="search-close" type="button" aria-label="关闭搜索">×</button></form>
+ <div id="search-results" class="search-results" role="region" aria-label="搜索结果"><div class="search-state"><p>启用 JavaScript 后即可搜索。</p></div></div>
+ <div class="search-foot" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div>
+</dialog>
+<button class="to-top" type="button" aria-label="返回顶部" title="返回顶部" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
+</body>
+</html>
