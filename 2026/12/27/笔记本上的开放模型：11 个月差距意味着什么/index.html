@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>笔记本上的开放模型：11 个月差距意味着什么 - 鱼子酱</title>
+<meta name="theme-color" content="#131942">
+  <meta content="Epoch AI 估算，能在 48GB 笔记本上运行的开放权重模型，自 2024 年以来平均约 11.2 个月追上前沿的综合能力。但编程与离线事实回忆差距悬殊，也不代表每台笔记本都能跑出同样体验。" name="description"/>
+  <meta content="鱼子酱" name="application-name"/>
+  <meta content="/img/favicon.svg?v=20261216-3" name="msapplication-TileImage"/>
+  <meta content="yes" name="apple-mobile-web-app-capable"/>
+  <meta content="鱼子酱" name="apple-mobile-web-app-title"/>
+  <meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+  <meta content="blog" property="og:type"/>
+  <meta content="笔记本上的开放模型：11 个月差距意味着什么" property="og:title"/>
+  <meta content="https://phoenixlucky.github.io/2026/12/27/%E7%AC%94%E8%AE%B0%E6%9C%AC%E4%B8%8A%E7%9A%84%E5%BC%80%E6%94%BE%E6%A8%A1%E5%9E%8B%EF%BC%9A11%20%E4%B8%AA%E6%9C%88%E5%B7%AE%E8%B7%9D%E6%84%8F%E5%91%B3%E7%9D%80%E4%BB%80%E4%B9%88/" property="og:url"/>
+  <meta content="鱼子酱" property="og:site_name"/>
+  <meta content="Epoch AI 估算，能在 48GB 笔记本上运行的开放权重模型，自 2024 年以来平均约 11.2 个月追上前沿的综合能力。但编程与离线事实回忆差距悬殊，也不代表每台笔记本都能跑出同样体验。" property="og:description"/>
+  <meta content="zh_CN" property="og:locale"/>
+  <meta content="https://phoenixlucky.github.io/img/og_image.webp" property="og:image"/>
+  <meta content="2026-12-27T21:05:15+08:00" property="article:published_time"/>
+  <meta content="2026-12-27T21:05:15+08:00" property="article:modified_time"/>
+  <meta content="Ethan Wilkins" property="article:author"/>
+  <meta content="AI" property="article:tag"/>
+  <meta content="商业" property="article:tag"/>
+  <meta content="思考" property="article:tag"/>
+  <meta content="summary" name="twitter:card"/>
+  <meta content="https://phoenixlucky.github.io/img/og_image.webp" property="twitter:image:src"/>
+  <link href="/manifest.json" rel="manifest"/>
+  <link href="https://phoenixlucky.github.io/2026/12/27/%E7%AC%94%E8%AE%B0%E6%9C%AC%E4%B8%8A%E7%9A%84%E5%BC%80%E6%94%BE%E6%A8%A1%E5%9E%8B%EF%BC%9A11%20%E4%B8%AA%E6%9C%88%E5%B7%AE%E8%B7%9D%E6%84%8F%E5%91%B3%E7%9D%80%E4%BB%80%E4%B9%88/" rel="canonical"/>
+  <link href="/img/favicon.svg?v=20261216-3" rel="icon"/>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://phoenixlucky.github.io/2026/12/27/%E7%AC%94%E8%AE%B0%E6%9C%AC%E4%B8%8A%E7%9A%84%E5%BC%80%E6%94%BE%E6%A8%A1%E5%9E%8B%EF%BC%9A11%20%E4%B8%AA%E6%9C%88%E5%B7%AE%E8%B7%9D%E6%84%8F%E5%91%B3%E7%9D%80%E4%BB%80%E4%B9%88/"}, "headline": "笔记本上的开放模型：11 个月差距意味着什么", "image": ["https://phoenixlucky.github.io/img/og_image.webp"], "datePublished": "2026-12-27T21:05:15+08:00", "dateModified": "2026-12-27T21:05:15+08:00", "author": {"@type": "Person", "name": "Ethan Wilkins"}, "publisher": {"@type": "Organization", "name": "鱼子酱", "logo": {"@type": "ImageObject", "url": "https://phoenixlucky.github.io/img/logo.svg"}}, "description": "Epoch AI 估算，能在 48GB 笔记本上运行的开放权重模型，自 2024 年以来平均约 11.2 个月追上前沿的综合能力。但编程与离线事实回忆差距悬殊，也不代表每台笔记本都能跑出同样体验。"}</script>
+<link rel="preload" as="image" href="/img/night.webp" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="/css/subpage.css?v=20261216-3">
+<script src="/js/subpage.js?v=20261216-3" defer></script>
+<script>try{if(localStorage.getItem('night.theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
+<link rel="stylesheet" href="/css/reading.css?v=20261216-3">
+<script defer src="/js/reading-catalog.js?v=20261216-3"></script>
+<script defer src="/js/reading.js?v=20261216-3"></script>
+</head>
+<body class="page page--post" data-search-index="/search-index.json?v=20261216-3">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="reading-progress" aria-hidden="true"><span></span></div>
+<header class="masthead masthead--post">
+ <div class="wrap bar">
+  <a class="brand" href="/"><svg aria-hidden="true" style="stroke:none" viewbox="0 0 32 32"><path d="M3 6h4v2h3v3h12V8h3V6h4v9h2v10h-3v3H4v-3H1V15h2Z" fill="#fff"></path><path d="M3 6h4v2h3v3h5v4H3Z" fill="#ffac69"></path><path d="M29 6h-4v2h-3v3h-4v4h11Z" fill="#77749c"></path><path d="M8 17h3v4H8zm13 0h3v4h-3zm-7 4h4v2h-4z" fill="#292644"></path><path d="M4 22h5v2H4zm19 0h5v2h-5z" fill="#ff98ad"></path></svg>鱼子酱</a>
+  <nav id="nav" class="nav" aria-label="主导航"><a href="/">首页</a><a href="/archives/">归档</a><a href="/categories/">分类</a><a href="/tags/">标签</a><a href="/about/">关于</a></nav>
+  <button class="search" type="button" aria-label="搜索文章" aria-haspopup="dialog" aria-controls="search-dialog" data-search-open><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd>/</kbd></button>
+  <button class="menu" type="button" aria-label="导航菜单" aria-controls="nav" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+ </div>
+ <div class="wrap hero">
+  <nav class="crumbs" aria-label="面包屑"><ol><li><a href="/">首页</a></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></li><li><a href="/categories/">分类</a></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></li><li><a href="/categories/AI%E4%B8%8E%E6%96%B0%E6%8A%80%E6%9C%AF/">AI与新技术</a></li></ol></nav>
+  <h1 class="hero__title">笔记本上的开放模型：11 个月差距意味着什么</h1>
+  <p class="hero__lead">开放小模型每年都在变强，但前沿走得更快。Epoch AI 的 11.2 个月是回顾性趋势，不是购买承诺；看清 ECI、参数量与量化测试的边界，才知道本地 AI 到了哪一步。</p>
+  <ul class="hero__meta" aria-label="页面信息"><li><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><span><time datetime="2026-12-27">2026-12-27</time></span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>9 分钟读完</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg><span>约 2452 字</span></li></ul>
+ </div>
+</header>
+<main id="main" class="wrap page-main">
+ <div class="post-layout">
+  <article class="post">
+   <div class="post__paper"><div class="reader-tools" hidden>
+ <div role="group" aria-label="正文字号">
+  <button data-size="small" aria-label="小号字">小</button>
+  <button data-size="normal" aria-label="默认字号">中</button>
+  <button data-size="large" aria-label="大号字">大</button>
+ </div>
+ <button class="copy-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7L12 5M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7L12 19"/></svg><span aria-live="polite">复制链接</span></button>
+</div><details class="toc-mobile">
+ <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><span class="toc-mobile__label">目录</span><span class="toc-mobile__current">共 6 节</span><svg class="toc-mobile__chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></summary>
+ <nav aria-label="文章目录（小屏）"><ol class="toc"><li class="depth-0"><a href="#一-11-2-个月是怎么算出来的" data-toc-target="一-11-2-个月是怎么算出来的">一、11.2 个月是怎么算出来的</a></li><li class="depth-0"><a href="#二-eci-是综合分数-不是一份产品评测" data-toc-target="二-eci-是综合分数-不是一份产品评测">二、ECI 是综合分数，不是一份产品评测</a></li><li class="depth-0"><a href="#三-平均-11-个月-掩盖了不同能力的差距" data-toc-target="三-平均-11-个月-掩盖了不同能力的差距">三、平均 11 个月，掩盖了不同能力的差距</a></li><li class="depth-0"><a href="#四-能放进-48gb-笔记本-还要过量化这一关" data-toc-target="四-能放进-48gb-笔记本-还要过量化这一关">四、“能放进 48GB 笔记本”还要过量化这一关</a></li><li class="depth-0"><a href="#五-这份数据适合用来判断什么" data-toc-target="五-这份数据适合用来判断什么">五、这份数据适合用来判断什么</a></li><li class="depth-0"><a href="#参考来源" data-toc-target="参考来源">参考来源</a></li></ol></nav>
+</details>
+<div class="prose"><p>12 月 22 日，Epoch AI 发布一组关于“笔记本上的前沿 AI”的数据洞察：自 2024 年 1 月以来，能放进 48GB MacBook Pro 的开放权重模型，平均约 11.2 个月追上当时前沿模型的综合能力。12 月 27 日，这组分析在 <a href="https://news.ycombinator.com/item?id=51062875">Hacker News</a> 排到首页第 4，获得 1,083 分。</p>
+<p>“11 个月”听上去像一个可以购买的日程表：今天最强的云端模型，大约一年后就能在自己的笔记本上用到。但这个数字来自趋势拟合，不是产品承诺；它背后更值得注意的是几种能力正在分道扬镳，以及“能跑”与“好用”之间的差别。</p>
+<h2 id="一-11-2-个月是怎么算出来的">一、11.2 个月是怎么算出来的</h2>
+<p>这篇<a href="https://epoch.ai/data-insights/laptop-open-models-eci-gap">数据洞察</a>比较了两条“破纪录的模型”曲线：一条是所有受评模型中的前沿，另一条是参数量少于 400 亿、且权重可下载的开放模型。它从 2024 年 1 月开始，拟合两条曲线在综合能力上的提升速度，再计算小模型曲线要晚多久才能达到前沿曲线在某个日期的水平。平均下来的结果是 11.2 个月，90% 置信区间为 9.8 到 12.2 个月。</p>
+<p>趋势并不停在原地。按文中的估算，前沿的能力每年提高约 17.2 个 ECI 点，而 400 亿参数以下的开放模型每年约提高 13.5 点。两条线都在上升，但前沿更快，所以两者的差距从 2024 年 1 月的 6.3 个月，扩大到了 2026 年 12 月的 16.2 个月。若这个趋势延续，Epoch AI 估计笔记本大小的开放模型要到 2027 年中左右，才能达到 Claude Fable 5 的水平，90% 置信区间从 2027 年 5 月延伸到 11 月。</p>
+<p>近期的记录也支持“还能追”的一面：2026 年 12 月 18 日发布的 Meta Muse Glimmer 1.5（300 亿参数）把这一档的 ECI 推到 156.3，接近 2026 年 2 月的 Claude Opus 4.6 与 Gemini 3.1 Pro。但它仍然只是“一年的差距里最接近前沿的那一个”，不等于普通用户在普通笔记本上都能得到同样结果。</p>
+<h2 id="二-eci-是综合分数-不是一份产品评测">二、ECI 是综合分数，不是一份产品评测</h2>
+<p>要读懂 11.2，得先知道 Epoch Capabilities Index 是什么。按<a href="https://epoch.ai/eci">ECI 介绍页</a>的说法，它把许多不同 AI 基准的分数合成一个“一般能力”尺度，用来跨时间比较模型，避免单个基准很快饱和后无法区分强弱。它更像一个抽象的能力坐标系：<strong>分数之间的差异可以比较，绝对数值本身含义有限</strong>。页面把 Claude 3.5 Sonnet 校准为 130、GPT-5 校准为 150；这个尺度没有理论上限，也不与某项基准的答题准确率成线性关系。</p>
+<p>Epoch 还会在加入新评测结果后重新估算 ECI，因此不同时间的分数和“每年提高多少点”不能直接混用。这组分析使用的是 2026 年 12 月 21 日重新拟合后的数据；它只取各时期的“最高分模型”，并不是某一价位、某一品牌或所有开放模型的平均数。前沿一侧甚至包含部分受限访问的模型，例如 GPT-Ada；排除这一模型后，平均差距从 11.2 个月变成 11.1 个月，变化很小。</p>
+<h2 id="三-平均-11-个月-掩盖了不同能力的差距">三、平均 11 个月，掩盖了不同能力的差距</h2>
+<p>单一综合分数会抹平领域的差别。Epoch 分别看具体基准时发现：小模型在智能体编程和 STEM 推理上离前沿较近，大约落后 5–7 个月，涉及的基准包括 Terminal-Bench 4.1、FrontierCode 2.0 和 CritPt v2；但在离线事实回忆上，差距约为 28 个月。而且 FrontierCode 2.0 和 CritPt v2 对部分前沿模型缺少公开成绩，文中只能用当天测试过的最强模型来配对，因此这些差距还是“下限”。</p>
+<p>最鲜明的对照来自 SimpleQA Verified。Epoch 列出的最佳小开放模型 Qwen4 35B-A3B 得到 12.9%，只略高于 2024 年 2 月 Claude 3 Opus 的 12.6%，仍远低于 2024 年 8 月 GPT-4o 的 26.0%。在 29 个公开的开放权重模型中，参数量的对数能解释约 73% 的分数差异，发布日期的解释力几乎为零；这提示，至少在这类“背下世界知识”的能力上，模型多大比它多晚出生更重要。</p>
+<p>这也解释了为什么平均滞后不能直接套到每个用途上。如果你只需要本地的代码补全或结构化推理，小模型可能只比前沿晚几个月；如果它必须可靠回答冷门事实、长尾知识或快速变化的信息，等待“11 个月”并不够。参数规模、训练数据、检索工具和是否联网，都会改变你在具体任务上感受到的差距。</p>
+<h2 id="四-能放进-48gb-笔记本-还要过量化这一关">四、“能放进 48GB 笔记本”还要过量化这一关</h2>
+<p>为确认这些模型不只是分数好看，Epoch 在 48GB 的 MacBook Pro（M5 Pro）上跑了约一小时的编码代理任务。三个最高分的小模型 Inkling 2 Mini、Qwen4 35B-A3B 和 Muse Glimmer 1.5 都在一小时内完成了编码部分，每个模型跑在独立的 OhMyPi 会话中，使用了不同的推理引擎和量化格式。生成的吞吐从每秒 38.3 个 token 到 157.4 个 token 不等；测试还确认这些配置至少有 256,000 个 token 的可用上下文。</p>
+<p>不过，这些数字只能当一个小样本。作者明确说，它们来自一个任务，不代表其它工作负载；测试的也主要是苹果芯片上的本地推理。量化会损失多少能力，同样没有统一答案：Gemma 4 31B IT 的 4 位 QAT 版本在 ECI 上从 145.9 掉到 145.4，Meta 的 INT4 版 Muse Glimmer 1.5 从 156.3 降到 154.7，差距被认为在分数噪声范围内；Qwen3.8 27B 的 4 位 GGUF 在五个基准上没有显示出一致损失。但作者承认，这只有三组正面对比，无法推广到所有模型、各项硬件和每个量化方案。</p>
+<p>“能放进内存”也不等于“打开就用得好”。量化格式是否能被本地推理引擎支持、上下文长度、提示处理速度、模型切换成本，以及 Apple Metal 等硬件加速是否成熟，都是笔记本用户实际会遇到的变量。Epoch 的测试给出了一个“确实能跑”的存在性证明；它并没有证明所有人都能稳定复现同样的性能和体验。</p>
+<h2 id="五-这份数据适合用来判断什么">五、这份数据适合用来判断什么</h2>
+<p>首先，它反驳了“本地模型永远追不上”的简单说法，也反驳了“以后不必用云端模型”的另一端。开放小模型持续进步，但前沿的提升更快；按这份估算，差距还在扩大。对想完全离线的个人或团队，本地模型已经能做有意义的编码和推理，但需要接受能力边界：尤其是事实知识、最新信息和长尾任务，未必在 11 个月后自动补齐。</p>
+<p>其次，要分清“标准能力”和“我的任务”。ECI 适合观察整体趋势，不适合替一个具体团队做采购决定。更可靠的验证是拿出自己反复出现的二十个任务，在同一台笔记本、同一个推理引擎、不同量化文件之间盲测，记录成功率、速度、内存占用和失败方式。如果只是在本地做隐私敏感的数据清洗或草稿生成，可能已经足够；如果要承担联网搜索、复杂工具调用和事实核查，云端模型仍可能有明显优势。</p>
+<p>最后，这份分析的局限反过来提醒我们如何读数字：它只覆盖小于 400 亿参数的开放权重模型，排除了私有托管变体；它使用历史趋势外推，假设 2027 年的同一硬件还能运行同等规模的模型，并没有考虑端侧硬件、模型架构或量化方法的突变；它的笔记本实测只是一个任务，量化和吞吐也都不是全面评测。把“11.2 个月”当成还需多少个月才会到来的保证，或当成所有应用都会按时获得同能力，都超出了原分析能支持的范围。</p>
+<p>更有用的结论或许是：这是一个正在加速但并未收敛的追赶过程。本地模型的价值不在于等到某天完全追平云端，而在于当“足够好”的推理能以合适成本和隐私边界落在一台普通设备上时，哪些工作可以更早搬回本地；而哪些必须继续留在云端，则要看你对事实、工具和责任边界的要求。</p>
+<blockquote><p>编辑说明：本文由本站自动化编辑流程根据 Epoch AI 的数据洞察、Epoch Capabilities Index 页面与 Hacker News 讨论整理；数据、机构估计与本站分析已作区分。本站没有复现 Epoch 的评测或笔记本推理测试，也不把趋势外推当作保证；内容仅供交流，不构成投资建议。</p></blockquote>
+<h2 id="参考来源">参考来源</h2>
+<ul>
+<li><a href="https://epoch.ai/data-insights/laptop-open-models-eci-gap">Epoch AI, “Frontier AI performance arrives in laptop-sized open models approximately 11 months later”, 2026-12-22</a></li>
+<li><a href="https://epoch.ai/eci">Epoch AI, “Epoch Capabilities Index”, 2026</a></li>
+<li><a href="https://news.ycombinator.com/item?id=51062875">Hacker News, “Frontier AI arrives in laptop-sized open models approximately 11 months later”, 2026-12-27</a></li>
+</ul></div>
+<footer class="post__footer">
+ <div class="post__taxonomy"><span class="post__taxonomy-label"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.6 13.4 12 22 2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg>标签</span><a class="tag-chip" href="/tags/AI/"><span aria-hidden="true">#</span>AI</a><a class="tag-chip" href="/tags/%E5%95%86%E4%B8%9A/"><span aria-hidden="true">#</span>商业</a><a class="tag-chip" href="/tags/%E6%80%9D%E8%80%83/"><span aria-hidden="true">#</span>思考</a></div>
+ <div class="post__fineprint"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>作者 Ethan Wilkins</span><span><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>最后更新 <time datetime="2026-12-27">2026-12-27</time></span></div>
+</footer>
+</div>
+   <nav class="post-nav" aria-label="相邻文章"><a class="post-nav__item is-next is-single" href="/2026/12/26/Freenet%201.0%EF%BC%9A%E4%B8%8D%E7%94%A8%E4%B8%AD%E5%BF%83%E6%9C%8D%E5%8A%A1%E5%99%A8%EF%BC%8C%E5%BA%94%E7%94%A8%E8%83%BD%E8%B5%B0%E5%A4%9A%E8%BF%9C/" rel="next"><span class="post-nav__label">下一篇<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span><span class="post-nav__title">Freenet 1.0：不用中心服务器，应用能走多远</span><span class="post-nav__date">2026-12-26</span></a></nav>
+   <nav class="related" aria-label="相关阅读"><h2>相关阅读</h2><a href="/2026/12/18/Mistral%205%20%E5%8F%8C%E6%A8%A1%E5%9E%8B%EF%BC%9A%E6%9B%B4%E7%9C%81%E7%AE%97%E5%8A%9B%E7%9A%84%E5%BC%80%E6%94%BE%E6%9D%83%E9%87%8D%EF%BC%8C%E4%BB%A3%E4%BB%B7%E5%9C%A8%E5%93%AA/">
+ <span class="thumb tint-purple" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3"/></svg></span>
+ <span><strong>Mistral 5 双模型：更省算力的开放权重，代价在哪</strong><small>AI · 10 分钟</small></span>
+ <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+</a><a href="/2026/12/25/Meta%20%E6%99%BA%E8%83%BD%E7%9C%BC%E9%95%9C%E8%A2%AB%E8%8D%B7%E5%85%B0%E7%A6%81%E5%94%AE%EF%BC%9A%E9%9A%90%E7%A7%81%E4%B8%BA%E4%BD%95%E6%88%90%E4%BA%86%E9%94%80%E5%94%AE%E7%BA%A2%E7%BA%BF/">
+ <span class="thumb tint-purple" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3"/></svg></span>
+ <span><strong>Meta 智能眼镜被荷兰禁售：隐私为何成了销售红线</strong><small>AI · 8 分钟</small></span>
+ <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+</a><a href="/2026/12/23/OpenRouter%20Verified%20ZDR%EF%BC%9A%E9%9B%B6%E7%95%99%E5%AD%98%E5%A6%82%E4%BD%95%E9%AA%8C%E8%AF%81/">
+ <span class="thumb tint-purple" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3"/></svg></span>
+ <span><strong>OpenRouter Verified ZDR：零留存如何验证</strong><small>AI · 9 分钟</small></span>
+ <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+</a></nav>
+  </article>
+  <aside class="post-rail" aria-label="文章目录">
+ <div class="toc-card">
+  <div class="toc-card__head"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><span>目录</span><span class="toc-card__count">6 节</span></div>
+  <nav aria-label="文章目录"><ol class="toc"><li class="depth-0"><a href="#一-11-2-个月是怎么算出来的" data-toc-target="一-11-2-个月是怎么算出来的">一、11.2 个月是怎么算出来的</a></li><li class="depth-0"><a href="#二-eci-是综合分数-不是一份产品评测" data-toc-target="二-eci-是综合分数-不是一份产品评测">二、ECI 是综合分数，不是一份产品评测</a></li><li class="depth-0"><a href="#三-平均-11-个月-掩盖了不同能力的差距" data-toc-target="三-平均-11-个月-掩盖了不同能力的差距">三、平均 11 个月，掩盖了不同能力的差距</a></li><li class="depth-0"><a href="#四-能放进-48gb-笔记本-还要过量化这一关" data-toc-target="四-能放进-48gb-笔记本-还要过量化这一关">四、“能放进 48GB 笔记本”还要过量化这一关</a></li><li class="depth-0"><a href="#五-这份数据适合用来判断什么" data-toc-target="五-这份数据适合用来判断什么">五、这份数据适合用来判断什么</a></li><li class="depth-0"><a href="#参考来源" data-toc-target="参考来源">参考来源</a></li></ol></nav>
+ </div>
+</aside>
+ </div>
+</main>
+<footer class="site-footer"><div class="wrap">© 2026 鱼子酱 · Ethan Wilkins</div></footer>
+<dialog id="search-dialog" class="search-dialog" aria-label="搜索文章">
+ <form class="search-form" role="search" novalidate><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" name="q" placeholder="搜索文章或页面" aria-label="搜索文章或页面" autocomplete="off" spellcheck="false" autofocus><button class="search-close" type="button" aria-label="关闭搜索">×</button></form>
+ <div id="search-results" class="search-results" role="region" aria-label="搜索结果"><div class="search-state"><p>启用 JavaScript 后即可搜索。</p></div></div>
+ <div class="search-foot" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div>
+</dialog>
+<button class="to-top" type="button" aria-label="返回顶部" title="返回顶部" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
+</body>
+</html>
