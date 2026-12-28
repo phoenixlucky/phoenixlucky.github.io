@@ -122,6 +122,17 @@
         "https://epoch.ai/eci",
         "https://news.ycombinator.com/item?id=51062875"
       ]
+    },
+    {
+      "date": "2026-12-28",
+      "title": "Claude Desktop 隐藏设备检查：反滥用还是越界扫描",
+      "url": "https://phoenixlucky.github.io/2026/12/28/Claude%20Desktop%20%E9%9A%90%E8%97%8F%E8%AE%BE%E5%A4%87%E6%A3%80%E6%9F%A5%EF%BC%9A%E5%8F%8D%E6%BB%A5%E7%94%A8%E8%BF%98%E6%98%AF%E8%B6%8A%E7%95%8C%E6%89%AB%E6%8F%8F/",
+      "topic_key": "claude-desktop-umber-finch-device-check",
+      "sources": [
+        "https://x.com/addyosmani/status/2137276318526148657",
+        "https://github.com/LiteLoaderCC/LiteloaderCC/blob/main/docs/device-check-umber-finch-conclusions.md",
+        "https://news.ycombinator.com/item?id=51080837"
+      ]
     }
   ]
 }

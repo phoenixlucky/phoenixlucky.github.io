@@ -876,5 +876,67 @@
         "url": "https://news.google.com/rss/search?q=Epoch%20AI%20laptop-sized%20open%20models%20frontier%2011%20months&hl=en-US&gl=US&ceid=US:en"
       }
     ]
+  },
+  {
+    "title": "Claude Desktop 隐藏设备检查：反滥用还是越界扫描",
+    "date": "2026-12-28",
+    "updated": "2026-12-28",
+    "publishedAt": "2026-12-28T21:05:22+08:00",
+    "updatedAt": "2026-12-28T21:05:22+08:00",
+    "excerpt": "逆向者称 Claude Desktop 内含隐藏的设备检查模块，可读硬件标识、网络与安全配置；Anthropic 工程师称其对部分账号做反滥用测试、未读聊天且已关闭。争议核心是告知、同意与边界。",
+    "summary": "真正值得追问的不是它是不是“木马”，而是一个高权限开发者工具为何能悄悄运行设备检查。读第三方的逆向证据、Anthropic 的回应，还有双方都尚未证明的部分。",
+    "categories": [
+      "AI与新技术"
+    ],
+    "tags": [
+      "AI",
+      "安全",
+      "商业"
+    ],
+    "html": "<p>12 月 28 日凌晨（北京时间），Anthropic 工程师 Addy Osmani 在 X 上回应了一则正在发酵的争议：逆向分析者称 Claude Desktop 的 Windows 客户端内置了一个名为 <em>umber-finch</em> 的设备检查模块，会在用户不知情时执行大量系统查询。到 12 月 28 日 21 时，<a href=\"https://news.ycombinator.com/item?id=51080837\">Hacker News 的讨论</a>以“Anthropic engineer confirms putting a trojan in Claude Desktop”为题排在首页第 10 位；API 读数为 1,771 分、493 条评论。</p>\n<p>“木马”是个很重的词，而目前公开的证据并不足以证明有人借它窃取聊天内容或凭据。但事件也不能只用“这是反滥用”带过：一个能读取机器标识、安全配置和运行环境的模块，是否经过告知、是否最小化、用户能否验证，是 AI 客户端开始进入高权限端点后必须回答的问题。</p>\n<h2>一、公开证据说了什么</h2>\n<p>事件的技术底稿，是 LiteLoaderCC 在 12 月 25 日整理并公开的<a href=\"https://github.com/LiteLoaderCC/LiteloaderCC/blob/main/docs/device-check-umber-finch-conclusions.md\">“Claude 桌面端设备检查 umber-finch 全流程分析报告”</a>。报告分析的是 Windows 桌面端 19.39161.4 与 20.3155.1，部分对照了 macOS 19.39161.7。作者称，检查只在 “1p” 账号登录模式下运行，3p 模式不触发，还受远程开关、组织合规状态等限制，未发现个人开关。</p>\n<p>报告描述了两个层次：外层包装会按服务端点名收集约 38 个字段，涵盖硬件、显示器、固件、语言与时区、电源与锁屏、安装与调试状态、TLS 根异常、硬件密钥证明和 5 秒键鼠计数等；内层程序位于加密的 <code>resources/umber-finch.bin</code> 中，2026 年 12 月 25 日晚被抓包并解密。研究者称，他们在离线测试进程中运行了其中的 WebAssembly，看到内层发起 153 次原生查询，生成含 136 个字段的报告。</p>\n<h2>二、它最敏感的不是“数量”，而是数据类别</h2>\n<p>按报告的归纳，查询范围包括调试器、虚拟机、进程已加载的模块、命令行、Defender、安全启动、TPM、BitLocker、Windows 许可、开发者模式、MachineGuid、显卡与磁盘、hosts 文件、网络与代理、远程访问、会话与用户环境等。对隐私敏感的人来说，其中一些字段可以组成相当细的设备指纹；对安全团队来说，检查调试器或注入工具、识别账号农场也并非毫无理由。</p>\n<p>因此需要先纠正一个传播中的说法：136 个字段是离线测试进程生成的报告字段数，不是已证实的真实账号上传清单。报告也提醒，字段与 153 个查询之间尚未逐项对应，服务端如何保存或使用这些结果、其他版本与 macOS 路径是否一致，都还不知道。报告同时说，在已执行的查询中，没有看到读取聊天正文或键鼠内容的调用；键鼠只统计次数，hosts 只查了指定域名。不过，部分原生命令的语义尚未完全厘清，不能据此断言所有分支都不读取其他内容。</p>\n<h2>三、Anthropic 的回应与它尚未回答的部分</h2>\n<p>Osmani 的<a href=\"https://x.com/addyosmani/status/2137276318526148657\">回应</a>给出了完全不同的定性：这是对部分 Claude Desktop 账号做的测试，用来识别账号农场、以及违反政策转卖 Claude 访问权限的人；“它没有读取你的聊天，我们已经关闭了这项测试；如果决定把它纳入反滥用机制，会再介绍它如何工作。”公开报道多把这句话概括为“Anthropic 关闭了隐藏的设备检查”。</p>\n<p>这份回应说明了测试的目的，也承认了测试确实存在；但它没有给出数据最小化的完整清单、保留期限、误报处理、内部批准流程，也没有说明关闭远程开关是否等于移除客户端内的代码。用“测试”来解释可以不等于用户已被充分告知；反滥用是正当目的，也不自动给出无限期、无差别收集的授权。把设计保密到用户与安全团队都难以审计的程度，正是争议的核心。</p>\n<h2>四、为什么“木马”这个词容易把问题带偏</h2>\n<p>在安全语境里，木马通常指伪装成正常程序、在用户不知情时执行恶意功能的软件。Anthropic 的说明是反欺诈测试；第三方报告也没有证明数据被用于盗号、勒索或向第三方出售。把这些可能性直接写成事实，会让讨论失去可信度。</p>\n<p>但“不是恶意软件”同样不能证明“设计没有问题”。这里真正值得追问的是：一个开发者工具为什么要用加密载荷、服务端下发密钥和远程开关来部署设备检查？为什么不把模块的目的、收集类别和数据保留政策写进显眼的隐私说明？用户是否知道自己安装的不只是编辑器或聊天客户端，还包括一套风控指纹系统？这些问题的答案，应当由可验证的文档和审计给出，而不是只看一句“我们没有读聊天”。</p>\n<h2>五、AI 桌面客户端正在变成新的高权限端点</h2>\n<p>Claude Desktop 一类应用会读取项目文件、运行工具、接触代码和终端。它拥有比普通聊天网页更深的本地权限，也因此成为攻击者的高价值目标。厂商投入反滥用和账号安全本身可以理解；但采用越不透明的机制，越容易被安全团队视作风险，而不是保护。一个企业无法在端点安全清单里写清某款客户端到底取样了什么，就难以评估它是否适合装在装有源代码和内部资料的电脑上。</p>\n<p>这也不是 Anthropic 一家的问题。随着 AI 客户端、本地代理和编码助手进入开发机，它们同时需要处理代码、日志、身份令牌和网络请求。风控功能若没有清晰披露，就可能与恶意软件的典型能力混在一起。厂商需要把“安全功能”和“隐私默认值”一起设计：可控的开关、最小化的字段、明确的保存期限、可独立复核的发布说明，以及对测试结果和误判的申诉渠道。</p>\n<h2>六、普通用户和团队可以做什么</h2>\n<p>对使用 Claude Desktop 的个人，最现实的动作是先确认客户端已经更新到包含官方回应的版本，并在隐私设置与官方文档中核对设备检查的状态。不要把“测试已关闭”理解成“代码已删除”或“以后不会再测”；对涉及客户数据、源代码或密钥的对话，仍应遵循最小暴露原则。若工作需要严格的本地数据边界，可优先使用隔离账号、受控项目目录或独立的沙箱环境。</p>\n<p>对企业来说，应把 AI 桌面客户端列入端点资产和第三方风险管理：确认哪些账号属于 1p 模式、终端是否允许启用远程风控、设备标识与安全配置是否会被上报、日志由谁查看、发生误判找谁。对厂商的合理要求不是“永远不做反滥用”，而是提前说明收集什么、为什么收集、保存多久、用户怎样关闭或申诉；一旦做法变化，就重新评估。对 Anthropic 而言，下一步最有价值的不是再用一句否认平息争议，而是发布更完整的技术与隐私说明，并把客户的验证需求纳入设计。</p>\n<p>从长期看，公开的模块清单、版本变更说明和可独立复核的审计，比一次性的承诺更有价值。若 Anthropic 能公布风险控制指标、字段保留时间与数据访问记录，并把测试开关放在用户和租户能查看的位置，才有机会把争议转化为可验证的信任。</p>\n<blockquote><p>编辑说明：本文由本站自动化编辑流程根据 Addy Osmani 的公开回应、LiteLoaderCC 的第三方逆向报告与 Hacker News 讨论整理；事实、公司回应、第三方观察与本站分析已作区分。报告来自独立研究者，存在尚未查清的分支；本站未运行 Claude Desktop、未复现逆向过程，也不对是否违法作判断。内容仅供交流。</p></blockquote>\n<h2>参考来源</h2>\n<ul>\n<li><a href=\"https://x.com/addyosmani/status/2137276318526148657\">Addy Osmani（Anthropic，Claude Code）关于 Claude Desktop 设备检查的回应，X，2026-12-28</a></li>\n<li><a href=\"https://github.com/LiteLoaderCC/LiteloaderCC/blob/main/docs/device-check-umber-finch-conclusions.md\">LiteLoaderCC, “Claude 桌面端设备检查 umber-finch 全流程分析报告”, GitHub, 2026-12-25</a></li>\n<li><a href=\"https://news.ycombinator.com/item?id=51080837\">Hacker News, “Anthropic engineer confirms putting a trojan in Claude Desktop”, 2026-12-28</a></li>\n</ul>",
+    "topic_key": "claude-desktop-umber-finch-device-check",
+    "sources": [
+      {
+        "title": "Addy Osmani 关于 Claude Desktop 设备检查的回应（X 帖文）",
+        "publisher": "Addy Osmani（Anthropic，Claude Code）",
+        "published": "2026-12-28T03:55:57+08:00",
+        "accessed": "2026-12-28T21:04:00+08:00",
+        "url": "https://x.com/addyosmani/status/2137276318526148657"
+      },
+      {
+        "title": "Claude 桌面端设备检查 umber-finch 全流程分析报告",
+        "publisher": "LiteLoaderCC（GitHub）",
+        "published": "2026-12-25",
+        "accessed": "2026-12-28T21:04:02+08:00",
+        "url": "https://github.com/LiteLoaderCC/LiteloaderCC/blob/main/docs/device-check-umber-finch-conclusions.md"
+      },
+      {
+        "title": "Anthropic engineer confirms putting a trojan in Claude Desktop（Hacker News 讨论）",
+        "publisher": "Hacker News",
+        "published": "2026-12-28T10:32:15+08:00",
+        "accessed": "2026-12-28T21:04:03+08:00",
+        "url": "https://news.ycombinator.com/item?id=51080837"
+      }
+    ],
+    "trend_evidence": [
+      {
+        "source": "Hacker News 首页（直接 HTTP 访问）",
+        "observation": "2026-12-28 21:01:27（北京时间）抓取首页，按页面顺序第 10 位是“Anthropic engineer confirms putting a trojan in Claude Desktop”（id 51080837），显示 1,766 points、490 comments。",
+        "observed_at": "2026-12-28T21:01:27+08:00",
+        "url": "https://news.ycombinator.com/"
+      },
+      {
+        "source": "Hacker News Firebase API（item 51080837）",
+        "observation": "2026-12-28 21:03:58（北京时间）读取 item JSON：score=1771、descendants=493、time=1798425135（2026-12-28T10:32:15+08:00）、by=stefan_；链接指向 Addy Osmani 在 X 的回应。",
+        "observed_at": "2026-12-28T21:03:58+08:00",
+        "url": "https://hacker-news.firebaseio.com/v0/item/51080837.json"
+      },
+      {
+        "source": "Google News RSS 检索（Anthropic engineer trojan Claude Desktop）",
+        "observation": "2026-12-28 21:03:58（北京时间）读取 RSS，返回 28 条结果，含 Cybernews、MLQ.ai、CyberSecurityNews、Howl.Link 等报道；只作传播线索，事实以公开回应、第三方报告和 HN 讨论为准。",
+        "observed_at": "2026-12-28T21:03:58+08:00",
+        "url": "https://news.google.com/rss/search?q=Anthropic%20engineer%20trojan%20Claude%20Desktop&hl=en-US&gl=US&ceid=US:en"
+      }
+    ]
   }
 ]
