@@ -133,6 +133,17 @@
         "https://github.com/LiteLoaderCC/LiteloaderCC/blob/main/docs/device-check-umber-finch-conclusions.md",
         "https://news.ycombinator.com/item?id=51080837"
       ]
+    },
+    {
+      "date": "2026-12-29",
+      "title": "Ansible Galaxy 安全事件：只锁版本为何还不够",
+      "url": "https://phoenixlucky.github.io/2026/12/29/Ansible%20Galaxy%20%E5%AE%89%E5%85%A8%E4%BA%8B%E4%BB%B6%EF%BC%9A%E5%8F%AA%E9%94%81%E7%89%88%E6%9C%AC%E4%B8%BA%E4%BD%95%E8%BF%98%E4%B8%8D%E5%A4%9F/",
+      "topic_key": "ansible-galaxy-security-incident-supply-chain",
+      "sources": [
+        "https://forum.ansible.com/t/galaxy-ansible-com-currently-down/47041",
+        "https://lava.security/blog/ansible-galaxy-zero-day-breach",
+        "https://news.ycombinator.com/item?id=51090466"
+      ]
     }
   ]
 }
