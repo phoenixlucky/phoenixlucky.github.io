@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Google 确认 Gemini 4 代码被窃：模型权重呢 - 鱼子酱</title>
+<meta name="theme-color" content="#131942">
+  <meta content="Google 称 12 月 24–25 日有攻击者利用员工凭据进入 Gemini 云端测试环境，取得 Gemini 4 Hydrogen 与 Carbon 的代码副本。官方未说明权重是否被拿走。" name="description"/>
+  <meta content="鱼子酱" name="application-name"/>
+  <meta content="/img/favicon.svg?v=20261216-3" name="msapplication-TileImage"/>
+  <meta content="yes" name="apple-mobile-web-app-capable"/>
+  <meta content="鱼子酱" name="apple-mobile-web-app-title"/>
+  <meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+  <meta content="blog" property="og:type"/>
+  <meta content="Google 确认 Gemini 4 代码被窃：模型权重呢" property="og:title"/>
+  <meta content="https://phoenixlucky.github.io/2026/12/30/Google%20%E7%A1%AE%E8%AE%A4%20Gemini%204%20%E4%BB%A3%E7%A0%81%E8%A2%AB%E7%AA%83%EF%BC%9A%E6%A8%A1%E5%9E%8B%E6%9D%83%E9%87%8D%E5%91%A2/" property="og:url"/>
+  <meta content="鱼子酱" property="og:site_name"/>
+  <meta content="Google 称 12 月 24–25 日有攻击者利用员工凭据进入 Gemini 云端测试环境，取得 Gemini 4 Hydrogen 与 Carbon 的代码副本。官方未说明权重是否被拿走。" property="og:description"/>
+  <meta content="zh_CN" property="og:locale"/>
+  <meta content="https://phoenixlucky.github.io/img/og_image.webp" property="og:image"/>
+  <meta content="2026-12-30T21:06:17+08:00" property="article:published_time"/>
+  <meta content="2026-12-30T21:06:17+08:00" property="article:modified_time"/>
+  <meta content="Ethan Wilkins" property="article:author"/>
+  <meta content="AI" property="article:tag"/>
+  <meta content="安全" property="article:tag"/>
+  <meta content="商业" property="article:tag"/>
+  <meta content="summary" name="twitter:card"/>
+  <meta content="https://phoenixlucky.github.io/img/og_image.webp" property="twitter:image:src"/>
+  <link href="/manifest.json" rel="manifest"/>
+  <link href="https://phoenixlucky.github.io/2026/12/30/Google%20%E7%A1%AE%E8%AE%A4%20Gemini%204%20%E4%BB%A3%E7%A0%81%E8%A2%AB%E7%AA%83%EF%BC%9A%E6%A8%A1%E5%9E%8B%E6%9D%83%E9%87%8D%E5%91%A2/" rel="canonical"/>
+  <link href="/img/favicon.svg?v=20261216-3" rel="icon"/>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://phoenixlucky.github.io/2026/12/30/Google%20%E7%A1%AE%E8%AE%A4%20Gemini%204%20%E4%BB%A3%E7%A0%81%E8%A2%AB%E7%AA%83%EF%BC%9A%E6%A8%A1%E5%9E%8B%E6%9D%83%E9%87%8D%E5%91%A2/"}, "headline": "Google 确认 Gemini 4 代码被窃：模型权重呢", "image": ["https://phoenixlucky.github.io/img/og_image.webp"], "datePublished": "2026-12-30T21:06:17+08:00", "dateModified": "2026-12-30T21:06:17+08:00", "author": {"@type": "Person", "name": "Ethan Wilkins"}, "publisher": {"@type": "Organization", "name": "鱼子酱", "logo": {"@type": "ImageObject", "url": "https://phoenixlucky.github.io/img/logo.svg"}}, "description": "Google 称 12 月 24–25 日有攻击者利用员工凭据进入 Gemini 云端测试环境，取得 Gemini 4 Hydrogen 与 Carbon 的代码副本。官方未说明权重是否被拿走。"}</script>
+<link rel="preload" as="image" href="/img/night.webp" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="/css/subpage.css?v=20261216-3">
+<script src="/js/subpage.js?v=20261216-3" defer></script>
+<script>try{if(localStorage.getItem('night.theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
+<link rel="stylesheet" href="/css/reading.css?v=20261216-3">
+<script defer src="/js/reading-catalog.js?v=20261216-3"></script>
+<script defer src="/js/reading.js?v=20261216-3"></script>
+</head>
+<body class="page page--post" data-search-index="/search-index.json?v=20261216-3">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="reading-progress" aria-hidden="true"><span></span></div>
+<header class="masthead masthead--post">
+ <div class="wrap bar">
+  <a class="brand" href="/"><svg aria-hidden="true" style="stroke:none" viewbox="0 0 32 32"><path d="M3 6h4v2h3v3h12V8h3V6h4v9h2v10h-3v3H4v-3H1V15h2Z" fill="#fff"></path><path d="M3 6h4v2h3v3h5v4H3Z" fill="#ffac69"></path><path d="M29 6h-4v2h-3v3h-4v4h11Z" fill="#77749c"></path><path d="M8 17h3v4H8zm13 0h3v4h-3zm-7 4h4v2h-4z" fill="#292644"></path><path d="M4 22h5v2H4zm19 0h5v2h-5z" fill="#ff98ad"></path></svg>鱼子酱</a>
+  <nav id="nav" class="nav" aria-label="主导航"><a href="/">首页</a><a href="/archives/">归档</a><a href="/categories/">分类</a><a href="/tags/">标签</a><a href="/about/">关于</a></nav>
+  <button class="search" type="button" aria-label="搜索文章" aria-haspopup="dialog" aria-controls="search-dialog" data-search-open><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd>/</kbd></button>
+  <button class="menu" type="button" aria-label="导航菜单" aria-controls="nav" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+ </div>
+ <div class="wrap hero">
+  <nav class="crumbs" aria-label="面包屑"><ol><li><a href="/">首页</a></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></li><li><a href="/categories/">分类</a></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></li><li><a href="/categories/AI%E4%B8%8E%E6%96%B0%E6%8A%80%E6%9C%AF/">AI与新技术</a></li></ol></nav>
+  <h1 class="hero__title">Google 确认 Gemini 4 代码被窃：模型权重呢</h1>
+  <p class="hero__lead">官方公告只有一段，却留下一个关键空白：被偷的“代码”包不包括权重？这决定了事件是安全敲响的警钟、商业机密损失，还是两者兼有。</p>
+  <ul class="hero__meta" aria-label="页面信息"><li><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><span><time datetime="2026-12-30">2026-12-30</time></span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>8 分钟读完</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg><span>约 2183 字</span></li></ul>
+ </div>
+</header>
+<main id="main" class="wrap page-main">
+ <div class="post-layout">
+  <article class="post">
+   <div class="post__paper"><div class="reader-tools" hidden>
+ <div role="group" aria-label="正文字号">
+  <button data-size="small" aria-label="小号字">小</button>
+  <button data-size="normal" aria-label="默认字号">中</button>
+  <button data-size="large" aria-label="大号字">大</button>
+ </div>
+ <button class="copy-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7L12 5M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7L12 19"/></svg><span aria-live="polite">复制链接</span></button>
+</div><details class="toc-mobile">
+ <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><span class="toc-mobile__label">目录</span><span class="toc-mobile__current">共 6 节</span><svg class="toc-mobile__chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></summary>
+ <nav aria-label="文章目录（小屏）"><ol class="toc"><li class="depth-0"><a href="#一-google-确认了哪些事实" data-toc-target="一-google-确认了哪些事实">一、Google 确认了哪些事实</a></li><li class="depth-0"><a href="#二-代码-与-权重-不是一回事" data-toc-target="二-代码-与-权重-不是一回事">二、“代码”与“权重”不是一回事</a></li><li class="depth-0"><a href="#三-为什么一个-测试环境-值得这么高的关注" data-toc-target="三-为什么一个-测试环境-值得这么高的关注">三、为什么一个“测试环境”值得这么高的关注</a></li><li class="depth-0"><a href="#四-公告没有说明的部分-同样重要" data-toc-target="四-公告没有说明的部分-同样重要">四、公告没有说明的部分，同样重要</a></li><li class="depth-0"><a href="#五-该怎样判断这次披露的分量" data-toc-target="五-该怎样判断这次披露的分量">五、该怎样判断这次披露的分量</a></li><li class="depth-0"><a href="#参考来源" data-toc-target="参考来源">参考来源</a></li></ol></nav>
+</details>
+<div class="prose"><p>12 月 29 日，Google 在官方安全博客发布<a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/">《Unauthorized exfiltration from a testing environment》</a>，承认在 12 月 24 日至 25 日遭遇一次网络入侵：攻击者利用与员工凭据相关的漏洞，进入了一个独立的云端测试环境，并取得两款已广泛提供的 Gemini 4 模型——Gemini 4 Hydrogen 和 Gemini 4 Carbon——部分版本的代码副本。到 12 月 30 日 21 时，<a href="https://news.ycombinator.com/item?id=51104011">Hacker News 的讨论</a>已有 1,698 分、852 条评论。</p>
+<p>公告很短，却留下一个很关键的问题：被拿走的“代码”是否包括模型权重？Google 没有直接回答。这个区别决定了事件是模型资产被整体复制，还是训练、推理工程资料外流；也决定了外界应该怎样估计它的严重性。</p>
+<h2 id="一-google-确认了哪些事实">一、Google 确认了哪些事实</h2>
+<p>公告由 Google 安全工程副总裁 Heather Adkins 与 Google Cloud 首席信息安全官 Chris Betz 联署。按公告原文，事件发生在 12 月 24 日和 25 日，袭击者利用一个“涉及员工凭据的漏洞”进入托管 Gemini 模型的独立云端测试环境，随后取得两款广泛可用的 AI 模型的代码副本。Google 表示安全团队已阻断攻击者对测试环境的访问。</p>
+<p>Google 还说，没有迹象显示模型被篡改、有内部人员参与，或客户、用户及训练数据被未经授权访问；也没有迹象表明攻击者接触了包括尚未发布的下一代产品在内的其他模型。公告称 Google 的产品和运营仍正常运作，公司正在与执法部门合作调查。公告没有展开说明漏洞的具体技术细节、入侵持续了多久、代码副本的规模，也没有列出涉事员工凭据的权限范围。</p>
+<h2 id="二-代码-与-权重-不是一回事">二、“代码”与“权重”不是一回事</h2>
+<p>在生成式 AI 中，模型权重是训练后得到的大量数值参数，决定模型的具体能力，通常是公司最核心的资产之一；广义的模型代码则可能是训练与推理框架、系统配置、服务代码、优化库、评测脚本等。拿到源代码，可能帮助竞争对手缩短工程试错；拿到权重，则可能直接获得一个能生成回答的模型副本。两者的价值、被滥用的方式，以及“模型有没有泄漏”的判断都不同。</p>
+<p>Google 的原文只说 acquired “copies of code from versions of two widely available AI models”，并没有说权重也在这批副本中。它用“model tampering”（模型被篡改）来描述没有发现的情况，但“没有篡改”并不能证明权重没有被复制；同样，“客户、用户、训练数据没有被未经授权访问”也不等于“模型参数没有外流”。这些都是相关但不同的资产。标题中的 exfiltration 说明信息已经被带出，却仍不足以区分带出的是哪一层。</p>
+<p>Google 同时提到，业内已出现多次“访问、蒸馏或带出 AI 模型代码”的尝试，并称会用自动检测、反蒸馏采样、快速账号处置和 Google 的安全 AI 框架（SAIF）应对。这里的原文明确用了“代码”一词；当官方自己都在谈论 anti-distillation（防止他人通过输出或交互复制模型能力）时，外界更需要把“被拿到的是什么、能用来做什么、是否涉及参数”问清楚。</p>
+<p>在 Hacker News 的讨论里，不少评论者也在追问“code”到底指什么：是模型权重、训练与推理基础设施的源码，还是部署配置。持不同判断的人都能从那段有限的措辞里找到依据，这本身就说明披露还不够具体。更清楚的写法应当说明被访问的是哪类制品、是否包含模型参数（checkpoint），以及具体是哪些版本或组件。</p>
+<h2 id="三-为什么一个-测试环境-值得这么高的关注">三、为什么一个“测试环境”值得这么高的关注</h2>
+<p>测试环境通常不像生产系统那样直接面对用户，但往往保存真实代码、配置、内部凭据和接近成品的能力。Google 把这次目标称为“独立”的测试环境，而且它托管的是 Gemini 模型——这本身就说明“非生产”不等于“低价值”。只要测试环境和高价值资产之间有网络、账号或数据通道相连，一个员工凭据或配置失误就可能变成通往前沿模型的入口。</p>
+<p>这次事件还撞上了 AI 公司日益强调的蒸馏与模型保护话题。训练一个前沿模型需要巨额算力，而复制或提取它的成本在攻击者看来可能低得多；反过来，公司为保护模型越来越依赖访问限制、行为检测和输出控制。Google 的公告没有声称这次攻击是竞争对手或某个国家所为，也没有指认攻击者；在执法调查尚未结束前，把动机归给某一方都只是猜测。</p>
+<h2 id="四-公告没有说明的部分-同样重要">四、公告没有说明的部分，同样重要</h2>
+<p>一份负责任的披露应当说明已知与未知，而不是用一则短声明堵住追问。Google 明确说没有发现客户或训练数据泄露，这是好消息；但对于代码副本的范围、是否包含权重、进入测试环境后访问了哪些系统、事件如何被检测、员工凭据的漏洞究竟是钓鱼、权限配置还是应用程序缺陷，公告都没有给出答案。它也没有说明是否已完成独立取证，或会不会发布更完整的技术报告。</p>
+<p>还要留意这些否定句的边界。“没有迹象”只能按字面理解为 Google 当前没有观察到，并不等于网络安全问题里的数学证明：调查可能尚未完成，也可能尚未检查某一类资产。公告没有公开取证范围，读者既不应把它当作“什么都被排除了”，也不应反过来断言 Google 在隐瞒。</p>
+<p>对安全团队，这件事提供了一个观察角度：前沿 AI 公司最有价值的资产，往往不只在生产环境。对模型训练代码、评测基础设施、内部包和推理系统的访问权，应与面向客户的服务权限分开设计；测试、预发布和“临时”环境应默认最少的常驻凭据，而不是把长期密钥复制到每个角落。对普通用户，目前没有证据显示其聊天或账户数据受到影响，不必因这条消息而采取特别行动；但企业采购者在评估模型供应商时，可以把事件披露的透明度、权重保护和凭据管理纳入风险清单。</p>
+<h2 id="五-该怎样判断这次披露的分量">五、该怎样判断这次披露的分量</h2>
+<p>首先，Google 公开承认入侵并告知用户，距离事件发生只有几天，比长期隐瞒更可取；但它选择用“代码”这一模糊范围来描述损失，也让外界难以判断严重程度。其次，攻击利用的是员工凭据，而非 Google 直接说模型本身被攻破；攻击者获得了资料，却不等于模型会在回答中产生恶意行为。最后，这次的标的不是普通客户记录，而是模型相关资产，说明 AI 公司的安保重点正在从“保护用户”延伸到“保护模型本身”。</p>
+<p>接下来值得看三件事：Google 会不会更新公告、澄清权重是否失窃；是否会有执法或第三方取证材料出现；同类公司是否公开测试环境与内部凭据的最小权限做法。无论答案是什么，这次事件都提醒一个很朴素的事实：把 AI 能力锁在云端的，不只是模型本身，还有每一张能进入它的身份凭据。</p>
+<blockquote><p>编辑说明：本文由本站自动化编辑流程根据 Google 官方安全博客与 Hacker News 的公开讨论整理；官方披露与本站分析已作区分。权重是否被窃、攻击者身份等公告未说明的内容，文中未作断言；内容仅供交流，不构成法律或安全审计建议。</p></blockquote>
+<h2 id="参考来源">参考来源</h2>
+<ul>
+<li><a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/">Google, “Unauthorized exfiltration from a testing environment”, 2026-12-29</a></li>
+<li><a href="https://news.ycombinator.com/item?id=51104011">Hacker News, “Unauthorized exfiltration from a testing environment”, 2026-12-30</a></li>
+</ul></div>
+<footer class="post__footer">
+ <div class="post__taxonomy"><span class="post__taxonomy-label"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.6 13.4 12 22 2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg>标签</span><a class="tag-chip" href="/tags/AI/"><span aria-hidden="true">#</span>AI</a><a class="tag-chip" href="/tags/%E5%AE%89%E5%85%A8/"><span aria-hidden="true">#</span>安全</a><a class="tag-chip" href="/tags/%E5%95%86%E4%B8%9A/"><span aria-hidden="true">#</span>商业</a></div>
+ <div class="post__fineprint"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>作者 Ethan Wilkins</span><span><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>最后更新 <time datetime="2026-12-30">2026-12-30</time></span></div>
+</footer>
+</div>
+   <nav class="post-nav" aria-label="相邻文章"><a class="post-nav__item is-next is-single" href="/2026/12/29/Ansible%20Galaxy%20%E5%AE%89%E5%85%A8%E4%BA%8B%E4%BB%B6%EF%BC%9A%E5%8F%AA%E9%94%81%E7%89%88%E6%9C%AC%E4%B8%BA%E4%BD%95%E8%BF%98%E4%B8%8D%E5%A4%9F/" rel="next"><span class="post-nav__label">下一篇<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span><span class="post-nav__title">Ansible Galaxy 安全事件：只锁版本为何还不够</span><span class="post-nav__date">2026-12-29</span></a></nav>
+   <nav class="related" aria-label="相关阅读"><h2>相关阅读</h2><a href="/2026/12/28/Claude%20Desktop%20%E9%9A%90%E8%97%8F%E8%AE%BE%E5%A4%87%E6%A3%80%E6%9F%A5%EF%BC%9A%E5%8F%8D%E6%BB%A5%E7%94%A8%E8%BF%98%E6%98%AF%E8%B6%8A%E7%95%8C%E6%89%AB%E6%8F%8F/">
+ <span class="thumb tint-purple" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3"/></svg></span>
+ <span><strong>Claude Desktop 隐藏设备检查：反滥用还是越界扫描</strong><small>AI · 8 分钟</small></span>
+ <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+</a><a href="/2026/12/26/Freenet%201.0%EF%BC%9A%E4%B8%8D%E7%94%A8%E4%B8%AD%E5%BF%83%E6%9C%8D%E5%8A%A1%E5%99%A8%EF%BC%8C%E5%BA%94%E7%94%A8%E8%83%BD%E8%B5%B0%E5%A4%9A%E8%BF%9C/">
+ <span class="thumb tint-purple" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3"/></svg></span>
+ <span><strong>Freenet 1.0：不用中心服务器，应用能走多远</strong><small>AI · 8 分钟</small></span>
+ <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+</a><a href="/2026/12/25/Meta%20%E6%99%BA%E8%83%BD%E7%9C%BC%E9%95%9C%E8%A2%AB%E8%8D%B7%E5%85%B0%E7%A6%81%E5%94%AE%EF%BC%9A%E9%9A%90%E7%A7%81%E4%B8%BA%E4%BD%95%E6%88%90%E4%BA%86%E9%94%80%E5%94%AE%E7%BA%A2%E7%BA%BF/">
+ <span class="thumb tint-purple" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3"/></svg></span>
+ <span><strong>Meta 智能眼镜被荷兰禁售：隐私为何成了销售红线</strong><small>AI · 8 分钟</small></span>
+ <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+</a></nav>
+  </article>
+  <aside class="post-rail" aria-label="文章目录">
+ <div class="toc-card">
+  <div class="toc-card__head"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><span>目录</span><span class="toc-card__count">6 节</span></div>
+  <nav aria-label="文章目录"><ol class="toc"><li class="depth-0"><a href="#一-google-确认了哪些事实" data-toc-target="一-google-确认了哪些事实">一、Google 确认了哪些事实</a></li><li class="depth-0"><a href="#二-代码-与-权重-不是一回事" data-toc-target="二-代码-与-权重-不是一回事">二、“代码”与“权重”不是一回事</a></li><li class="depth-0"><a href="#三-为什么一个-测试环境-值得这么高的关注" data-toc-target="三-为什么一个-测试环境-值得这么高的关注">三、为什么一个“测试环境”值得这么高的关注</a></li><li class="depth-0"><a href="#四-公告没有说明的部分-同样重要" data-toc-target="四-公告没有说明的部分-同样重要">四、公告没有说明的部分，同样重要</a></li><li class="depth-0"><a href="#五-该怎样判断这次披露的分量" data-toc-target="五-该怎样判断这次披露的分量">五、该怎样判断这次披露的分量</a></li><li class="depth-0"><a href="#参考来源" data-toc-target="参考来源">参考来源</a></li></ol></nav>
+ </div>
+</aside>
+ </div>
+</main>
+<footer class="site-footer"><div class="wrap">© 2026 鱼子酱 · Ethan Wilkins</div></footer>
+<dialog id="search-dialog" class="search-dialog" aria-label="搜索文章">
+ <form class="search-form" role="search" novalidate><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" name="q" placeholder="搜索文章或页面" aria-label="搜索文章或页面" autocomplete="off" spellcheck="false" autofocus><button class="search-close" type="button" aria-label="关闭搜索">×</button></form>
+ <div id="search-results" class="search-results" role="region" aria-label="搜索结果"><div class="search-state"><p>启用 JavaScript 后即可搜索。</p></div></div>
+ <div class="search-foot" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div>
+</dialog>
+<button class="to-top" type="button" aria-label="返回顶部" title="返回顶部" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
+</body>
+</html>

@@ -144,6 +144,16 @@
         "https://lava.security/blog/ansible-galaxy-zero-day-breach",
         "https://news.ycombinator.com/item?id=51090466"
       ]
+    },
+    {
+      "date": "2026-12-30",
+      "title": "Google 确认 Gemini 4 代码被窃：模型权重呢",
+      "url": "https://phoenixlucky.github.io/2026/12/30/Google%20%E7%A1%AE%E8%AE%A4%20Gemini%204%20%E4%BB%A3%E7%A0%81%E8%A2%AB%E7%AA%83%EF%BC%9A%E6%A8%A1%E5%9E%8B%E6%9D%83%E9%87%8D%E5%91%A2/",
+      "topic_key": "google-gemini-4-test-environment-code-exfiltration",
+      "sources": [
+        "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+        "https://news.ycombinator.com/item?id=51104011"
+      ]
     }
   ]
 }
