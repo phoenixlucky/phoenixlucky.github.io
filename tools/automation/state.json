@@ -154,6 +154,18 @@
         "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
         "https://news.ycombinator.com/item?id=51104011"
       ]
+    },
+    {
+      "date": "2026-12-31",
+      "title": "NIST 加速淘汰 P-256 与 Ed25519：只剩一年？",
+      "url": "https://phoenixlucky.github.io/2026/12/31/NIST%20%E5%8A%A0%E9%80%9F%E6%B7%98%E6%B1%B0%20P-256%20%E4%B8%8E%20Ed25519%EF%BC%9A%E5%8F%AA%E5%89%A9%E4%B8%80%E5%B9%B4%EF%BC%9F/",
+      "topic_key": "nist-cryptographic-transitions-p256-ed25519-2027",
+      "sources": [
+        "https://csrc.nist.gov/projects/crypto-transitions",
+        "https://csrc.nist.gov/News/2026/accelerating-cryptographic-algorithm-transition",
+        "https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography",
+        "https://news.ycombinator.com/item?id=51125724"
+      ]
     }
   ]
 }

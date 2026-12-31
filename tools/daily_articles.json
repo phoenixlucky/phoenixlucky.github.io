@@ -1055,5 +1055,74 @@
         "url": "https://news.google.com/rss/search?q=Google%20unauthorized%20exfiltration%20testing%20environment%20Gemini%20December%202026&hl=en-US&gl=US&ceid=US:en"
       }
     ]
+  },
+  {
+    "title": "NIST 加速淘汰 P-256 与 Ed25519：只剩一年？",
+    "date": "2026-12-31",
+    "updated": "2026-12-31",
+    "publishedAt": "2026-12-31T21:07:37+08:00",
+    "updatedAt": "2026-12-31T21:07:37+08:00",
+    "excerpt": "NIST 加速后量子迁移：P-256、Ed25519 等小曲线已弃用，2027 年底后不能用于新签名和新密钥；RSA 等 2028 年起弃用，理由包括前沿 SI 实验室的密码分析新发现。",
+    "summary": "NIST 把部分传统公钥算法的退场时间提前了。新时间表、官方提到的前沿实验室发现，以及尚未公开的细节，对每个还在维护证书和签名密钥的人都很重要。",
+    "categories": [
+      "AI与新技术"
+    ],
+    "tags": [
+      "安全",
+      "AI",
+      "商业"
+    ],
+    "html": "<p>12 月 30 日，美国国家标准与技术研究院更新了<a href=\"https://csrc.nist.gov/projects/crypto-transitions\">《密码算法过渡》页面</a>，并与 ODNI、ONCD、NSA、CISA 联合发布<a href=\"https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography\">后量子密码后续声明</a>：要加快从传统公钥算法向抗量子算法迁移。官方给出的压力不只来自量子计算机的长期进展，还包括“美国前沿 SI 实验室最近披露的、影响传统公钥算法的密码分析进展”。到 12 月 31 日 21 时，<a href=\"https://news.ycombinator.com/item?id=51125724\">Hacker News 上的相关讨论</a>有 627 分、380 条评论。</p>\n<p>这次更新把几个常见算法的退场日期写得更近了：P-256、Ed25519 等小于 384 位的椭圆曲线现在已被弃用，2027 年底之后就不能再用它们建立新密钥或生成新签名。对仍在维护 TLS、VPN、代码签名、设备身份和大量历史密钥的人来说，这不再是可以晚点再议的远期议题。</p>\n<h2>一、最新时间表：哪些算法、什么日期</h2>\n<p>NIST 的页面称，其状态和日期取代 SP 800-131A 与 NIST IR 8547 中的过渡指引。它把主要日期分成了几层。首先，现在起，小于 384 位的椭圆曲线密码——包括 P-256、Ed25519、P-224、K-233、B-233、K-283、B-283 等——已被弃用，NIST 建议立刻迁移；使用 FIPS 186 型参数的有限域 Diffie-Hellman 与 MQV 已被禁止。</p>\n<p>其次，在 2027 年 12 月 31 日之后，上述小曲线将被禁止，唯一例外是“遗留用途”：验证已有签名，或为重算已受保护信息的密钥而使用。也就是说，新的签名、新的密钥协商从那时起不能再用这些曲线。再往后，2028 年 12 月 31 日之后，RSA、P-384 及更大曲线等其他会受量子计算影响的公钥算法被弃用；计划到 2032 年 12 月 31 日之后，这类算法普遍被禁止。</p>\n<p>NIST 建议迁移到三类已经发布的后量子标准：用于密钥封装的 ML-KEM（FIPS 203）、用于数字签名的 ML-DSA（FIPS 204）和 SLH-DSA（FIPS 205）。它同时表示，经过新近研究评估后，仍然对这套后量子标准本身的安全性有信心；页面也说明，会根据密码学、数学和量子计算的新进展继续修订日期。</p>\n<h2>二、为何突然加速：不只是“量子计算快要来了”</h2>\n<p>NIST 和联署机构在声明中说，美国政府认为，美国前沿 SI 实验室的数学发现带来了新的结论，对某些传统公钥密码构成风险，因此要“带着更大的紧迫感”加速向后量子密码迁移。这里值得注意的是，风险并非只来自仍未建成的量子计算机，也包括对现有经典公钥算法的密码分析进展。</p>\n<p>不过，公告没有点名是哪几家实验室、具体是哪项数学发现，也没有说某个标准算法已被完整破解。声明说“部分传统公钥密码”面临风险，并列出优先事项。把它读成“现有加密全部被破了”是错误的；只把它当成遥远的量子预警，同样会漏掉这次时间表加速的直接理由。</p>\n<h2>三、最该先换的，不只是 P-256 和 Ed25519</h2>\n<p>联署声明列出的优先迁移对象包括 DSA、已被弃用的 Diffie-Hellman 群组（例如 IKE 的 22、23、24 组）、椭圆曲线配对密码，以及除 P-384、P-521 之外的素数域椭圆曲线（如 ECDH P-256、ECDSA P-256、Ed25519）。其中 DSA、被弃用的 DH 群组和配对密码被列为“最脆弱”，应立即通过改用获准算法、采取补偿性控制或增加保护层来缓解。</p>\n<p>对资源有限的组织，声明建议按资产价值分配优先级：在算法与暴露情况相同时，先处理高价值系统；还要考虑长期机密数据（今天被截获、未来再解密的风险）、支撑信任基础设施与身份认证的密钥、系统是否面向互联网，以及完整迁移需要多久。美国政府系统另有 CNSA 2.0 路线，暂时无法实现的系统可先留在 CNSA 1.0。各地企业和开发者应核对自身适用的规范与合同；NIST 的过渡安排并不自动等同于每个地区的法律义务。</p>\n<h2>四、迁移不是一个升级包就完事</h2>\n<p>P-256 与 Ed25519 之所以难换，是因为它们藏在太多地方：网站和 API 的 TLS 证书、VPN、SSH 密钥、软件签名、固件验证、设备身份、零信任系统的身份密钥，甚至供应链伙伴要求的接口。一个组织即使升级了浏览器，也未必知道十年前的签名密钥、HSM 里的根密钥或 IoT 设备里硬编码的曲线什么时候需要更换。NIST 把“签名”“密钥建立”“密钥封装”，以及验证与新用途区分开，是因为这些用途可以有不同的退场时间。</p>\n<p>时间表还有一层现实约束：2027 年底距今只有一个日历年。对一条证书链来说，签发、分发、吊销和依赖方支持可能要经历多个周期；对硬件设备来说，换算法甚至要等下一代产品。组织需要做的不是等到 2027 年再换库，而是先做密码资产清单：从哪里来、谁在用、依赖哪些库和协议、哪些可远程升级、哪些必须召回或替换。NIST 提供的可下载 JSON 和 CSV 算法清单，是建立清单的一个起点。</p>\n<h2>五、普通网站和开发者该怎么看</h2>\n<p>如果你维护面向公众的站点或应用，第一步是让你的基础设施团队确认哪些地方仍依赖薄弱的公钥参数，尤其是长期签名的根证书、代码仓库签名、包签名和身份令牌。第二步是向云、CDN、证书颁发机构、HSM 和软件供应商询问其 PQC 路线图：支持哪套 FIPS 203/204/205 实现、是否支持混合密钥交换、旧客户端如何兼容、什么时候完成。第三步是在测试环境演练密钥轮换和验证链，而不是只改一行的算法名字。</p>\n<p>对个人开发者，直接结论更简单：新项目不要假设 P-256 或 Ed25519 还能“再撑十年”；使用加密库和证书时，应留意供应商何时把传统的密钥交换或签名标为弃用。对只用于本地、短期或玩具项目的键，影响较小；但凡涉及用户登录、支付、软件更新或身份信任，替换成本都会随着依赖规模上升。把这些日期写进项目的依赖和技术债清单，比在截止日前一周匆忙换库更稳妥。</p>\n<h2>六、这次更新的真正信号</h2>\n<p>对熟悉密码学的人来说，“向后量子迁移”已经讲了多年，但过去它常常像一道遥远的保险。此次变化在于晋升的紧迫性：一份联合声明直接提到前沿实验室的数学发现，NIST 又明确把旧算法的状态与日期提前，改变了“可以以后再说”的判断。与此同时也应保留边界：NIST 没有公布研究内容，算法是否、如何被削弱仍待更多同行评议与独立验证。</p>\n<p>可以确定的是，密码迁移的难点从来不只是数学，而是成千上万个系统中的证书、密钥、设备和供应链。最安全的策略是把它当作一项持续多年的工程：能换的尽早换，不能马上换的留下可验证的过渡措施，并让迁移进度不依赖某个看不见的“未来某天”。这次日期调整，正是对“未来某天”的一次催促。</p>\n<blockquote><p>编辑说明：本文由本站自动化编辑流程根据 NIST《密码算法过渡》页面、NIST 12 月 30 日新闻稿、美国政府后量子密码联合声明与 Hacker News 讨论整理。文中的政策日期与机构说法出自上述官方页面；对影响的分析为本站解读，不构成法律、投资或安全审计建议。NIST 未公布所提到的具体实验室或数学发现，本站不作具体归因。</p></blockquote>\n<h2>参考来源</h2>\n<ul>\n<li><a href=\"https://csrc.nist.gov/projects/crypto-transitions\">NIST CSRC, “Cryptographic Algorithm Transitions”, updated 2026-12-30</a></li>\n<li><a href=\"https://csrc.nist.gov/News/2026/accelerating-cryptographic-algorithm-transition\">NIST CSRC, “Accelerating Cryptographic Algorithm Transition Timelines”, 2026-12-30</a></li>\n<li><a href=\"https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography\">ODNI / ONCD / NSA / CISA / NIST, “USG Follow-Up Joint Statement on Post Quantum Cryptography”, 2026-12-30</a></li>\n<li><a href=\"https://news.ycombinator.com/item?id=51125724\">Hacker News, “Cryptographic Algorithm Transitions”, 2026-12-31</a></li>\n</ul>",
+    "topic_key": "nist-cryptographic-transitions-p256-ed25519-2027",
+    "sources": [
+      {
+        "title": "Cryptographic Algorithm Transitions",
+        "publisher": "NIST CSRC",
+        "published": "2026-12-30",
+        "accessed": "2026-12-31T21:05:32+08:00",
+        "url": "https://csrc.nist.gov/projects/crypto-transitions"
+      },
+      {
+        "title": "Accelerating Cryptographic Algorithm Transition Timelines",
+        "publisher": "NIST CSRC",
+        "published": "2026-12-30",
+        "accessed": "2026-12-31T21:05:33+08:00",
+        "url": "https://csrc.nist.gov/News/2026/accelerating-cryptographic-algorithm-transition"
+      },
+      {
+        "title": "USG Follow-Up Joint Statement on Post Quantum Cryptography",
+        "publisher": "ODNI / ONCD / NSA / CISA / NIST",
+        "published": "2026-12-30",
+        "accessed": "2026-12-31T21:05:34+08:00",
+        "url": "https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography"
+      },
+      {
+        "title": "Cryptographic Algorithm Transitions（Hacker News 讨论）",
+        "publisher": "Hacker News",
+        "published": "2026-12-31T06:47:32+08:00",
+        "accessed": "2026-12-31T21:05:35+08:00",
+        "url": "https://news.ycombinator.com/item?id=51125724"
+      }
+    ],
+    "trend_evidence": [
+      {
+        "source": "Hacker News 首页（直接 HTTP 访问）",
+        "observation": "2026-12-31 21:01:30（北京时间）抓取首页，按页面顺序第 5 位是“Cryptographic Algorithm Transitions”（id 51125724），显示 627 points、380 comments。",
+        "observed_at": "2026-12-31T21:01:30+08:00",
+        "url": "https://news.ycombinator.com/"
+      },
+      {
+        "source": "Hacker News Firebase API（item 51125724）",
+        "observation": "2026-12-31 21:05:30（北京时间）读取 item JSON：score=628、descendants=381、time=1798670852（2026-12-31T06:47:32+08:00）、by=jacobedawson；链接指向 NIST 的 Cryptographic Algorithm Transitions 页面。",
+        "observed_at": "2026-12-31T21:05:30+08:00",
+        "url": "https://hacker-news.firebaseio.com/v0/item/51125724.json"
+      },
+      {
+        "source": "Google News RSS 检索（NIST cryptographic algorithm transitions December 2026 P-256 2027）",
+        "observation": "2026-12-31 21:05:30（北京时间）读取 RSS，返回 53 条结果，包括 CASRAI、PostQuantum.com、Quantum Computing Report、Linuxiac、The Hacker News 等报道；只作传播线索，事实以 NIST 原文为准。",
+        "observed_at": "2026-12-31T21:05:30+08:00",
+        "url": "https://news.google.com/rss/search?q=NIST%20cryptographic%20algorithm%20transitions%20December%202026%20P-256%202027&hl=en-US&gl=US&ceid=US:en"
+      }
+    ]
   }
 ]
