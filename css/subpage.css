@@ -462,6 +462,18 @@ svg {
   will-change: transform;
 }
 
+.page--post .post-layout {
+  padding-top: 0;
+}
+
+.page--post .hero {
+  padding-block: clamp(18px, 1.6vw, 28px) clamp(30px, 2.6vw, 46px);
+}
+
+.page--post .post__paper {
+  padding-top: clamp(18px, 2vw, 32px);
+}
+
 .post-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 264px;
@@ -1251,8 +1263,8 @@ svg {
   gap: 8px;
   margin-bottom: 10px;
   padding: 0 4px;
-  color: var(--ink);
-  font-size: 14px;
+  color: var(--accent-strong);
+  font-size: 17px;
   font-weight: 700;
   letter-spacing: .03em;
 }
@@ -1309,8 +1321,8 @@ svg {
   padding: 6px 10px 6px 11px;
   border-left: 2px solid transparent;
   border-radius: 0 8px 8px 0;
-  color: #606b84;
-  font-size: 13.5px;
+  color: var(--ink-soft);
+  font-size: 14px;
   line-height: 1.55;
   transition: color .16s, background .16s, border-color .16s;
 }
@@ -1350,9 +1362,9 @@ svg {
 
 .toc-mobile {
   display: none;
-  margin: 0 0 26px;
+  margin: 0 0 18px;
   overflow: hidden;
-  border: 1px solid #e4e0f8;
+  border: 1px solid var(--accent-soft);
   border-radius: 14px;
   background: linear-gradient(180deg, #faf9ff, #f6f4ff);
 }
@@ -1362,8 +1374,8 @@ svg {
   align-items: center;
   gap: 9px;
   padding: 12px 15px;
-  color: var(--ink);
-  font-size: 14px;
+  color: var(--accent-strong);
+  font-size: 16px;
   font-weight: 600;
   list-style: none;
   cursor: pointer;
@@ -2934,6 +2946,8 @@ a.pager__num:hover {
     margin-bottom: 15px;
     font-size: 12.5px;
   }
+
+  .page--post .hero__title { font-size: clamp(26px, 7vw, 36px); }
 
   .hero__title,
   .masthead--index .hero__title {

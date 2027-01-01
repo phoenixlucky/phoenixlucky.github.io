@@ -26,7 +26,7 @@ from legacy_article_fixes import LEGACY_HTML_REPLACEMENTS, MATRIX_ARTICLE, MATRI
 
 ROOT = Path(__file__).resolve().parent.parent
 BASELINE = "678a706"
-ASSET_VERSION = "20261216-3"
+ASSET_VERSION = "20270101"
 POST_RE = re.compile(r"^2025/\d{2}/\d{2}/.+/index\.html$")
 RECOVERED_FILE = "tools/recovered_articles.json"
 DAILY_FILE = "tools/daily_articles.json"
@@ -1661,7 +1661,14 @@ def render_home(site: dict) -> str:
     """
     template = git("show", f"{BASELINE}:index.html").decode("utf-8")
     soup = BeautifulSoup(template, "lxml")
-    soup.select_one('link[href^="/css/home.css"]')["href"] = "/css/home.css?v=20261223"
+    soup.select_one('link[href^="/css/home.css"]')["href"] = f"/css/home.css?v={ASSET_VERSION}"
+    browse = soup.new_tag("a", href="#main", attrs={"class": "browse"})
+    browse.append("浏览文章")
+    browse.append(BeautifulSoup(
+        '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg>',
+        "html.parser",
+    ).svg)
+    soup.select_one(".actions").insert(0, browse)
     existing_path = ROOT / "index.html"
     if existing_path.exists():
         existing = BeautifulSoup(existing_path.read_text(encoding="utf-8"), "lxml")
