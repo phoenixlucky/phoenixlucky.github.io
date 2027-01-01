@@ -26,7 +26,7 @@ from legacy_article_fixes import LEGACY_HTML_REPLACEMENTS, MATRIX_ARTICLE, MATRI
 
 ROOT = Path(__file__).resolve().parent.parent
 BASELINE = "678a706"
-ASSET_VERSION = "20270101"
+ASSET_VERSION = "20270101-6"
 POST_RE = re.compile(r"^2025/\d{2}/\d{2}/.+/index\.html$")
 RECOVERED_FILE = "tools/recovered_articles.json"
 DAILY_FILE = "tools/daily_articles.json"
@@ -1009,6 +1009,11 @@ def render_masthead(brand_svg: str, variant: str, active: str | None, crumbs: li
     if meta_items:
         lis = "".join(f"<li>{icon(name)}<span>{value}</span></li>" for name, value in meta_items)
         meta_html = f'\n  <ul class="hero__meta" aria-label="页面信息">{lis}</ul>'
+    if variant == "post":
+        meta_html = (
+            f'<div class="post-entry"><a href="#main">开始阅读{icon("chevron-down")}</a>'
+            f'{meta_html}</div>'
+        )
     lead_html = f'\n  <p class="hero__lead">{lead}</p>' if lead else ""
     return f"""<header class="masthead masthead--{variant}">
  <div class="wrap bar">
@@ -1074,7 +1079,7 @@ def render_toc(toc: list[dict]) -> tuple[str, str]:
  </div>
 </aside>"""
     mobile = f"""<details class="toc-mobile">
- <summary>{icon('book')}<span class="toc-mobile__label">目录</span><span class="toc-mobile__current">共 {count} 节</span>{icon('chevron-down', 'toc-mobile__chevron')}</summary>
+ <summary>{icon('book')}<span class="toc-mobile__label">文章目录</span><span class="toc-mobile__current">共 {count} 节</span>{icon('chevron-down', 'toc-mobile__chevron')}</summary>
  <nav aria-label="文章目录（小屏）"><ol class="toc">{items}</ol></nav>
 </details>"""
     return rail, mobile
@@ -1339,20 +1344,15 @@ def render_archive(site: dict, rel: str) -> str:
     title_html = meta["page_title"]
     if kind == "all":
         if page == 1:
-            lead = "全部文章，按发布时间从新到旧排列。"
             crumbs: list[tuple[str, str | None]] = [("首页", "/"), ("归档", None)]
         else:
-            lead = "继续浏览更早的文章。"
             crumbs = [("首页", "/"), ("归档", "/archives/"), (f"第 {page} 页", None)]
     elif kind == "year":
         if page == 1:
-            lead = f"{year} 年发布的全部文章，按时间倒序排列。"
             crumbs = [("首页", "/"), ("归档", "/archives/"), (year, None)]
         else:
-            lead = f"继续浏览 {year} 年更早的文章。"
             crumbs = [("首页", "/"), ("归档", "/archives/"), (year, f"/archives/{year}/"), (f"第 {page} 页", None)]
     else:
-        lead = "这个月留下的文章，按发布时间从新到旧排列。"
         if page == 1:
             crumbs = [("首页", "/"), ("归档", "/archives/"), (year, f"/archives/{year}/"), (f"{int(month)} 月", None)]
         else:
@@ -1367,15 +1367,31 @@ def render_archive(site: dict, rel: str) -> str:
     meta_items: list[tuple[str, str]] = [("book", f"<strong>{total}</strong> 篇文章")]
     if total_pages > 1:
         meta_items.append(("layers", f"第 <strong>{page}</strong> / {total_pages} 页"))
-    header = render_masthead(site["brand_svg"], variant, "archives", crumbs, title_html, lead, meta_items)
+    header = render_masthead(site["brand_svg"], variant, "archives", crumbs, title_html, meta_items=meta_items)
 
-    rows: list[str] = []
+    periods = []
+    for path, period in site["archive_meta"].items():
+        if period["page"] != 1 or period["kind"] == "all":
+            continue
+        current = ' aria-current="page"' if path == base_route else ""
+        if period["kind"] == "year":
+            periods.append(f'<a class="period-year" href="{path}/"{current}>{period["year"]} 年</a>')
+        else:
+            periods.append(
+                f'<a href="{path}/"{current}>{period["year"]} 年 {int(period["month"])} 月'
+                f'<small>{period["total"]} 篇</small></a>'
+            )
+    picker = f"""<details class="periods">
+ <summary>{icon("calendar")}按月查找{icon("chevron-down")}</summary>
+ <nav aria-label="按年月查看文章"><a class="period-year" href="/archives/">全部归档</a>{"".join(periods)}</nav>
+</details>"""
+    rows_by_year: dict[str, list[str]] = {}
     for entry in entries:
         post = posts[entry["key"]]
         date = entry["date"]
-        _, month_num, day_num = date.split("-")
+        entry_year, month_num, day_num = date.split("-")
         cats = entry["cats"] or [c["name"] for c in post["categories"]]
-        rows.append(
+        rows_by_year.setdefault(entry_year, []).append(
             f"""<li class="timeline__item">
  <a class="timeline__row" href="{esc(post['link'])}">
   <time class="timeline__date" datetime="{date}"><span class="timeline__month">{int(month_num)} 月</span><span class="timeline__day">{int(day_num):02d}</span></time>
@@ -1385,11 +1401,13 @@ def render_archive(site: dict, rel: str) -> str:
  </a>
 </li>"""
         )
-    display_year = year if year else (entries[0]["date"][:4] if entries else "")
-    if total_pages > 1:
-        summary = f'<span class="chronicle__badge">本页 {len(entries)} 篇</span><span class="chronicle__badge">第 {page} / {total_pages} 页</span><span>共 {total} 篇文章</span>'
-    else:
-        summary = f'<span class="chronicle__badge">共 {len(entries)} 篇</span><span>按时间倒序</span>'
+    sections = []
+    for display_year, rows in rows_by_year.items():
+        sections.append(f"""<div class="chronicle">
+   <h2 class="chronicle__year"><span class="chronicle__num">{display_year}</span><span class="chronicle__unit">年</span></h2>
+   {picker if not sections else ""}
+   <ol class="timeline">{"".join(rows)}</ol>
+  </div>""")
     pager = ""
     if pages_paths:
         pages = [{"href": path, "label": str(i + 1), "current": i + 1 == page} for i, path in enumerate(pages_paths)]
@@ -1398,12 +1416,7 @@ def render_archive(site: dict, rel: str) -> str:
         pager = "\n " + render_pager(prev, next_, pages)
     main = f"""<main id="main" class="wrap page-main">
  <section class="archive" aria-label="文章时间线">
-  <div class="chronicle">
-   <header class="chronicle__head"><div class="chronicle__year"><span class="chronicle__num">{display_year}</span><span class="chronicle__unit">年</span></div><div class="chronicle__summary">{summary}</div></header>
-   <ol class="timeline">
-{"".join(rows)}
-   </ol>
-  </div>{pager}
+  {"".join(sections)}{pager}
  </section>
 </main>"""
     return render_shell(old, "page page--archives", header, main, head_title=meta["head_title"])
@@ -1661,7 +1674,11 @@ def render_home(site: dict) -> str:
     """
     template = git("show", f"{BASELINE}:index.html").decode("utf-8")
     soup = BeautifulSoup(template, "lxml")
-    soup.select_one('link[href^="/css/home.css"]')["href"] = f"/css/home.css?v={ASSET_VERSION}"
+    home_version = ASSET_VERSION
+    soup.select_one('link[href^="/css/home.css"]')["href"] = f"/css/home.css?v={home_version}"
+    soup.select_one('script[src="/js/home.js"]')["src"] = f"/js/home.js?v={home_version}"
+    soup.select_one(".search span").string = "搜索文章"
+    soup.select_one("dialog form").insert_after(soup.new_tag("div", id="search-status", role="status"))
     browse = soup.new_tag("a", href="#main", attrs={"class": "browse"})
     browse.append("浏览文章")
     browse.append(BeautifulSoup(
@@ -1696,12 +1713,14 @@ def render_home(site: dict) -> str:
         post = site["posts"][key]
         category = post["categories"][0]["name"] if post["categories"] else ""
         category_html = f' <i></i> {icon("folder")} {esc(category)}' if category else ""
+        arrow = icon("chevron-right")
+        read_link = f'<span class="read-more">阅读全文{arrow}</span>' if position == 0 else ""
         card_html = (
             f'<a class="article" href="{esc(post["link"])}">'
             f'<img class="cover" src="/img/{scene}.svg" alt="" width="320" height="208">'
             f'<div><h3>{esc(post["title"])}</h3><p>{esc(post["summary"])}</p>'
-            f'<small>{icon("calendar")} {esc(post["published"])}{category_html}</small></div>'
-            f'{icon("chevron-right")}</a>'
+            f'<small>{icon("calendar")} {esc(post["published"])}{category_html}{read_link}</small></div>'
+            f'{"" if read_link else arrow}</a>'
         )
         card = BeautifulSoup(card_html, "html.parser").select_one("a.article")
         if card is None:
