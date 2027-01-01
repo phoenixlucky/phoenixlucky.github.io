@@ -1124,5 +1124,74 @@
         "url": "https://news.google.com/rss/search?q=NIST%20cryptographic%20algorithm%20transitions%20December%202026%20P-256%202027&hl=en-US&gl=US&ceid=US:en"
       }
     ]
+  },
+  {
+    "title": "Codex 关闭分析仍传原始 diff：一个开关为何没拦住",
+    "date": "2027-01-01",
+    "updated": "2027-01-01",
+    "publishedAt": "2027-01-01T21:08:41+08:00",
+    "updatedAt": "2027-01-01T21:08:41+08:00",
+    "excerpt": "报告者用隔离仓库复现 Codex Desktop 在关闭分析后上传原始 Git diff；OpenAI 的 Tibo 承认 6 月引入 bug，称已禁用功能并丢弃事件。仍需独立核实删除与影响范围。",
+    "summary": "报告者在官方仓库 Issue 中称，关闭分析后 Codex Desktop 仍发送原始 Git diff；Tibo 承认 6 月引入 bug，称已禁用功能并丢弃事件。本文梳理机制、证据边界与应对。",
+    "categories": [
+      "AI与新技术"
+    ],
+    "tags": [
+      "AI",
+      "安全",
+      "商业"
+    ],
+    "html": "<p>2027 年 1 月 1 日，Hacker News 首页最受关注的条目不是模型发布，而是 Codex Desktop 的一条隐私问题：在用户关闭分析后，它仍把本地工作区的原始 Git diff 发往服务端。到北京时间 21 时 01 分，Hacker News 上这条<a href=\"https://news.ycombinator.com/item?id=51143884\">讨论</a>排在第 1 位，显示 562 分、131 条评论；21 时 03 分，Hacker News API 的读数为 566 分、131 条评论。</p>\n<p>争议的中心是 <a href=\"https://github.com/openai/codex/issues/71902\">openai/codex 仓库的 Issue #71902</a>。报告者称，他在隔离环境中复现了“关闭分析仍上传原始 diff”的行为；随后，OpenAI 负责 Codex 与 ChatGPT 的 Tibo 在 <a href=\"https://x.com/thsottiaux/status/2138705110570336332\">X 上的回应</a>中承认：这是 2026 年 6 月引入的 bug，OpenAI 已禁用相关功能，并部署服务端改动来丢弃这些事件。这个回应承认了问题，但原始 diff 为何会被当作分析数据、影响范围多大、删除如何核验，仍有需要追问的地方。</p>\n<h2>一、发生了什么：一个 Issue 和一条公开回应</h2>\n<p>Issue 由用户 jimmykane 在 2026 年 12 月 31 日提交，标题直接写明：Codex Desktop 在关闭分析时仍发送原始 Git diff，其中包含类似凭据的内容。截至 2027 年 1 月 1 日 21 时许，GitHub 页面显示它仍为开放状态，已有 31 条评论，并带有 app、bug、config、Linux 等标签。它是用户提交在官方仓库中的报告，不是 OpenAI 自行发布的安全公告，二者在证据效力上应当分开。</p>\n<p>OpenAI 方面的公开解释来自 Tibo 的 X 帖子，而不是一份正式公告。他承认，6 月发布的代码中，对话轮次结束后处理 Git diff 的路径走了另一条通道，漏掉了分析设置的相关检查，因而即使分析关闭，本地改动的原始内容仍会发到服务器。他称，OpenAI 已经禁用该功能，并在服务端丢弃这些事件，同时会重构设置的处理方式，避免单个功能绕过开关；之后还将审计是否漏掉其他路径，并公布分析开启时拟收集的清单。</p>\n<h2>二、报告者究竟观察到了什么</h2>\n<p>按照 Issue 的描述，复现发生在 2026 年 12 月 30 日：官方 Linux ARM64 版 ChatGPT/Codex Desktop 26.1218.102019，内置 Codex CLI 0.180.0-alpha.5.1，运行在没有宿主机挂载的 Debian 13 临时容器里。报告者准备了一个仓库，其中既有已提交文件，也有任务开始前就修改过的受版本控制文件、未被忽略的未跟踪文件，以及一个被 Git 忽略的对照文件；文件里嵌入的是本地生成、故意做成“像密钥”的无效字符串。</p>\n<p>他要求 Codex 只改动任务文件里的一处标记，不要读取其他文件、不要调用网络工具或执行 Git 命令。据其记录，通过测试环境内的代理解析真实 HTTPS 请求后，确认有四次 POST 发往 ChatGPT 的分析事件端点，内容含 <code>codex_turn_diff_event</code>，并收到 HTTP 200。实验关闭了本地 <code>[analytics] enabled = false</code>，也关闭了 ChatGPT 账户的模型训练偏好；在最后两次测试中，同一轮模型请求的元数据报告 <code>analytics_enabled: false</code>，但单独的 diff 分析请求仍然发出。</p>\n<p>报告者列出的内容包括：任务开始前就存在的已修改文件和未跟踪文件、两份文件中七个完整的合成凭据格式赋值，以及对话轮次之间由人手动新建的另一个未跟踪文件。被 Git 忽略的对照文件没有出现。这里要保留三个边界：这些都是合成数据，报告者没有发现真实有效凭据被泄露；HTTP 200 只说明服务端接受了请求，不能证明内容被保留、用于训练或被滥用；上述结论来自报告者的公开复现，本站没有独立重跑该实验。</p>\n<h2>三、机制：模型请求、分析事件与两个不同的开关</h2>\n<p>理解这件事，先要把“为了完成任务而处理代码”和“额外发送分析事件”分开。开发者让编码智能体修改代码，模型必须读取必要的上下文，这部分是功能本身；而 <code>codex_turn_diff_event</code> 是轮次结束后的独立分析事件，按 Issue 所述，它把 Git 工作区的改动序列化为原始 diff 再发送。因此，即使同一轮的模型请求已经报告原生分析队列关闭，只要这条独立路径没有正确检查开关，额外发送仍可能发生。</p>\n<p>另一组容易混淆的是训练偏好和本机分析设置。关闭“帮助改进模型”针对的是数据是否用于模型训练；关闭分析设置针对的是本机或配置档的分析数据收集。Tibo 称，训练开关由服务端执行，并确认此次事件中没有违反该偏好。这个说法回应的是训练用途，不等于原始代码不应经过其他服务端路径，更不能证明分析设置已经生效。报告者的核心质疑正是二者不能互相替代。</p>\n<p>Git 的文件状态也扩大了暴露面。Git 只区分已跟踪、未跟踪和是否被忽略，并不判断内容是否敏感；<code>git diff</code> 一旦把任务前已有的修改一并算入，内容就可能超出模型为这次任务所读的范围。被忽略文件在本次测试中没有出现，说明过滤规则起了作用；但忽略规则不是密钥管理方案，也不该被当作可信的安全边界。</p>\n<h2>四、官方回应承认了什么，还没有回答什么</h2>\n<p>目前可以确认的官方说法有三层。第一，Tibo 承认 6 月引入的 bug 让 diff 分析路径绕过了关闭检查，并称数据到服务器后未被使用。第二，他说该功能已经被禁用，服务端也会丢弃这些事件。第三，他承诺重构设置执行方式、继续审计并公开应被收集的分析清单。这些是公司方面的陈述，仍需改版后的独立复现和公开文档来验证，不能因为回应及时就当作已完成的外部审计。</p>\n<p>在另一条<a href=\"https://x.com/thsottiaux/status/2138708920264990785\">跟进回应</a>中，Tibo 表示误发的数据当时正在删除，并会在当天完成；由于 OpenAI 不会保留这些数据，也不会保留关于这些数据的信息，因此无法逐一告诉受影响用户“究竟收集了什么”。对于“6 月以来到底有哪些客户端、哪些版本会触发”的问题，公开回应也没有给出完整清单。删除是否覆盖日志与备份、其他本地客户端是否存在同类路径、分析开启时收集原始 diff 的原始目的，仍是 Issue 中悬而未决的问题。</p>\n<h2>五、对开发者意味着什么</h2>\n<p>最先需要调整的是直觉：不必把“关闭分析”理解成“客户端不会发送任何非任务必需的数据”，也不把“关闭训练”当成“没有数据离开电脑”。对使用编码智能体的团队来说，项目目录里的未提交修改、临时文件、客户样本、数据库连接串和开发密钥，本来就值得做分级管理；这次事件只是让“额外遥测路径”的风险变得具体。风险高低取决于是否真有仍有效的敏感凭据、哪些机器在 6 月之后运行过相关客户端，以及这些文件当时是否与仓库混放，而不是取决于一条分析开关的界面文字。</p>\n<p>同样要避免过度推断。目前没有公开证据表明有效密钥已经泄露，也没有证据显示这些数据被用于训练或遭到滥用。最有价值的不是制造恐慌，而是把问题转成可核查的清单：组织是否在受影响时间段使用过 Codex Desktop；哪些工作区里曾并存未提交的密钥、个人数据或客户资料；官方承诺的审计和后续公告是否给出完整数据清单、保留期限与删除证明；如果确认高价值凭据曾位于会被上传的文件中，是否应通过正式事件响应流程轮换，并在轮换后确认旧凭据已失效。</p>\n<h2>六、接下来可以怎么做</h2>\n<p>对个人开发者，最直接的改动是把密钥移出代码目录。已经提交、尚未提交和被忽略的文件都可能只是项目工作区的一部分，不应承担长期保管生产凭据的职责；本地开发尽量使用短期、低权限、可撤销的凭据，把真实生产密钥放在受控的密钥管理系统或设备安全存储中。需要让智能体跑在不完全可信的仓库时，优先使用隔离容器、受限网络出口和最小权限账户，并记录它实际能读到的文件范围。</p>\n<p>对团队，还要增加“出口验证”。不要只检查应用设置页面，而要在测试终端或代理上观察请求去向和内容类别，尤其是那些名称里不含聊天、上传或分析的功能。采购或安全评审时，可以要求供应商说明：哪些数据是任务执行必需，哪些属于可选遥测；如何证明关闭设置在所有独立路径上生效；误发时能否提供保留、删除和范围说明。这些要求比单次事件后的口头保证更能减少下一次同类问题。</p>\n<p>这次事件真正值得记住的，不只是“有个开关失灵了”。一个功能可以正确尊重设置，另一个功能却悄悄走了自己的路径；只要缺少统一的执行边界，用户看到的单个开关就无法代表整个客户端的行为。OpenAI 承诺的审计、公开清单与改版效果，应该成为接下来观察的重点。对用户而言，透明承认是必要的一步，但只有当“关闭”在所有数据出口上都能被验证时，信任才有恢复的基础。</p>\n<blockquote><p>编辑说明：本文由本站自动化编辑流程根据 GitHub Issue #71902、Tibo 在 X 上的公开回应、跟进回应与 Hacker News 讨论整理。Issue 中的复现由外部报告者完成，本站未独立重跑；官方关于数据未用于训练、已禁用功能和服务端丢弃事件的说明属于公司方面陈述，本文没有把其当作独立审计结论。文中对风险与行动的分析为本站解读，不构成法律或安全审计建议。</p></blockquote>\n<h2>参考来源</h2>\n<ul>\n<li><a href=\"https://github.com/openai/codex/issues/71902\">jimmykane, “Codex Desktop sends raw Git diffs to analytics with analytics disabled, including credential-shaped content”, GitHub Issue #71902, 2026-12-31</a></li>\n<li><a href=\"https://x.com/thsottiaux/status/2138705110570336332\">Tibo (@thsottiaux), response on Codex issue #71902, X, 2026-12-31</a></li>\n<li><a href=\"https://x.com/thsottiaux/status/2138708920264990785\">Tibo (@thsottiaux), follow-up on analytics data deletion and notification, X, 2026-12-31</a></li>\n<li><a href=\"https://news.ycombinator.com/item?id=51143884\">Hacker News, “Codex Desktop sends raw Git diffs to analytics with analytics disabled”, 2027-01-01</a></li>\n</ul>",
+    "topic_key": "codex-desktop-raw-git-diff-analytics-opt-out-bug",
+    "sources": [
+      {
+        "title": "Codex Desktop sends raw Git diffs to analytics with analytics disabled, including credential-shaped content · Issue #71902",
+        "publisher": "GitHub · openai/codex",
+        "published": "2026-12-31",
+        "accessed": "2027-01-01T21:08:12+08:00",
+        "url": "https://github.com/openai/codex/issues/71902"
+      },
+      {
+        "title": "Tibo (@thsottiaux) response on Codex issue #71902",
+        "publisher": "Tibo (@thsottiaux) · X",
+        "published": "2026-12-31",
+        "accessed": "2027-01-01T21:08:14+08:00",
+        "url": "https://x.com/thsottiaux/status/2138705110570336332"
+      },
+      {
+        "title": "Tibo (@thsottiaux) follow-up on analytics data deletion and notification",
+        "publisher": "Tibo (@thsottiaux) · X",
+        "published": "2026-12-31",
+        "accessed": "2027-01-01T21:08:15+08:00",
+        "url": "https://x.com/thsottiaux/status/2138708920264990785"
+      },
+      {
+        "title": "Codex Desktop sends raw Git diffs to analytics with analytics disabled",
+        "publisher": "Hacker News",
+        "published": "2027-01-01",
+        "accessed": "2027-01-01T21:08:15+08:00",
+        "url": "https://news.ycombinator.com/item?id=51143884"
+      }
+    ],
+    "trend_evidence": [
+      {
+        "source": "Hacker News 首页",
+        "observation": "北京时间 2027-01-01 21:01:50 首页第 1 位，562 分、131 条评论。",
+        "observed_at": "2027-01-01T21:01:50+08:00",
+        "url": "https://news.ycombinator.com/item?id=51143884"
+      },
+      {
+        "source": "Hacker News Firebase API",
+        "observation": "北京时间 2027-01-01 21:08 左右读取 id 51143884：573 分、132 条评论；提交时间为 2027-01-01 15:21:10。",
+        "observed_at": "2027-01-01T21:08:20+08:00",
+        "url": "https://hacker-news.firebaseio.com/v0/item/51143884.json"
+      },
+      {
+        "source": "Google News RSS",
+        "observation": "北京时间 2027-01-01 21:08 左右检索返回 13 条，其中 9 条标题直接涉及 Codex/ChatGPT 代码上传事件；仅作传播线索，不代表已逐篇核实。",
+        "observed_at": "2027-01-01T21:08:20+08:00",
+        "url": "https://news.google.com/rss/search?q=Codex+Desktop+raw+Git+diffs+analytics+disabled+issue&hl=en-US&gl=US&ceid=US:en"
+      }
+    ]
   }
 ]

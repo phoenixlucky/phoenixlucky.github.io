@@ -698,8 +698,8 @@ def load_daily_articles() -> list[dict]:
         date = str(item.get("date") or "")
         updated = str(item.get("updated") or date)
         for field, value in (("date", date), ("updated", updated)):
-            if not re.fullmatch(r"2026-\d{2}-\d{2}", value):
-                raise RuntimeError(f"{where} 的 {field} 应为 2026 年的 YYYY-MM-DD")
+            if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+                raise RuntimeError(f"{where} 的 {field} 应为 YYYY-MM-DD")
             try:
                 from datetime import date as _date
 
@@ -1403,9 +1403,9 @@ def render_archive(site: dict, rel: str) -> str:
         )
     sections = []
     for display_year, rows in rows_by_year.items():
+        picker_block = f"\n   {picker}" if not sections else ""
         sections.append(f"""<div class="chronicle">
-   <h2 class="chronicle__year"><span class="chronicle__num">{display_year}</span><span class="chronicle__unit">年</span></h2>
-   {picker if not sections else ""}
+   <h2 class="chronicle__year"><span class="chronicle__num">{display_year}</span><span class="chronicle__unit">年</span></h2>{picker_block}
    <ol class="timeline">{"".join(rows)}</ol>
   </div>""")
     pager = ""

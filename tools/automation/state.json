@@ -166,6 +166,18 @@
         "https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography",
         "https://news.ycombinator.com/item?id=51125724"
       ]
+    },
+    {
+      "date": "2027-01-01",
+      "title": "Codex 关闭分析仍传原始 diff：一个开关为何没拦住",
+      "url": "https://phoenixlucky.github.io/2027/01/01/Codex%20%E5%85%B3%E9%97%AD%E5%88%86%E6%9E%90%E4%BB%8D%E4%BC%A0%E5%8E%9F%E5%A7%8B%20diff%EF%BC%9A%E4%B8%80%E4%B8%AA%E5%BC%80%E5%85%B3%E4%B8%BA%E4%BD%95%E6%B2%A1%E6%8B%A6%E4%BD%8F/",
+      "topic_key": "codex-desktop-raw-git-diff-analytics-opt-out-bug",
+      "sources": [
+        "https://github.com/openai/codex/issues/71902",
+        "https://x.com/thsottiaux/status/2138705110570336332",
+        "https://x.com/thsottiaux/status/2138708920264990785",
+        "https://news.ycombinator.com/item?id=51143884"
+      ]
     }
   ]
 }
